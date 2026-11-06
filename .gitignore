@@ -1,0 +1,21 @@
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/raw/*
+!data/raw/.gitkeep
+data/processed/
+qdrant_storage/
+*.db
+.cache/
+build/
+dist/
+
+# Local model caches and secrets
+.cache/
+.env
