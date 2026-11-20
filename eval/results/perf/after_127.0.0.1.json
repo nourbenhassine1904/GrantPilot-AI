@@ -1,0 +1,25 @@
+{
+  "mode": "after",
+  "qdrant_url": "http://127.0.0.1:6333",
+  "requests": 5,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "api_startup_s": 0.039,
+  "mcp_session_ready_s": 2.357,
+  "warmup_remaining_s": 23.151,
+  "ask_s": [
+    0.121,
+    0.118,
+    0.164,
+    0.12,
+    0.123
+  ],
+  "search_documents_s": [
+    0.124,
+    0.347,
+    0.261,
+    0.075,
+    0.09
+  ],
+  "shutdown_total_s": 28.911
+}

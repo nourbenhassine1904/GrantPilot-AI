@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+/* GrantPilot design tokens: deep navy navigation, teal "pilot" accent, neutral slate surfaces. */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #effcf9;
+  --color-brand-100: #c9f5ec;
+  --color-brand-200: #94ead9;
+  --color-brand-500: #14b8a6;
+  --color-brand-600: #0d9488;
+  --color-brand-700: #0f766e;
+  --color-navy-800: #13213b;
+  --color-navy-900: #0c1629;
+  --color-navy-950: #070e1c;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 font-sans text-slate-900 antialiased;
+}
+
+/* Markdown answers from the agent (react-markdown output, no raw HTML). */
+.prose-answer > * + * {
+  @apply mt-3;
+}
+.prose-answer h1,
+.prose-answer h2,
+.prose-answer h3 {
+  @apply text-sm font-semibold text-slate-900;
+}
+.prose-answer strong {
+  @apply font-semibold text-slate-900;
+}
+.prose-answer ul {
+  @apply list-disc space-y-1 pl-5;
+}
+.prose-answer ol {
+  @apply list-decimal space-y-1 pl-5;
+}
+.prose-answer table {
+  @apply block w-full overflow-x-auto text-xs;
+}
+.prose-answer th,
+.prose-answer td {
+  @apply border border-slate-200 px-2 py-1.5 text-left align-top;
+}
+.prose-answer th {
+  @apply bg-slate-50 font-semibold;
+}
+.prose-answer code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em];
+}
+.prose-answer a {
+  @apply text-brand-700 underline;
+}

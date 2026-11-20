@@ -1,7 +1,13 @@
-# GrantPilot AI — Mission 01
+# GrantPilot AI — Agentic Funding Opportunity & Compliance Intelligence
 
 Python 3.12 : PDF → PyMuPDF → chunks LangChain → MiniLM local (CPU, 384 dimensions)
-→ Qdrant → recherche → réponse sourcée par Groq via une chaîne LangChain.
+→ Qdrant → recherche hybride (BM25 + vecteurs) → réponse sourcée par Groq via une chaîne LangChain.
+
+Documentation de soutenance : [architecture et diagrammes](docs/ARCHITECTURE.md) ·
+[méthodologie et résultats d'évaluation](docs/EVALUATION.md).
+
+> Qdrant : utiliser `QDRANT_URL=http://127.0.0.1:6333`. Sous Windows, `localhost` tente d'abord
+> IPv6 alors que Qdrant n'écoute qu'en IPv4 (`compose.yaml`) : environ 2 s perdues par requête.
 
 Les pages restent séparées. `page` est le numéro physique du PDF, à partir de **1**,
 pas le numéro imprimé dans le document. Chaque chunk conserve `filename`, `source`
@@ -85,6 +91,152 @@ concurrente. En cas d'interruption, relancer l'ingestion avant d'interroger.
 Qdrant écoute uniquement sur `127.0.0.1:6333` et persiste dans un volume Docker
 nommé. `docker compose down` conserve les données. Les questions et les chunks
 retrouvés sont envoyés à Groq uniquement pour `ask`.
+
+## Catalogue des appels (SQLite)
+
+Le catalogue structure les topics de financement d'un programme de travail Horizon Europe :
+`call_id`, titre, programme, domaine (titre de la *Destination*), type d'action, ouverture,
+date limite, budget indicatif, exigences, document et pages sources. Chaque valeur est liée
+à une citation exacte du PDF avec sa page physique (`evidence_quotes`), revérifiée à l'import ;
+une information introuvable reste `null` (ou liste vide), rien n'est déduit de l'identifiant.
+`indicative_budget` est le **budget indicatif total du topic, en millions d'EUR** (pas la
+contribution par projet). Aucun appel à Qdrant, au modèle ou à Groq.
+
+```powershell
+.\.venv\Scripts\python.exe -m grantpilot catalog import            # 4 topics vérifiés de cluster5.pdf
+.\.venv\Scripts\python.exe -m grantpilot catalog import --topic HORIZON-CL5-2027-05-D4-06 --pdf data/raw/cluster5.pdf
+.\.venv\Scripts\python.exe -m grantpilot catalog list
+.\.venv\Scripts\python.exe -m grantpilot catalog show HORIZON-CL5-2026-09-D4-01
+.\.venv\Scripts\python.exe -m grantpilot catalog search smart --action-type research --deadline-to 2026-12-31
+.\.venv\Scripts\python.exe -m grantpilot catalog compare HORIZON-CL5-2026-09-D4-01 HORIZON-CL5-2027-05-D4-06
+```
+
+L'import est idempotent (mise à jour par `topic_id`). La base est `data/processed/catalog.db`
+(modifiable avec `--db`), ignorée par Git. Un topic inconnu donne
+`Error (ValueError): Unknown topic in catalog: ...` et un code de sortie 1. Pour rediriger la
+sortie JSON sous Windows, définir `$env:PYTHONIOENCODING = "utf-8"`.
+
+**PDF sources** : `data/raw/*` est ignoré par Git, les PDF ne sont donc pas dans le dépôt.
+Télécharger le programme de travail Horizon Europe 2026-2027 depuis le Funding & Tenders
+Portal de la Commission européenne (documents de référence Horizon Europe) et enregistrer
+dans `data/raw/` : `general_intro.pdf` (introduction générale), `general_annexes.pdf`
+(annexes générales) et `cluster5.pdf` (partie 8, *Climate, Energy and Mobility*). Les tests
+sur les documents réels (`tests/test_catalog.py`) sont ignorés automatiquement si
+`data/raw/cluster5.pdf` est absent ; les autres tests n'en ont pas besoin.
+
+## Outils MCP (Model Context Protocol)
+
+`src/grantpilot/mcp_server.py` expose quatre outils en lecture seule via le SDK MCP officiel
+(transport stdio) : `search_funding_calls` (mot-clé et filtres facultatifs `programme`, `domain`,
+`action_type`, `deadline_from`, `deadline_to`), `get_funding_call(topic_id)` (fiche complète avec
+exigences et preuves), `compare_funding_calls(topic_ids)` (au moins deux identifiants) et
+`search_documents(query, top_k)` : passages verbatim des PDF officiels (document + page) via la
+recherche hybride, chargée au premier appel (Qdrant requis). Un topic inconnu renvoie un résultat
+d'erreur MCP (`is_error`) explicite ; une recherche sans résultat renvoie `[]`. Détails des outils :
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#4-mcp-architecture-and-tools).
+
+```powershell
+.\.venv\Scripts\python.exe -m grantpilot.mcp_server        # serveur stdio (pour un client MCP)
+.\.venv\Scripts\python.exe -m grantpilot.mcp_client        # démo : lance le serveur, liste et appelle les outils
+.\.venv\Scripts\python.exe -m grantpilot.mcp_client --ask "Which topics close before 2027?"
+```
+
+Le client démarre lui-même le serveur en sous-processus et ferme la connexion à la fin.
+`--ask` nécessite `GROQ_API_KEY` : le modèle Groq reçoit la question et les schémas des outils,
+choisit le ou les outils, et le client exécute ces appels via MCP. Les résultats des outils ne
+sont pas renvoyés au modèle (pas de réponse rédigée). Sans `--ask`, aucune clé n'est requise ;
+les tests MCP n'utilisent ni clé ni PDF.
+
+## Agent LangGraph
+
+`src/grantpilot/agent.py` : graphe `START → model → (tools → model)* → END`. Le nœud `model`
+envoie la conversation à Groq avec les schémas des outils MCP ; s'il demande des outils,
+le nœud `tools` les exécute via le client MCP (serveur lancé en sous-processus) et renvoie
+leurs résultats au modèle, qui rédige la réponse finale. Sans besoin du catalogue, le modèle
+répond directement. Nécessite `GROQ_API_KEY` et un catalogue importé.
+
+```powershell
+.\.venv\Scripts\python.exe -m grantpilot.agent "Which topics close before 2027?"
+```
+
+La sortie affiche la question, les outils appelés (et leurs erreurs), la réponse, puis les
+sources **extraites par le code des résultats d'outils** (topic_id, document, pages, citations
+exactes), jamais du texte du modèle. Un identifiant de topic cité par le modèle mais absent
+des résultats d'outils est signalé par un avertissement, de même qu'une réponse fondée sur le
+catalogue qui ne cite aucune page (format attendu : `(topic_id, p. N)`). Un identifiant d'appel
+(`HORIZON-CL5-2026-09`) transmis à `get_funding_call` renvoie une erreur qui liste les topics de
+cet appel et indique `search_funding_calls`. Les consignes interdisent d'inventer
+critères, dates ou budgets et d'affirmer l'éligibilité d'un utilisateur, mais la formulation
+reste celle du LLM : vérifier la réponse avec les sources affichées.
+
+## API FastAPI
+
+```powershell
+.\.venv\Scripts\python.exe -m grantpilot.api          # http://127.0.0.1:8000, doc interactive : /docs
+```
+
+| Méthode | Route | Rôle |
+|---|---|---|
+| GET | `/health` | état du service et présence du catalogue |
+| GET | `/calls?keyword=&programme=&domain=&action_type=&deadline_from=&deadline_to=` | recherche (`count`, `results`) |
+| GET | `/calls/{topic_id}` | fiche complète avec `evidence_quotes` (page + citation exacte) |
+| POST | `/calls/compare` `{"topic_ids": [...]}` | comparaison (2 à 10 topics) |
+| POST | `/ask` `{"question": "..."}` | agent : réponse, outils appelés, sources, avertissements |
+
+Chaque topic renvoie `field_pages` (pages de preuve par champ) et `source_pages`. Codes :
+404 topic inconnu (message indiquant si l'identifiant est un appel), 422 paramètres invalides,
+503 catalogue absent ou `GROQ_API_KEY` manquante pour `/ask`, 502 échec de l'agent (type seul).
+Les routes du catalogue n'utilisent ni Groq ni Qdrant ; `/ask` lance le serveur MCP par question.
+CORS : `GRANTPILOT_CORS_ORIGINS` (origines séparées par des virgules, vide = désactivé ;
+par défaut le serveur Vite local `http://localhost:5173`).
+
+## Lancer l'application complète
+
+```powershell
+# Développement (2 terminaux) : API + frontend avec rechargement à chaud
+.\.venv\Scripts\python.exe -m grantpilot.api           # http://127.0.0.1:8000
+cd frontend; npm install; npm run dev                  # http://localhost:5173 (proxy /api -> 8000)
+
+# Processus unique (build de production) : interface sur /, API sur /api, doc sur /api/docs
+cd frontend; npm run build; cd ..
+.\.venv\Scripts\python.exe -m grantpilot.serve         # http://127.0.0.1:8000
+```
+
+Le mode processus unique sert le build React et l'API sur la même origine (pas de CORS) ;
+les routes de l'interface (`/explorer`, `/compare`…) renvoient `index.html`.
+
+## Benchmark
+
+`eval/questions.jsonl` (versionné) : 65 questions (general 11, eligibility 12, dates_budgets 16,
+technical 12, multi_passage 7, unanswerable 7). Chaque question répondable cite un extrait
+**verbatim** et sa page physique, vérifiés dans les PDF ; `chunk_ids` liste les chunks indexés
+qui contiennent cet extrait. Les questions `unanswerable` n'ont aucune référence dans le corpus.
+
+```powershell
+.\.venv\Scripts\python.exe -m grantpilot.benchmark validate    # schéma et répartition, hors ligne
+.\.venv\Scripts\python.exe -m grantpilot.benchmark resolve     # recalcule chunk_ids après réingestion
+.\.venv\Scripts\python.exe -m grantpilot.benchmark retrieval --mode hybrid   # vector | hybrid-rrf | hybrid, sans Groq
+.\.venv\Scripts\python.exe -m grantpilot.benchmark agent       # affiche le nombre d'appels Groq prévus
+.\.venv\Scripts\python.exe -m grantpilot.benchmark agent --confirm   # exécute (24 questions, ~48-72 appels)
+.\.venv\Scripts\python.exe -m grantpilot.benchmark rescore     # règles actuelles sur les réponses enregistrées, sans Groq
+```
+
+`rescore` lit `eval/results/agent_results.json` (jamais modifié) et écrit
+`agent_results_rescored.json` / `agent_report_rescored.md`. Règle de réussite : toutes les
+vérifications applicables sont vraies et aucun topic_id non vérifié (un identifiant repris de
+la question n'en est pas un). Les nouvelles exécutions enregistrent aussi les arguments des outils.
+
+**Retrieval** (top 5, sans seuil) : Recall@k = part des extraits attendus d'une question dont au
+moins un chunk contenant figure dans les k premiers (1/0 si `match: any`) ; MRR = moyenne de
+1/rang du premier chunk pertinent (0 s'il n'est pas dans le top 5). Les questions sans document
+pertinent sont **exclues** de Recall et MRR (non définis) et mesurées à part : taux d'abstention
+au seuil 0.25 de la CLI. `page_recall@k` (document + page) sert de diagnostic. Si les
+`chunk_ids` ne correspondent plus à l'index, le benchmark s'arrête.
+
+**Agent** : métriques à règles fixes (outil choisi, succès des appels MCP, topic_id et pages
+cités, pages cohérentes avec les résultats d'outils, dates/budgets/TRL exacts, refus — heuristique).
+Fidélité, complétude et absence d'avis d'éligibilité : revue humaine (`agent_review.csv`).
+Aucun LLM ne note l'agent. Résultats et rapports : `eval/results/`.
 
 ## Tests
 

@@ -1,0 +1,16 @@
+{
+  "mode": "before",
+  "qdrant_url": "http://127.0.0.1:6333",
+  "requests": 5,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "api_startup_s": 0.04,
+  "ask_s": [
+    27.778,
+    28.475,
+    26.535,
+    16.353,
+    15.899
+  ],
+  "shutdown_total_s": 115.083
+}

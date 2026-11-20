@@ -1,0 +1,42 @@
+import axios, { AxiosError } from 'axios'
+
+import { config } from '../config'
+import type {
+  ApiErrorBody,
+  AskResponse,
+  CallRecord,
+  CompareResponse,
+  HealthResponse,
+  SearchFilters,
+  SearchResponse,
+} from '../types/api'
+
+/** Shared HTTP client. Thin wrappers only: all business logic stays in the FastAPI backend. */
+export const http = axios.create({
+  baseURL: config.apiBaseUrl,
+  timeout: config.apiTimeoutMs,
+  headers: { 'Content-Type': 'application/json' },
+})
+
+export const api = {
+  health: () => http.get<HealthResponse>('/health').then((r) => r.data),
+  searchCalls: (filters: SearchFilters = {}) =>
+    http.get<SearchResponse>('/calls', { params: filters }).then((r) => r.data),
+  getCall: (topicId: string) =>
+    http.get<CallRecord>(`/calls/${encodeURIComponent(topicId)}`).then((r) => r.data),
+  compareCalls: (topicIds: string[]) =>
+    http.post<CompareResponse>('/calls/compare', { topic_ids: topicIds }).then((r) => r.data),
+  ask: (question: string) => http.post<AskResponse>('/ask', { question }).then((r) => r.data),
+}
+
+/** Human-readable message for any API failure (backend detail when available). */
+export function apiErrorMessage(error: unknown): string {
+  if (error instanceof AxiosError) {
+    const detail = (error.response?.data as ApiErrorBody | undefined)?.detail
+    if (typeof detail === 'string') return detail
+    if (Array.isArray(detail)) return detail.map((d) => d.msg).join('; ')
+    if (!error.response) return `Backend unreachable at ${config.apiBaseUrl}`
+    return `Request failed (${error.response.status})`
+  }
+  return error instanceof Error ? error.message : 'Unknown error'
+}

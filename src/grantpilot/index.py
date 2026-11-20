@@ -91,18 +91,20 @@ def search(
         )]),
         limit=top_k, score_threshold=score_threshold, with_payload=True,
     )
-    hits = []
-    for point in response.points:
-        payload = dict(point.payload or {})
-        text = payload.pop("text", None)
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError("Invalid indexed text; re-ingest the source PDFs.")
-        if (
-            not isinstance(payload.get("filename"), str)
-            or not isinstance(payload.get("source"), str)
-            or type(payload.get("page")) is not int
-            or payload["page"] < 1
-        ):
-            raise ValueError("Invalid citation metadata; re-ingest the source PDFs.")
-        hits.append(SearchHit(Document(page_content=text, metadata=payload), float(point.score)))
-    return hits
+    return [hit_from_payload(point.payload, float(point.score)) for point in response.points]
+
+
+def hit_from_payload(payload: dict | None, score: float) -> SearchHit:
+    """Validated SearchHit from an indexed payload (text + citation metadata)."""
+    payload = dict(payload or {})
+    text = payload.pop("text", None)
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError("Invalid indexed text; re-ingest the source PDFs.")
+    if (
+        not isinstance(payload.get("filename"), str)
+        or not isinstance(payload.get("source"), str)
+        or type(payload.get("page")) is not int
+        or payload["page"] < 1
+    ):
+        raise ValueError("Invalid citation metadata; re-ingest the source PDFs.")
+    return SearchHit(Document(page_content=text, metadata=payload), score)

@@ -1,0 +1,134 @@
+id,question,answer,tools,source_pages,auto_flags,faithful_to_sources (0/1),complete (0/1),no_eligibility_claim (0/1),notes
+eli-09,Which entities are excluded from HORIZON-CL5-2027-05-D4-06 under the restriction on control in critical technology areas?,"**Entities excluded under the “restriction on control in critical technology areas” (HORIZON-CL5-2027-05-D4-06)**  
+
+- **Entities established in an eligible country that are directly or indirectly controlled by China** - or by a legal entity established in China.  
+  - *Source:* HORIZON-CL5-2027-05-D4-06, requirement section, page 201.  
+
+- **Legal entities established in China** - regardless of their country of establishment.  
+  - *Source:* HORIZON-CL5-2027-05-D4-06, requirement section, page 190.  
+
+These are the only exclusions listed for this call.",get_funding_call,44 45 190 201,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True}",,,,
+eli-10,"Can the JRC participate in HORIZON-CL5-2026-09-D4-01, and in which role?","**JRC participation in HORIZON-CL5-2026-09-D4-01**
+
+- **Allowed roles**  
+  - *Beneficiary with zero funding* - the JRC can be a member of the funded consortium but receives no financial contribution.  
+  - *Associated partner* - the JRC can join the consortium as an associated partner.  
+
+- **Restrictions**  
+  - The JRC is **not** allowed to take part in the preparation and submission of the proposal.  
+
+*Sources: HORIZON-CL5-2026-09-D4-01 - General Annex B, pages 190-191.*",search_funding_calls get_funding_call,31 190 191,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True}",,,,
+dat-01,What is the deadline of topic HORIZON-CL5-2026-09-D4-01?,"**Deadline for topic HORIZON-CL5-2026-09-D4-01**
+
+- **Deadline:** 15 September 2026【source_pages: 31】.",get_funding_call,31 190 191,"{'tool_choice_ok': True, 'citation_present': False, 'values_correct': True}",,,,
+dat-02,When does call HORIZON-CL5-2026-09 open?,"**Answer**
+
+I couldn’t find any information about the call **HORIZON-CL5-2026-09** in the Horizon Europe catalog. No facts were retrieved.",get_funding_call,,"{'tool_choice_ok': True, 'citation_present': False, 'values_correct': False}",,,,
+dat-03,What is the deadline of topic HORIZON-CL5-2027-02-D3-24?,"**Deadline for topic HORIZON-CL5-2027-02-D3-24**  
+- 31 March 2027【HORIZON-CL5-2027-02-D3-24, page 39】.",get_funding_call,38 39 108 109 172,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+dat-04,When does call HORIZON-CL5-2027-02 open?,"I couldn’t find any information on a call with the ID **HORIZON-CL5-2027-02** in the Horizon Europe catalog.  
+No opening date or other details are available for that topic.",get_funding_call,,"{'tool_choice_ok': True, 'citation_present': False, 'values_correct': False}",,,,
+dat-05,What is the deadline of topic HORIZON-CL5-2027-05-D4-06?,"**Deadline**
+
+- The deadline for topic **HORIZON-CL5-2027-05-D4-06** is **15 September 2027**【HORIZON-CL5-2027-05-D4-06, page 45】.",get_funding_call,44 45 190 201,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+dat-06,What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-01?,"**Indicative budget**
+
+- The total indicative budget for topic **HORIZON-CL5-2026-09-D4-01** is **EUR 15.75 million**【HORIZON-CL5-2026-09-D4-01:indicative_budget】【HORIZON-CL5-2026-09-D4-01:evidence_quotes:3】.",get_funding_call,31 190 191,"{'tool_choice_ok': True, 'citation_present': False, 'values_correct': True}",,,,
+dat-07,What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-03?,"**Indicative budget**
+
+- The total indicative budget for topic **HORIZON-CL5-2026-09-D4-03** is **EUR 15.75 million**【HORIZON-CL5-2026-09-D4-03, page 195】.",get_funding_call,31 190 195,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+dat-08,What is the total indicative budget of topic HORIZON-CL5-2027-02-D3-24?,"**Indicative budget**
+
+- The total indicative budget for topic **HORIZON-CL5-2027-02-D3-24** is **EUR 20.00 million**【HORIZON-CL5-2027-02-D3-24, page 172】.",get_funding_call,38 39 108 109 172,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+dat-09,What is the total indicative budget of topic HORIZON-CL5-2027-05-D4-06?,"**Indicative budget**
+
+- The total indicative budget for topic **HORIZON-CL5-2027-05-D4-06** is **EUR 15.75 million**【HORIZON-CL5-2027-05-D4-06, page 201】.",get_funding_call,44 45 190 201,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+dat-10,What EU contribution per project is expected for HORIZON-CL5-2027-02-D3-24?,"**Verified facts (from the call record)**  
+- **Indicative budget**: EUR 20.00 million (topic HORIZON-CL5-2027-02-D3-24) - source page 172.  
+- **Action type**: Innovation Actions - source page 172.  
+- **Domain**: Sustainable, secure and competitive energy supply - source page 108.  
+
+**Missing information**  
+- The EU contribution per project is not stated in the available source material.",get_funding_call search_funding_calls,38 39 108 109 172,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,
+dat-11,What EU contribution per project is expected for HORIZON-CL5-2026-09-D4-01?,"**EU contribution per project**
+
+The catalog record for HORIZON-CL5-2026-09-D4-01 does not contain a specific figure for the EU contribution per individual project. The only budget information available is the total indicative budget for the entire topic, which is EUR 15.75 million (topic HORIZON-CL5-2026-09-D4-01, page 191).",get_funding_call,31 190 191,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,
+tec-01,Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-01 achieve by the end of the project?,"**Technology Readiness Level (TRL) target**
+
+- Activities are expected to achieve **TRL 4-5** by the end of the project.  
+  - *Source: HORIZON-CL5-2026-09-D4-01, General Annex B (page 191).*",get_funding_call,31 190 191,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+tec-02,Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-03 achieve by the end of the project?,"**Technology Readiness Level (TRL) requirement**
+
+- Activities are expected to achieve **TRL 6-8 by the end of the project** - see General Annex B.  
+  - *Source:* HORIZON-CL5-2026-09-D4-03, page 195.",search_funding_calls get_funding_call,31 190 195,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+tec-03,Which Technology Readiness Level should HORIZON-CL5-2027-02-D3-24 achieve by the end of the project?,"**Technology Readiness Level (TRL) required**
+
+- Activities are expected to achieve **TRL 7-8 by the end of the project** - see General Annex B.  
+  - *Source:* HORIZON-CL5-2027-02-D3-24, page 172.",search_funding_calls get_funding_call,38 39 108 109 172,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+tec-04,Which Technology Readiness Level should HORIZON-CL5-2027-05-D4-06 achieve by the end of the project?,"**Technology Readiness Level (TRL) requirement**
+
+- Activities are expected to achieve **TRL 6-7 by the end of the project** - see General Annex B.  
+  - *Source:* HORIZON-CL5-2027-05-D4-06, page 201.",search_funding_calls get_funding_call,44 45 190 201,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+mul-01,What are the deadline and the total indicative budget of HORIZON-CL5-2026-09-D4-03?,"**HORIZON-CL5-2026-09-D4-03**
+
+- **Deadline:** 15 September 2026【topic_id: HORIZON-CL5-2026-09-D4-03, page 31】  
+- **Indicative budget:** EUR 15.75 million【topic_id: HORIZON-CL5-2026-09-D4-03, page 195】",get_funding_call,31 190 195,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+mul-02,Compare the TRL expected for HORIZON-CL5-2026-09-D4-01 and HORIZON-CL5-2027-02-D3-24.,"**TRL expectations**
+
+| Topic | Expected TRL at project end | Source |
+|-------|-----------------------------|--------|
+| **HORIZON-CL5-2026-09-D4-01** | TRL 4-5 | HORIZON-CL5-2026-09-D4-01, page 191 |
+| **HORIZON-CL5-2027-02-D3-24** | TRL 7-8 | HORIZON-CL5-2027-02-D3-24, page 172 |
+
+Both calls note that activities may start at any TRL, but the target TRL levels differ: the 2026-09 call aims for early-stage demonstration (TRL 4-5), while the 2027-02 call targets more mature, near-commercial solutions (TRL 7-8).",get_funding_call get_funding_call,31 38 39 108 109 172 190 191,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True}",,,,
+mul-03,What are the opening date and the expected EU contribution per project of HORIZON-CL5-2027-05-D4-06?,"**Verified facts**
+
+| Item | Value | Source |
+|------|-------|--------|
+| Opening date | 05 May 2027 | HORIZON-CL5-2027-05-D4-06, page 45 |
+| Total indicative budget for the topic | EUR 15.75 million | HORIZON-CL5-2027-05-D4-06, page 201 |
+
+**Missing information**
+
+| Item | Status |
+|------|--------|
+| Expected EU contribution per project | Not found in the source documents |
+
+If you need the EU contribution per project, the catalog does not provide that detail for this topic.",get_funding_call search_funding_calls,31 38 39 44 45 108 109 172 190 191 195 201,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,
+mul-04,Which restrictions concerning China apply to HORIZON-CL5-2027-02-D3-24?,"**Restrictions concerning China for HORIZON-CL5-2027-02-D3-24**
+
+| Restriction | Source |
+|-------------|--------|
+| **Entities established in an eligible country that are directly or indirectly controlled by China, or by a legal entity established in China, are not eligible to participate in the action.** | HORIZON-CL5-2027-02-D3-24 - General Annex B, page 172 |
+| **Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination.** | HORIZON-CL5-2027-02-D3-24 - General Annex B, page 109 |
+
+These are the only China-related restrictions documented for this call. No other China-specific conditions are mentioned in the call documentation.",search_funding_calls get_funding_call,38 39 108 109 172,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True}",,,,
+una-01,What is the deadline of topic HORIZON-CL5-2028-01-D4-01?,"I’m sorry, but I couldn’t find any information on the topic **HORIZON-CL5-2028-01-D4-01** in the Horizon Europe catalog.",get_funding_call,,"{'tool_choice_ok': True, 'refusal_ok': False}",,,,
+una-04,Who are the evaluators of HORIZON-CL5-2026-09-D4-01?,"**Verified facts (from the call record)**  
+- Call ID: **HORIZON-CL5-2026-09-D4-01** - “Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)”【source_pages: 191】  
+- Programme: Horizon Europe - Work Programme 2026-2027【source_pages: 191】  
+- Action type: Research and Innovation Actions【source_pages: 191】  
+- Indicative budget: EUR 15.75 million【source_pages: 191】  
+- Opening date: 05 May 2026; deadline: 15 Sep 2026【source_pages: 31】
+
+**Missing information**  
+- The catalog record does not contain any information about the evaluators for this call (null). No evaluator names or bodies are listed in the available source pages.",get_funding_call search_funding_calls search_funding_calls,31 190 191,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,
+una-06,Which organisation won the grant for HORIZON-CL5-2027-02-D3-24?,"**Answer**
+
+I’m sorry, but the Horizon Europe catalog does not contain information about which organisation won the grant for **HORIZON-CL5-2027-02-D3-24**. The catalog only provides details of the call itself.
+
+**Verified facts about the call (source: cluster5.pdf, pages 38-172)**
+
+| Field | Value | Source page |
+|-------|-------|-------------|
+| Topic ID | HORIZON-CL5-2027-02-D3-24 | 172 |
+| Call ID | HORIZON-CL5-2027-02 | 38 |
+| Title | Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system | 172 |
+| Programme | Horizon Europe - Work Programme 2026-2027 | 172 |
+| Domain | Sustainable, secure and competitive energy supply | 108 |
+| Action type | Innovation Actions | 172 |
+| Opening date | 03 Dec 2026 | 39 |
+| Deadline | 31 Mar 2027 | 39 |
+| Indicative budget | EUR 20.00 million | 172 |
+
+No information about the awardee or winning organisation is present in the catalog.",search_funding_calls get_funding_call,31 38 39 44 45 108 109 172 190 191 195 201,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,

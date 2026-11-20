@@ -19,10 +19,29 @@ def test_cli_search_and_empty_ask_without_groq(monkeypatch, capsys, embedder):
     monkeypatch.setattr(cli, "connect", lambda settings: SimpleNamespace(close=lambda: None))
     monkeypatch.setattr(cli, "load_embedder", lambda: embedder)
     monkeypatch.setattr(cli, "search", lambda *args, **kwargs: [])
+    monkeypatch.setattr(cli, "hybrid_search", lambda *args, **kwargs: [])
     assert cli.main(["search", "research"]) == 0
     assert capsys.readouterr().out.strip() == "[]"
     assert cli.main(["ask", "research"]) == 0
     assert MISSING_EVIDENCE in capsys.readouterr().out
+    assert cli.main(["search", "research", "--mode", "vector"]) == 0
+    assert capsys.readouterr().out.strip() == "[]"
+
+
+def test_cli_hybrid_mode_applies_the_cosine_gate(monkeypatch, capsys, embedder):
+    from langchain_core.documents import Document
+
+    from grantpilot.index import SearchHit
+    monkeypatch.setattr(cli, "connect", lambda settings: SimpleNamespace(close=lambda: None))
+    monkeypatch.setattr(cli, "load_embedder", lambda: embedder)
+    hit = lambda cosine: SearchHit(Document(page_content="t", metadata={
+        "source": "a.pdf", "filename": "a.pdf", "page": 1, "chunk_id": "c", "vector_score": cosine}), 0.03)
+    monkeypatch.setattr(cli, "hybrid_search", lambda *a, **k: [hit(0.10), hit(None)])
+    assert cli.main(["search", "research"]) == 0
+    assert capsys.readouterr().out.strip() == "[]"  # best cosine 0.10 < 0.25: nothing returned
+    monkeypatch.setattr(cli, "hybrid_search", lambda *a, **k: [hit(0.60)])
+    assert cli.main(["search", "research"]) == 0
+    assert '"vector_score": 0.6' in capsys.readouterr().out
 
 
 def test_cli_invalid_limit_fails_before_loading_model(monkeypatch, capsys):

@@ -1,0 +1,25 @@
+{
+  "mode": "after",
+  "qdrant_url": "http://localhost:6333",
+  "requests": 5,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.10",
+  "api_startup_s": 0.043,
+  "mcp_session_ready_s": 2.632,
+  "warmup_remaining_s": 32.069,
+  "ask_s": [
+    4.107,
+    4.103,
+    4.111,
+    4.096,
+    4.092
+  ],
+  "search_documents_s": [
+    4.106,
+    4.119,
+    4.074,
+    4.081,
+    4.101
+  ],
+  "shutdown_total_s": 76.638
+}
