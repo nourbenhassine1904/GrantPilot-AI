@@ -1,0 +1,168 @@
+# Démonstration du 18 décembre 2026
+
+## Démarrage rapide pour le poste déjà préparé
+
+Ouvrir Docker Desktop dans le menu Démarrer et attendre que le moteur soit prêt. Prévoir plusieurs minutes avant l’oral. Dans une première fenêtre PowerShell, démarrer le conteneur existant puis le site. Le lanceur passe directement par Python du projet et règle les variables hors ligne dans la fenêtre courante.
+
+```powershell
+Set-Location C:\GrantPilot-AI
+docker compose up -d --no-recreate --pull never qdrant
+docker compose ps qdrant
+.\deliverables\Start-GrantPilot.ps1
+```
+
+Dans une seconde fenêtre PowerShell, attendre que la santé de l’API indique `catalog=True` et `mcp=ready`. Le lanceur vérifie les quatre fiches, effectue une recherche locale, exécute les six outils et le rejeu. Laisser le terminal sur la fin de la trace. En cas de démarrage incomplet du serveur, attendre puis reprendre cette fenêtre.
+
+```powershell
+Set-Location C:\GrantPilot-AI
+Invoke-RestMethod 'http://127.0.0.1:8000/api/health'
+.\deliverables\Start-GrantPilot.ps1 -Replay
+```
+
+Si l’exécution des scripts est bloquée, suivre les blocs manuels ci-dessous. Ne pas modifier la politique de sécurité. Le site unique sert React et FastAPI sur le port 8000. Pour utiliser 8010, ajouter `-Port 8010` aux deux appels du lanceur et modifier les URL. Ne pas lancer deux serveurs sur le même port.
+
+### Une minute pendant la diapositive 13
+
+- **0–15 s** · Préparer [le comparatif](http://127.0.0.1:8000/compare?ids=HORIZON-CL5-2026-09-D4-01,HORIZON-CL5-2026-09-D4-03). Dire « Même clôture, deux types d’action. »
+- **15–35 s** · Préparer [la fiche](http://127.0.0.1:8000/explorer/HORIZON-CL5-2026-09-D4-01) sur un contrôle vide déjà exécuté. Saisir Russia puis relancer. Dire « La restriction de participation est documentée. Le financement reste à vérifier. »
+- **35–55 s** · Afficher la fin du rejeu et le PDF local à la page 191. Dire « L’outil a consulté SQLite sur ce poste. Les deux tours du modèle sont enregistrés. Le total est de 15,75 M€. »
+- **55–60 s** · Revenir à la diapositive 14. Si l’application bloque, utiliser les captures de la livraison et annoncer que la manipulation est remplacée par des traces.
+
+## Procédure manuelle et parcours complet sans Groq
+
+Prévoir deux fenêtres PowerShell et Chrome sur le poste préparé. Le catalogue local,
+les trois PDF, les dépendances, les poids MiniLM, le build React et le volume Qdrant
+doivent rester en place. Ne pas réingérer pendant la démonstration.
+
+### Avant l’entrée du jury
+
+Dans chaque fenêtre, l’activation du venv est facultative car les commandes visent son exécutable directement. Elle s’effectue après avoir rejoint le dépôt.
+
+```powershell
+Set-Location C:\GrantPilot-AI
+.\.venv\Scripts\Activate.ps1
+```
+
+Ouvrir Docker Desktop depuis le menu Démarrer s’il est fermé. Dans la première fenêtre,
+vérifier le conteneur et la collection. Si le conteneur existe déjà et tourne, passer
+directement à `docker compose ps`. La commande `up` ne télécharge pas d’image.
+
+```powershell
+Set-Location C:\GrantPilot-AI
+docker compose up -d --no-recreate --pull never qdrant
+docker compose ps qdrant
+$q = (Invoke-RestMethod 'http://127.0.0.1:6333/collections/grantpilot_minilm_final_v1').result
+$q | Select-Object status,points_count
+$q.config.params.vectors
+if ($q.status -ne 'green' -or $q.points_count -ne 1450 -or $q.config.params.vectors.size -ne 384 -or $q.config.params.vectors.distance -ne 'Cosine') { throw 'Index final à vérifier' }
+```
+
+Exécuter ce bloc **dans les deux fenêtres**. Les variables et le retrait de la clé
+restent limités au terminal courant. Le fichier `.env` demeure intact.
+
+```powershell
+Set-Location C:\GrantPilot-AI
+$py = '.\.venv\Scripts\python.exe'
+$env:QDRANT_URL = 'http://127.0.0.1:6333'
+$env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
+$env:HF_HOME = (Resolve-Path .cache/huggingface).Path
+$env:HF_HUB_OFFLINE = '1'
+$env:PYTHON_DOTENV_DISABLED = '1'
+$env:PYTHONUTF8 = '1'
+$env:LANGSMITH_TRACING = 'false'
+$env:LANGCHAIN_TRACING_V2 = 'false'
+Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+& $py -V
+Test-Path data/processed/catalog.db
+Test-Path frontend/dist/index.html
+```
+
+Les deux contrôles doivent renvoyer True. Si le frontend manque, compiler avant le
+passage avec `npm.cmd --prefix frontend run build -- --emptyOutDir=false`.
+Dans la première fenêtre, lancer l’API et le frontend compilé ensemble.
+
+```powershell
+& $py -m grantpilot.serve --host 127.0.0.1 --port 8000
+```
+
+Dans la seconde, attendre `catalog=True` et `mcp=ready`. Relancer le contrôle si
+le préchauffage est en cours. Il a pris environ 29 s lors de la répétition.
+
+```powershell
+$api = 'http://127.0.0.1:8000/api'
+Invoke-RestMethod "$api/health"
+(Invoke-RestMethod "$api/calls").count
+```
+
+### Devant le jury
+
+1. Ouvrir [Funding Explorer](http://127.0.0.1:8000/explorer). Montrer quatre fiches
+   structurées et distinguer ce catalogue du corpus de 406 pages.
+2. Cliquer sur Smart Buildings, `HORIZON-CL5-2026-09-D4-01`. L’appel est clos.
+   Montrer la date du 15 septembre 2026 p. 31 et le budget total de 15,75 M€ p. 191.
+   Comparer avec 5,25 M€ par projet. Ouvrir `data/raw/cluster5.pdf` à la page
+   physique 191. Parcourir les exigences, les pièces et le tableau des preuves.
+3. Dans la seconde fenêtre, exécuter la recherche locale. Montrer `source`, `page`,
+   `chunk_id`, `start_index` et le texte. Le tableau p. 32 complète la fiche p. 191.
+
+```powershell
+& $py -m grantpilot search "total indicative budget HORIZON-CL5-2026-09-D4-01" -k 3
+```
+
+4. Ouvrir [Compare Opportunities](http://127.0.0.1:8000/compare), cocher D4-01
+   et D4-03 de l’appel 2026-09. Le tableau apparaît automatiquement. Comparer
+   Research and Innovation Actions et Innovation Actions. Vérifier aussi le JSON.
+
+```powershell
+$t = 'HORIZON-CL5-2026-09-D4-01'
+$body = @{topic_ids=@($t,'HORIZON-CL5-2026-09-D4-03')} | ConvertTo-Json
+(Invoke-RestMethod "$api/calls/compare" -Method Post -ContentType 'application/json' -Body $body).action_type
+```
+
+5. Revenir sur D4-01, section **Eligibility pre-check**. Cliquer **Run pre-check**
+   sans saisie. Attendre **Indeterminate**. Saisir `Russia`. L’ancien résultat
+   doit disparaître immédiatement. Relancer et montrer **Not satisfied**, le motif,
+   les preuves des annexes et la réserve. Remplacer par `Frnace` et vérifier
+   l’incertitude. Dans **Documents to prepare**, ouvrir les preuves de la partie A.
+6. Pour le cas favorable limité aux règles contrôlées, ouvrir D3-24 de 2027-02.
+   Saisir `France`, `Public body`, plan d’égalité **Yes**, contrôle chinois **No**,
+   satellite **No**, partenaires `France, Germany, Spain`. Montrer **Satisfied**,
+   la condition satellite **Not applicable** et les conditions non évaluées.
+   Rappeler que l’autorité de financement reste seule décisionnaire.
+7. Présenter les outils. Le premier client démarre le serveur stdio, découvre six
+   schémas et appelle trois outils du catalogue. Le second exerce les six, vérifie
+   le topic inconnu et rejoue dat-06 dans LangGraph. Le chargement du second client
+   est indépendant de celui de l’API. Lancer ce bloc à l’avance si le temps est court.
+
+```powershell
+& $py -m grantpilot.mcp_client
+& $py eval/demo_offline.py
+```
+
+8. Annoncer « Les deux tours de modèle sont enregistrés. Le graphe et la consultation
+   MCP s’exécutent maintenant. » Suivre la trace question → choix enregistré →
+   `get_funding_call` → réponse archivée → contrôle p. 191. Ne pas présenter
+   le niveau de confiance comme une probabilité. L’onglet Assistant exige une clé.
+9. Montrer le [tableau de recherche](../docs/EVALUATION.md) et les résultats de génération.
+   Distinguer 102 questions de recherche, 50 questions agent et 9 réponses du dernier
+   échantillon de 15. Montrer 3/8 pages exactes et les six absences. Ouvrir si besoin
+   [la grille de lecture des réponses enregistrées](../eval/final_validation/phase3/review.md).
+
+### Arrêt et récupération
+
+- Les clients quittent seuls. Dans la première fenêtre, utiliser Ctrl+C. Vérifier que
+  `Test-NetConnection 127.0.0.1 -Port 8000 -InformationLevel Quiet` renvoie False.
+  En cas de terminal bloqué, identifier le PID avec `netstat.exe -ano -p TCP | Select-String '127\.0\.0\.1:8000'`.
+  Comparer avec le PID Uvicorn affiché au lancement. Seulement pour ce processus démarré
+  par vous et confirmé à l’écoute, exécuter `Stop-Process -Id (Read-Host 'PID Uvicorn confirmé')`.
+  Fermer les deux terminaux. Laisser tourner le conteneur déjà actif avant la séance.
+  Si vous l’avez démarré pour la séance et qu’il est inutilisé, `docker compose stop qdrant`
+  préserve le volume. Aucun nettoyage de données.
+- Si le port est occupé, choisir `--port 8010` et remplacer 8000 dans les liens et contrôles.
+- Si Qdrant manque, contrôler Docker Desktop, le projet Compose, le volume et la collection.
+  Redémarrer le service puis le site après rétablissement. Ne pas basculer sur les 61 passages.
+  En mode dégradé, utiliser le catalogue, la comparaison, les règles, les PDF et le premier
+  client MCP. Montrer les résultats archivés pour la recherche. Si SQLite ou les PDF manquent,
+  limiter la présentation aux archives et annoncer la panne.
+- Si Groq est indisponible ou refuse une requête, ne pas réessayer. Le parcours local fonctionne
+  indépendamment du fournisseur. Un 503 sur `/api/ask` est attendu sans clé.

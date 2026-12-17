@@ -1,7 +1,7 @@
 # GrantPilot AI — Architecture
 
 Agentic funding-opportunity and compliance intelligence over the Horizon Europe 2026-2027 work
-programme. Every value shown to a user is traceable to a document and a physical PDF page.
+programme. Catalog evidence uses physical PDF pages. Model output can still misstate a fact.
 
 ## 1. Global architecture
 
@@ -24,7 +24,7 @@ flowchart LR
     subgraph Backend["Python backend"]
         MCP["MCP server (stdio)<br/>6 read-only tools"]
         AG["LangGraph agent<br/>Groq chat model"]
-        API["FastAPI<br/>/calls, /calls/compare, /ask"]
+        API["FastAPI<br/>catalogue, comparaison, conformité, /ask"]
     end
 
     UI["React + Vite frontend<br/>Dashboard · Explorer · Compare · Assistant"]
@@ -35,6 +35,10 @@ flowchart LR
     Q --> MCP
     MCP <-->|tools/list, tools/call| AG
     S --> API
+    Sources --> C["compliance.py<br/>règles et extraits vérifiés"]
+    S --> C
+    C --> API
+    C --> MCP
     AG --> API
     API <-->|JSON over HTTP, /api| UI
 ```
@@ -48,7 +52,7 @@ flowchart LR
 | Agent | `agent.py` | LangGraph model ↔ tools loop, evidence checks, confidence level |
 | API | `api.py`, `serve.py` | FastAPI routes, CORS, single-process deployment serving the React build |
 | UI | `frontend/` | React 19, TypeScript, Tailwind 4, React Router, Axios |
-| Evaluation | `benchmark/`, `eval/` | 65-question dataset, retrieval and agent benchmarks |
+| Evaluation | `benchmark/`, `eval/` | 65 + 37 retrieval questions, 50 agent questions with overlap across tasks |
 
 ## 2. RAG pipeline
 
@@ -126,7 +130,7 @@ sequenceDiagram
     API->>AG: question
     AG->>CL: tools/list (once)
     CL->>SV: initialize + tools/list
-    SV-->>CL: 4 tool schemas (JSON Schema)
+    SV-->>CL: 6 tool schemas (JSON Schema)
     AG->>CL: tools/call(name, args)
     CL->>SV: JSON-RPC over stdio
     SV->>DB: parameterized SQL / hybrid search
@@ -174,3 +178,33 @@ question, ≈ 0.12 s with the persistent session (`eval/results/perf/`, script `
 - Development: `python -m grantpilot.api` + `npm run dev` (Vite proxies `/api`).
 - Single process: `python -m grantpilot.serve` serves the React build on `/` and the API on `/api`.
 - CORS: explicit origins (`GRANTPILOT_CORS_ORIGINS`), no credentials.
+
+## 6. Contrôles de la version de soutenance
+
+Le pipeline RAG de la CLI (`rag.py`) contrôle les identifiants de passages. L’agent
+(`agent.py`) construit séparément les sources à partir des résultats MCP. Le graphe
+alterne modèle et outils. Après la sortie du graphe, `run_agent` vérifie les références,
+les plages inclusives et certains chiffres ou extraits en regard du PDF. Les contrôles
+ne démontrent pas l’équivalence sémantique de chaque phrase. Une page isolée sans
+référence exploitable ne suffit plus. Une plage inversée ou de plus de 100 pages est signalée.
+
+Le serveur conserve sa limite de huit passages par recherche. Pour chaque question,
+le nœud outils sérialise en JSON compact et retranche la longueur de chaque résultat
+d’une enveloppe indicative de 5 600 caractères. Il écarte les UUID déjà communiqués
+et garde les premiers passages entiers dans l’ordre du classement, dont au moins le
+premier inédit par recherche. Une fiche structurée reste entière. Les sources de l’agent
+ne contiennent que les éléments transmis. Les traces brutes MCP restent indépendantes.
+Le contrôle en tokens du script de campagne reste déterminant et peut encore refuser
+une requête. Il ne s’applique pas automatiquement à la route API.
+
+Les règles de conformité utilisent les listes des annexes, les exceptions du topic
+et des citations revérifiées sur disque. Une condition sans preuve vérifiée reste
+indéterminée. Un échec explicite prime sur l’inconnu. Les critères non applicables
+sont exclus. Aucun statut n’établit une éligibilité officielle. Le formulaire appelle
+directement ces règles. La voie conversationnelle filtre aussi les faits proposés
+par le modèle. Les expressions anglaises reconnues sont limitées, surtout pour les
+booléens. Pour les autres formulations, préférer les champs structurés.
+
+Le mode de démonstration désactive dotenv dans le parent et le processus MCP.
+Le client de rejeu injecte les tours archivés de dat-06 dans le même graphe en
+exécutant la fiche sur le catalogue local. Aucun modèle distant n’est initialisé.

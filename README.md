@@ -3,8 +3,25 @@
 Python 3.12 : PDF → PyMuPDF → chunks LangChain → MiniLM local (CPU, 384 dimensions)
 → Qdrant → recherche hybride (BM25 + vecteurs) → réponse sourcée par Groq via une chaîne LangChain.
 
-Documentation de soutenance : [architecture et diagrammes](docs/ARCHITECTURE.md) ·
-[méthodologie et résultats d'évaluation](docs/EVALUATION.md).
+## Soutenance du 18 décembre 2026
+
+[Livrables et ordre de lecture](deliverables/INDEX.md) · [Rapport](docs/FINAL_REPORT.md) · [Revue IA](docs/review/AI_REVIEW_SUMMARY.md) · [Bilan de livraison](docs/FINAL_DELIVERY.md)
+
+Le parcours local est prêt avec réserves. Les deux passes de la même IA concernent neuf textes historiques. Aucune validation humaine indépendante ou nouvelle mesure de qualité après correction n’est revendiquée.
+
+Commencer par le [guide hors ligne](docs/DEMO_GUIDE.md). Il utilise les trois PDF, le catalogue,
+MiniLM et la collection déjà présents sur le poste. Une copie Git seule ne contient pas ces données.
+Le client [demo_offline.py](eval/demo_offline.py) exécute les six outils MCP et le graphe avec
+deux tours de modèle enregistrés. La génération en direct reste désactivée pour cette démonstration.
+
+[Rapport](docs/FINAL_REPORT.md) · [Plan à quatre voix](docs/PRESENTATION_PLAN.md) ·
+[Architecture](docs/ARCHITECTURE.md) · [Évaluation et revue](docs/EVALUATION.md) ·
+[Validation, intégrité et préparation Git](docs/FINAL_VALIDATION.md)
+
+Le 17 décembre, le classement hybride a obtenu un Recall@5 de 0,8103 sur 58 questions
+avec preuve et de 0,9062 sur 32 questions réservées avec preuve. La campagne Groq historique a
+produit 9 réponses sur 15, dont 7 réussites automatiques et 4 strictes. Ces résultats précèdent
+les dernières corrections. La fidélité reste à évaluer par deux lectrices indépendantes par réponse.
 
 > Qdrant : utiliser `QDRANT_URL=http://127.0.0.1:6333`. Sous Windows, `localhost` tente d'abord
 > IPv6 alors que Qdrant n'écoute qu'en IPv4 (`compose.yaml`) : environ 2 s perdues par requête.
@@ -20,14 +37,14 @@ Le découpage respecte paragraphes et phrases lorsque possible, avec un budget d
 Sur un poste déjà préparé, démarrer Docker Desktop, puis exécuter depuis la racine dans PowerShell.
 
 ```powershell
-docker compose up -d qdrant
+docker compose up -d --no-recreate --pull never qdrant
 $env:QDRANT_URL = 'http://127.0.0.1:6333'
 $env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
 $env:HF_HOME = (Resolve-Path .cache/huggingface).Path
 $env:HF_HUB_OFFLINE = '1'
 $env:PYTHON_DOTENV_DISABLED = '1'
 Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
-.\.venv\Scripts\python.exe -m grantpilot search "total indicative budget HORIZON-CL5-2026-09-D4-01" -k 3
+.\.venv\Scripts\python.exe eval/demo_offline.py
 .\.venv\Scripts\python.exe -m grantpilot.serve --host 127.0.0.1 --port 8000
 ```
 
@@ -136,8 +153,9 @@ L'ingestion n'est pas transactionnelle et doit être exécutée sans recherche
 concurrente. En cas d'interruption, relancer l'ingestion avant d'interroger.
 
 Qdrant écoute uniquement sur `127.0.0.1:6333` et persiste dans un volume Docker
-nommé. `docker compose down` conserve les données. Les questions et les chunks
-retrouvés sont envoyés à Groq uniquement pour `ask`.
+nommé. Les commandes de génération (`ask`, agent, client avec `--ask`, benchmarks live)
+et la route `/ask` peuvent transmettre questions, schémas et preuves à Groq.
+Les exemples de génération ci-dessous sont réservés à une session ultérieure autorisée.
 
 ## Catalogue des appels (SQLite)
 
@@ -298,18 +316,16 @@ Aucun LLM ne note l'agent. Résultats et rapports : `eval/results/`.
 $env:GRANTPILOT_MODEL_TEST = "1"
 .\.venv\Scripts\python.exe -m pytest -q tests/test_local_model.py
 Remove-Item Env:GRANTPILOT_MODEL_TEST
-# Facultatif : Qdrant Docker + vrai MiniLM + CLI, collection temporaire nettoyée
-$env:GRANTPILOT_SERVER_TEST = "1"
-.\.venv\Scripts\python.exe -m pytest -q tests/test_server.py
-Remove-Item Env:GRANTPILOT_SERVER_TEST
+# Contrôle du serveur existant en lecture seule
+.\.venv\Scripts\python.exe eval/verify_corpus.py
 ```
 
 Les tests standard créent de vrais PDF temporaires et utilisent Qdrant en mémoire,
 un encodeur déterministe et un modèle de réponse simulé. Ils vérifient extraction,
 pages vides/chiffrées, métadonnées, découpage, réingestion, recherche sans Groq,
 chaîne LangChain et refus des fausses citations. Les tests facultatifs valident
-MiniLM réel et le service Docker avec la CLI. La pertinence sur votre corpus et
-un appel réel à Groq restent à vérifier avec vos PDF et votre clé.
+MiniLM réel et le service Docker avec la CLI. Laisser `GRANTPILOT_SERVER_TEST=0` pour
+la soutenance car ce test crée puis supprime sa propre collection.
 
 APIs de référence : [PyMuPDF](https://pymupdf.readthedocs.io/en/latest/recipes-text.html),
 [découpage LangChain](https://docs.langchain.com/oss/python/integrations/splitters/recursive_text_splitter),

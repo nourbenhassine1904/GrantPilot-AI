@@ -96,7 +96,95 @@ MCP vide sans erreur reste une réussite de protocole. Aucun des 43 appels assoc
 réponses terminées n'était une recherche documentaire. Cette série ne valide donc pas la
 génération sur le nouveau RAG.
 
-### Protocole proposé pour la Phase 3, non exécuté
+## Campagne réelle du 17 décembre, avant les dernières corrections
+
+Le [protocole figé](../eval/final_validation/phase3/protocol.json) et les
+[13 enregistrements](../eval/final_validation/phase3/raw.jsonl) font foi.
+Les [métriques](../eval/final_validation/phase3/metrics.json) ont été reproduites
+par `python eval/phase3_metrics.py` sans option d’écriture. Ne pas utiliser
+`--final` et ne pas relancer le script de génération.
+
+**Effectifs.** Les deux jeux de recherche ont 65 et 37 textes distincts sans intersection,
+soit 102. Pour la génération, 24 questions du premier jeu portent une attente agent.
+Les 26 de `agent_questions_v2.jsonl` portent ce total à 50 textes distincts.
+Parmi ces 26, quatre textes figurent aussi dans le jeu principal et cinq dans le réservé.
+Les trois fichiers réunis donnent 119 formulations distinctes après passage en minuscules et
+suppression des espaces périphériques. Les 15 questions du protocole constituent un sous-ensemble
+de régression. Les deux exécutions de novembre et celle de décembre restent séparées.
+
+| Mesure | Résultat et population |
+|---|---|
+| Couverture | 13/15 démarrées, 9/15 produites (60 %), soit 9/13 démarrées |
+| Absences | 4/13 erreurs techniques et 2/15 non démarrées |
+| Succès automatique | 7/9 standard, 4/9 strict. Sur le plan entier, 7 et 4 succès observés sur 15 |
+| Valeurs attendues | 4/6 sur les réponses avec contrôle de valeurs |
+| Choix des outils | 9/9 selon la règle du benchmark |
+| MCP | 20/21 exécutions sans erreur, dont 12/13 pour les réponses produites |
+| Citations | 8/8 présentes, 8/8 dans les pages renvoyées, 3/8 exactes selon les attendus |
+| Références | 33/33 existantes sur 8 réponses, 3/5 extraits reconnus par le contrôle automatique |
+| Refus | 1/1 applicable parmi les réponses produites (una-01) |
+| Temps écoulé | Médiane de 124,154 s pour les neuf réponses, attente du limiteur incluse |
+| Consommation | 30 appels chat HTTP 200 et une sonde de métadonnées. 67 749 tokens entrants et 5 527 sortants |
+| Coût calculé | (67 749 × 0,17 + 5 527 × 0,36) / 1 000 000 = 0,01350705 USD aux tarifs du protocole. Réservation maximale de 0,0417 USD |
+
+La comparaison appariée sur neuf textes donne dans les deux versions 7/9 standard et
+4/9 strict. Aucune progression globale observée. Ces mesures ne quantifient ni la fidélité
+humaine ni la performance de la version corrigée. Les absences ne sont pas des refus réussis.
+
+**Précision des pages.** Pour mul-02, les pages 109 et 190 s’ajoutent à 172 et 191.
+Pour eli-09, la page 190 s’ajoute à 201. Les trois profils elp citent plusieurs règles
+au-delà des références ciblées. La règle stricte exclut toute page supplémentaire et accepte
+un sous-ensemble pertinent lorsque `match=any`, comme pour doc-06 (27 parmi 27 et 202).
+Une [revue documentaire IA](review/AI_REVIEW_SUMMARY.md) complète désormais ces contrôles. La revue humaine indépendante reste ouverte. L’agent vérifie désormais chaque page d’un intervalle.
+Les scores historiques et le code de notation figé sont conservés.
+
+**Profils.** Pour elp-01, le moteur rejette la participation au titre de la restriction Russie
+et laisse le financement indéterminé. La réponse enregistrée qualifie aussi le financement
+de non satisfait. Pour elp-04, l’absence déclarée de plan d’égalité fonde le résultat négatif.
+Le consortium imaginé par le modèle a été écarté avant MCP. Dans les deux textes, « NOT SATISFIED »
+avec espace ne reproduit pas le littéral `NOT_SATISFIED` attendu. Ne pas corriger les scores
+manuellement. Pour elp-06, les critères évalués applicables sont satisfaits, la condition satellite
+ne s’applique pas et les exigences non évaluées restent à vérifier.
+
+**Recherche.** Les dix fichiers de classement du 17 décembre ont été contrôlés à partir
+des lignes par question. Les deux reprises hybrides de phase 3 reproduisent le tableau de phase 2.
+Leurs latences médianes après la première recherche sont de 169,83 ms sur le principal et
+146,69 ms sur le réservé. Les p95 sont de 502,33 et 413,97 ms. Le diagnostic de
+[phase 3](../eval/final_validation/phase3/abstention.json) confirme le rejet de una-01 et
+la perte de hld-13. L’abstention reste faible.
+
+### Relecture de phase 5
+
+Évaluation documentaire assistée par IA, réalisée en deux passes sur les réponses historiques. Elle ne constitue pas une évaluation humaine indépendante.
+
+Les 18 lectures des neuf réponses et les neuf arbitrages sont documentés dans la [synthèse](review/AI_REVIEW_SUMMARY.md). Les six absences restent sans note. La relecture retient 4/8 appréciations satisfaisantes pour les citations et une alerte critique sur elp-01. Le score de pages exactes reste 3/8 selon les attendus automatiques. Aucune réponse nouvelle après correction.
+
+### Protocole humain distinct, non réalisé
+
+1. Attribuer les lettres A à D. Chacune conserve une copie privée de sa grille
+   [A](review/A.csv), [B](review/B.csv), [C](review/C.csv) ou [D](review/D.csv).
+   Les 5 + 4 + 5 + 4 lignes reprennent exactement la [grille source](../eval/final_validation/phase3/review.csv).
+2. Avant de lire les scores, consulter la [fiche par réponse](../eval/final_validation/phase3/review.md),
+   le champ `answer` livré et les preuves `tool_trace[].output` du JSONL au même identifiant.
+   Vérifier les pages physiques dans les PDF. Distinguer les sorties initiales du texte livré.
+3. Noter indépendamment **facts** (chiffres, unités, dates et statuts), **relevance**
+   (réponse à la demande), **faithfulness** (chaque affirmation découle des preuves),
+   **citations** (page, champ et extrait) et **abstention** (refus ou réserve justifiés).
+   Utiliser 2 si correct, 1 si partiel, 0 si erroné, NA seulement si inapplicable avec motif.
+   Dans **evidence_and_reason**, indiquer fichier, page ou outil, affirmation et justification.
+   Dans **critical_error**, écrire oui ou non et décrire tout montant inventé, contact sans preuve
+   ou promesse d’éligibilité. Dater chaque ligne au format AAAA-MM-JJ.
+4. Comparer seulement après les deux avis. Une troisième lectrice non affectée tranche chaque
+   désaccord en retournant à la preuve. Consigner séparément identifiant, critère, deux avis,
+   arbitre, décision motivée et date. Garder les originaux. Publier les effectifs par critère
+   hors NA et les erreurs critiques séparément. Tant que les grilles sont vierges, aucun score humain.
+5. Exclure de la notation oot-04, una-04, amb-03 et oot-01 (erreurs), oot-02 et una-06
+   (non démarrées). Conserver ces six absences au bilan de couverture.
+
+### Proposition antérieure de phase 2, archivée et remplacée par le protocole figé
+
+Le passage qui suit décrit l’estimation initiale. Les identifiants et tarifs réellement retenus
+figurent dans le protocole de décembre ci-dessus. Ne pas utiliser cette estimation pour une nouvelle campagne.
 
 Après autorisation explicite seulement, figer versions, manifeste, prompt, jeux et configuration.
 Sélectionner 15 identifiants uniques dans les deux jeux agent. Commencer par una-04, amb-03,
