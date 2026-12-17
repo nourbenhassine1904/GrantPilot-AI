@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 
 import { AgentAnswer } from '../components/AgentAnswer'
 import { PageHeader } from '../components/PageHeader'
+import { useApi } from '../hooks/useApi'
 import { api, apiErrorMessage } from '../services/api'
 import type { AskResponse } from '../types/api'
 
@@ -20,6 +21,7 @@ interface Turn {
 }
 
 export function AssistantPage() {
+  const health = useApi(api.health, 'generation')
   const [turns, setTurns] = useState<Turn[]>([])
   const [question, setQuestion] = useState('')
   const [pending, setPending] = useState(false)
@@ -58,10 +60,22 @@ export function AssistantPage() {
     }
   }
 
+  if (health.loading) return <p role="status">Checking assistant mode…</p>
+  if (health.error) return <p role="alert">{health.error}</p>
+  if (health.data?.generation === 'offline') {
+    return (
+      <PageHeader
+        eyebrow="AI Assistant · Offline mode"
+        title="Live generation is disabled"
+        description="You can still browse funding topics, compare calls and check eligibility. The terminal replay uses recorded model responses and runs the local tools again."
+      />
+    )
+  }
+
   return (
     <div className="flex min-h-[calc(100vh-8rem)] flex-col gap-6">
       <PageHeader
-        eyebrow="AI Assistant"
+        eyebrow={health.data?.generation === 'live' ? 'AI Assistant · Live via Groq' : 'AI Assistant'}
         title="Ask GrantPilot"
         description="The agent searches the catalog with its tools and answers with page citations. Sources below each answer come from the tool results, not from the model's text."
       />

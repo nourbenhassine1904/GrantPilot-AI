@@ -65,10 +65,14 @@ def search_calls(connection: sqlite3.Connection, filters: CallFilters | dict | N
         clauses.append("instr(lower(topic_id || ' ' || coalesce(call_id, '') || ' ' || coalesce(title, '')"
                        " || ' ' || coalesce(domain, '') || ' ' || requirements), lower(?)) > 0")
         params.append(filters.keyword)
-    for column in ("programme", "domain", "action_type"):
+    for column in ("programme", "domain"):
         if value := getattr(filters, column):
             clauses.append(f"instr(lower(coalesce({column}, '')), lower(?)) > 0")
             params.append(value)
+    if filters.action_type:
+        # Keep abbreviated prefixes ("research"), but never match a suffix of another type.
+        clauses.append("instr(lower(trim(action_type)), lower(?)) = 1")
+        params.append(filters.action_type.strip())
     if filters.deadline_from:
         clauses.append("deadline >= ?")
         params.append(filters.deadline_from.isoformat())

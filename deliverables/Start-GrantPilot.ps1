@@ -1,19 +1,34 @@
-# Offline defence on the prepared workstation. No download or ingestion.
-[CmdletBinding()]
-param([switch]$Replay, [ValidateRange(1024,65535)][int]$Port = 8000)
+# Offline by default. Live and recorded replay are mutually exclusive.
+[CmdletBinding(DefaultParameterSetName='Offline')]
+param(
+    [Parameter(ParameterSetName='Replay')][switch]$Replay,
+    [Parameter(ParameterSetName='Live')][switch]$Live,
+    [ValidateRange(1024,65535)][int]$Port = 8000
+)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $py = '.\.venv\Scripts\python.exe'
-$env:PYTHON_DOTENV_DISABLED = '1'
+$env:GRANTPILOT_MODE = 'offline'
+Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+if ($Live) {
+    Remove-Item Env:PYTHON_DOTENV_DISABLED -ErrorAction SilentlyContinue
+    $env:GRANTPILOT_MODE = 'live'
+    $env:GROQ_MODEL = 'openai/gpt-oss-20b'
+    $env:GROQ_API_BASE = 'https://api.groq.com'
+} else {
+    $env:PYTHON_DOTENV_DISABLED = '1'
+    Write-Output 'Offline | Live generation disabled. Recorded turns only with -Replay.'
+}
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
 $env:HF_HOME = (Resolve-Path .cache/huggingface).Path
 $env:PYTHONUTF8 = '1'
 $env:LANGSMITH_TRACING = 'false'
+$env:LANGCHAIN_TRACING = 'false'
+$env:LANGSMITH_TRACING_V2 = 'false'
 $env:LANGCHAIN_TRACING_V2 = 'false'
 $env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
 $env:QDRANT_URL = 'http://127.0.0.1:6333'
-Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
 foreach ($f in $py,'data/processed/catalog.db','data/raw/cluster5.pdf','data/raw/general_intro.pdf','data/raw/general_annexes.pdf','frontend/dist/index.html') {
     if (-not (Test-Path -LiteralPath $f -PathType Leaf)) { throw "Missing file: $f" }
 }
@@ -39,4 +54,5 @@ if ($Replay) {
     Write-Output "Open http://127.0.0.1:$Port/explorer after warm-up. Ctrl+C to stop."
     $ErrorActionPreference = 'Continue'
     & $py -m grantpilot.serve --host 127.0.0.1 --port $Port
+    if ($LASTEXITCODE -ne 0) { throw 'Server stopped. Check the port and local configuration.' }
 }

@@ -110,6 +110,7 @@ export interface AskResponse {
 export interface HealthResponse {
   status: string
   catalog: boolean
+  generation?: 'offline' | 'live'
 }
 
 /** FastAPI error body: a message, or a list of validation errors (422). */

@@ -99,7 +99,7 @@ def create_server(db_path: Path = DEFAULT_DB, document_search: DocumentSearch | 
         )] = None,
         programme: Annotated[str | None, Field(description="Substring, e.g. 'Horizon Europe'")] = None,
         domain: Annotated[str | None, Field(description="Substring of the destination title")] = None,
-        action_type: Annotated[str | None, Field(description="Substring, e.g. 'Innovation Actions'")] = None,
+        action_type: Annotated[str | None, Field(description="Type or prefix, e.g. 'Innovation Actions'")] = None,
         deadline_from: Annotated[date | None, Field(description="Earliest deadline, YYYY-MM-DD")] = None,
         deadline_to: Annotated[date | None, Field(description="Latest deadline, YYYY-MM-DD")] = None,
     ) -> list[dict[str, Any]]:

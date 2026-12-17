@@ -81,9 +81,16 @@ def create_app(
     """`session`: MCP session opened at startup and closed at shutdown (default: one MCP subprocess,
     unless a custom `agent_runner` is given without a session)."""
     db_path = Path(db_path)
+    mode = os.getenv("GRANTPILOT_MODE")
+    if mode == "live" and agent_runner is None:
+        # Construct the client without sending a request. Never log configuration errors.
+        try:
+            model = default_model()
+        except Exception:
+            raise RuntimeError("Live configuration invalid. Check local Groq settings.") from None
     if session is None and agent_runner is None:
         session = mcp_session(db_path)
-    runner = agent_runner or mcp_agent_runner(session)
+    runner = agent_runner or mcp_agent_runner(session, (lambda: model) if mode == "live" else default_model)
 
     @asynccontextmanager
     async def lifespan(_app: FastAPI):
@@ -113,6 +120,7 @@ def create_app(
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok", "catalog": db_path.is_file(),
+                **({"generation": mode} if mode in ("offline", "live") else {}),
                 "mcp": session.status() if session is not None else "external"}
 
     @app.get("/calls")
@@ -179,6 +187,8 @@ def create_app(
         """Agent answer, tools called, sources (topic, document, pages, quotes) and guard warnings."""
         if not request.question.strip():
             raise HTTPException(422, "Question must not be empty.")
+        if mode == "offline":
+            raise HTTPException(503, "Offline mode. Live generation is disabled.")
         require_catalog()
         try:
             result = await runner(request.question)

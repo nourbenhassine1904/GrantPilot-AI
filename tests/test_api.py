@@ -76,6 +76,30 @@ def test_search_returns_sources_and_field_pages(client):
     assert client.get("/calls", params={"keyword": "no such topic"}).json() == {"count": 0, "results": []}
 
 
+def test_action_type_does_not_match_research_suffix(db_path, client):
+    ia = "Innovation Actions"
+    ria = "Research and Innovation Actions"
+    with closing(catalog.open_catalog(db_path)) as db:
+        for topic, action in [(TOPIC, ria), (OTHER, ia), ("C", ia), ("D", ia)]:
+            call = CALL if topic in (TOPIC, OTHER) else "OTHER"
+            catalog.save_call(db, CallRecord(
+                topic_id=topic, call_id=call, action_type=action, source_document="cluster5.pdf",
+                source_pages=[31], evidence_quotes=[
+                    Evidence(field="action_type", page=31, quote=action),
+                    Evidence(field="call_id", page=31, quote=call),
+                ],
+            ))
+
+    for params, count in [
+        ({}, 4), ({"action_type": ia}, 3), ({"action_type": ria}, 1),
+        ({"keyword": CALL}, 2), ({"keyword": CALL, "action_type": ia.lower()}, 1),
+    ]:
+        data = client.get("/calls", params=params).json()
+        assert data["count"] == count
+        if count == 1:
+            assert data["results"][0]["topic_id"] == (OTHER if "keyword" in params else TOPIC)
+
+
 def test_search_validates_query_parameters(client):
     assert client.get("/calls", params={"deadline_from": "not-a-date"}).status_code == 422
     assert client.get("/calls", params={"keyword": "x" * 201}).status_code == 422
@@ -237,3 +261,42 @@ def test_ask_turns_an_invalid_tool_call_into_a_controlled_answer_not_a_502(db_pa
     body = response.json()
     assert response.status_code == 200 and body["answer"].startswith("The information was not found")
     assert "tool schema" in body["warnings"]["stopped"] and body["confidence"]["level"] == "insufficient"
+
+
+def test_offline_blocks_even_a_configured_runner(db_path, monkeypatch):
+    monkeypatch.setenv("GRANTPILOT_MODE", "offline")
+
+    async def forbidden(question):
+        pytest.fail("Offline requests must never reach the model")
+
+    client = TestClient(api.create_app(db_path, forbidden))
+    assert client.get("/health").json()["generation"] == "offline"
+    assert client.get("/calls").json()["count"] == 2
+    result = client.post("/ask", json={"question": "Budget?"})
+    assert result.status_code == 503 and "disabled" in result.json()["detail"]
+
+
+def test_live_preflight_and_mcp_isolation(db_path, monkeypatch):
+    from grantpilot.mcp_client import server_parameters
+
+    monkeypatch.setenv("GRANTPILOT_MODE", "live")
+    monkeypatch.delenv("PYTHON_DOTENV_DISABLED", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "dummy")
+    model = ScriptedModel()
+    monkeypatch.setattr(api, "default_model", lambda: model)
+    client = TestClient(api.create_app(db_path))
+    assert client.get("/health").json()["generation"] == "live"
+    env = server_parameters(db_path).env
+    assert env["PYTHON_DOTENV_DISABLED"] == "1" and "GROQ_API_KEY" not in env
+
+
+def test_invalid_live_configuration_is_redacted(db_path, monkeypatch):
+    monkeypatch.setenv("GRANTPILOT_MODE", "live")
+
+    def invalid():
+        raise ValueError("private detail")
+
+    monkeypatch.setattr(api, "default_model", invalid)
+    with pytest.raises(RuntimeError, match="Live configuration") as exc:
+        api.create_app(db_path)
+    assert "private detail" not in str(exc.value)

@@ -37,6 +37,9 @@ SERVER_ENV = ("QDRANT_URL", "QDRANT_COLLECTION", "QDRANT_API_KEY", "HF_HOME", "H
 
 def server_parameters(db_path: Path = DEFAULT_DB) -> StdioServerParameters:
     env = get_default_environment() | {k: os.environ[k] for k in SERVER_ENV if k in os.environ}
+    if os.getenv("GRANTPILOT_MODE") == "live":
+        # Local tools already receive the index settings and need no model credentials.
+        env["PYTHON_DOTENV_DISABLED"] = "1"
     return StdioServerParameters(
         command=sys.executable, args=["-m", "grantpilot.mcp_server", "--db", str(Path(db_path).resolve())],
         env=env,
