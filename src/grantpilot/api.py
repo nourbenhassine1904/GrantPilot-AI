@@ -102,7 +102,7 @@ def create_app(
 
     def require_catalog() -> None:
         if not db_path.is_file():  # open_catalog would silently create an empty database
-            raise HTTPException(503, f"Catalog not found: {db_path}. Run: python -m grantpilot catalog import")
+            raise HTTPException(503, "Catalog not found. Run python -m grantpilot catalog import.")
 
     def with_catalog(action):
         # One connection per request, opened in the worker thread that uses it.
@@ -182,8 +182,11 @@ def create_app(
         require_catalog()
         try:
             result = await runner(request.question)
-        except (ValueError, SessionUnavailable) as exc:  # missing GROQ_API_KEY, MCP server not startable
+        except SessionUnavailable as exc:  # generated locally from the exception type only
             raise HTTPException(503, str(exc)) from exc
+        except ValueError as exc:
+            # Validation errors from model clients can include their configuration.
+            raise HTTPException(503, "Agent unavailable. Check GROQ_API_KEY and model configuration.") from exc
         except (APIError, HTTPError, GraphRecursionError, OSError, MCPError, ExceptionGroup) as exc:
             # Groq, network, step limit, MCP session or subprocess failures (anyio wraps the latter in an
             # ExceptionGroup). Upstream details may be verbose or sensitive: report the type only.

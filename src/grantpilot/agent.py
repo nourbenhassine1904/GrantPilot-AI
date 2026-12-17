@@ -75,16 +75,16 @@ NOT_FOUND = ("The information was not found in the catalog or the documents cons
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 SPECIFIC = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|https?://|www\.|\d")
 TOPIC_ID = re.compile(r"HORIZON-[A-Z0-9]+-\d{4}-\d{2}-[A-Z0-9]+-\d{2}")
-PAGE_REF = re.compile(r"\bp\.\s*\d+|\bpages?\s+\d+", re.IGNORECASE)
 # "(HORIZON-CL5-2026-09-D4-01, p. 191)", "(topic X, pp. 31, 190)", "(general_annexes.pdf, p. 31)"
-CITATION = re.compile(r"\(([^()]*?),\s*pp?\.\s*(\d+(?:\s*(?:,|and|-)\s*\d+)*)\)", re.IGNORECASE)
+CITATION = re.compile(r"\(([^()]*?),\s*pp?\.\s*(\d+(?:\s*(?:,|and|[-–—])\s*\d+)*)\)", re.IGNORECASE)
 DOCUMENT = re.compile(r"[\w.-]+\.pdf", re.IGNORECASE)
 
 
 # --- profile guard: check_eligibility only receives facts the question states (elp-01, elp-04 invented them) ---
 PROFILE_GUARD_REASON = "not stated in the question: left unknown, so the related criteria stay INDETERMINATE"
-# Adjectives that do not start like the country name (German/Germany, Italian/Italy are matched by prefix).
-DEMONYMS = {"french": "France", "spanish": "Spain", "dutch": "Netherlands", "danish": "Denmark",
+# Match complete names only (e.g. Austrian must not establish Australia).
+DEMONYMS = {"german": "Germany", "italian": "Italy", "austrian": "Austria", "russian": "Russia",
+            "french": "France", "spanish": "Spain", "dutch": "Netherlands", "danish": "Denmark",
             "swedish": "Sweden", "finnish": "Finland", "polish": "Poland", "greek": "Greece", "irish": "Ireland",
             "portuguese": "Portugal", "czech": "Czechia", "slovak": "Slovakia", "british": "United Kingdom",
             "swiss": "Switzerland", "turkish": "Türkiye", "maltese": "Malta", "cypriot": "Cyprus",
@@ -94,10 +94,22 @@ STATED = {
         r"universit|college|school|research|institut|laborator|compan|enterprise|business|firm|\bsmes?\b|"
         r"start-?up|industr|public|ministr|municipal|authorit|agency|\bngos?\b|non-?profit|association|foundation|"
         r"charity|organi[sz]ation|\bbody\b", re.IGNORECASE),
-    "has_gender_equality_plan": re.compile(r"gender|equality plan|\bgep\b", re.IGNORECASE),
-    "controlled_by_china": re.compile(r"chin(a|ese)", re.IGNORECASE),
-    "uses_satellite_data": re.compile(r"satellit|copernicus|galileo|egnos|earth observation", re.IGNORECASE),
     "consortium_countries": re.compile(r"consorti|partner", re.IGNORECASE),
+}
+# Require explicit declarations for booleans. A question about a rule is not a declaration.
+DECLARATIONS = {
+    "has_gender_equality_plan": (
+        r"\b(?:we have|we do have|with) (?:a |an )?(?:gender equality plan|GEP)\b",
+        r"\b(?:we have no|without|we do not have|we don't have) (?:a |an )?(?:gender equality plan|GEP)\b",
+    ),
+    "controlled_by_china": (
+        r"\bwe are controlled by China\b",
+        r"\bwe are not controlled by China\b",
+    ),
+    "uses_satellite_data": (
+        r"\bwe use satellite data\b",
+        r"\bwe (?:do not|don't) use satellite data\b",
+    ),
 }
 
 
@@ -106,9 +118,8 @@ def country_stated(country: str, question: str) -> bool:
     q, c = question.casefold(), country.strip().casefold()
     if not c:
         return False
-    if c in q or any(word in q and name.casefold() == c for word, name in DEMONYMS.items()):
-        return True
-    return len(c) >= 5 and re.search(rf"\b{re.escape(c[:4])}\w*", q) is not None
+    names = [c, *(word for word, name in DEMONYMS.items() if name.casefold() == c)]
+    return any(re.search(rf"(?<!\w){re.escape(name)}(?!\w)", q) for name in names)
 
 
 def guard_profile(args: dict, question: str) -> tuple[dict, dict]:
@@ -126,12 +137,36 @@ def guard_profile(args: dict, question: str) -> tuple[dict, dict]:
         elif name == "consortium_countries":
             ok = bool(STATED[name].search(question)) and all(
                 country_stated(str(c), question) for c in value)
+        elif name in DECLARATIONS:
+            yes, no = DECLARATIONS[name]
+            statements = " ".join(s for s in re.findall(r"[^.!?]+(?:[.!?]|$)", question) if not s.endswith("?"))
+            matches = (bool(re.search(yes, statements, re.I)), bool(re.search(no, statements, re.I)))
+            ok = isinstance(value, bool) and matches == (value, not value)
         elif name in STATED:
             ok = bool(STATED[name].search(question))
         else:
             ok = True  # unknown names are left to the tool's own validation
         (kept if ok else removed)[name] = value
     return kept, removed
+
+
+# Soft allowance for serialized tool content, independent of the provider's hard token guard.
+TOOL_CHARS = 5600
+
+
+def select_passages(passages: list[dict], seen: set[str], remaining: int) -> list[dict]:
+    """Keep a ranked prefix of new, whole passages. Always allow the first new hit."""
+    selected = []
+    for passage in passages:
+        if passage["chunk_id"] in seen:
+            continue
+        size = len(json.dumps(passage, ensure_ascii=False)) + 2
+        if selected and size > remaining:
+            break
+        selected.append(passage)
+        seen.add(passage["chunk_id"])
+        remaining -= size
+    return selected
 
 
 def build_graph(client: Client, model, specs: list[dict]):
@@ -143,8 +178,11 @@ def build_graph(client: Client, model, specs: list[dict]):
 
     seen: set[str] = set()  # one graph per question: tool calls already run for it
     searches = [0]
+    seen_chunks: set[str] = set()
+    remaining = TOOL_CHARS
 
     async def call_tools(state: MessagesState) -> dict:
+        nonlocal remaining
         results = []
         for call in state["messages"][-1].tool_calls:
             key = json.dumps([call["name"], call["args"]], sort_keys=True, ensure_ascii=False, default=str)
@@ -159,10 +197,16 @@ def build_graph(client: Client, model, specs: list[dict]):
                 if call["name"] == "check_eligibility":
                     args, removed = guard_profile(call["args"], str(state["messages"][0].content))
                 result = tool_output(await client.call_tool(call["name"], args))
+                if call["name"] == "search_documents" and isinstance(result, list) and result:
+                    result = select_passages(result, seen_chunks, remaining) or {
+                        "message": "All returned passages already appear above. Use only relevant evidence."
+                    }
                 if removed and isinstance(result, dict) and "error" not in result:
                     result["profile_guard"] = {"ignored": removed, "reason": PROFILE_GUARD_REASON}
+            content = json.dumps(result, ensure_ascii=False, separators=(",", ":"))
+            remaining -= len(content)
             results.append(ToolMessage(
-                json.dumps(result, ensure_ascii=False), tool_call_id=call["id"], name=call["name"],
+                content, tool_call_id=call["id"], name=call["name"],
                 status="error" if isinstance(result, dict) and "error" in result else "success",
             ))
         return {"messages": results}
@@ -253,6 +297,20 @@ def summarize(output) -> str:
     return "Result received."
 
 
+def citation_pages(spec: str) -> list[int]:
+    """Expand inclusive ranges. Reject reversed, malformed or excessively large spans."""
+    pages = []
+    for part in re.split(r",|and", spec, flags=re.IGNORECASE):
+        bounds = re.split("[-–—]", part)
+        if len(bounds) > 2 or any(len(n.strip()) > 6 for n in bounds):
+            return []
+        start, end = int(bounds[0]), int(bounds[-1])
+        if not 1 <= start <= end or len(pages) + end - start + 1 > 100:
+            return []
+        pages.extend(range(start, end + 1))
+    return pages
+
+
 def check_citations(answer: str, sources: list[dict]) -> list[dict]:
     """Each (ref, p. N) citation in the answer; valid when page N belongs to that topic/document's evidence."""
     allowed: dict[str, set[int]] = {}
@@ -265,7 +323,7 @@ def check_citations(answer: str, sources: list[dict]) -> list[dict]:
         key = next(iter(TOPIC_ID.findall(ref) or DOCUMENT.findall(ref)), None)
         if key is None:
             continue  # not a topic or document reference: nothing to check against
-        for page in map(int, re.findall(r"\d+", match.group(2))):
+        for page in citation_pages(match.group(2)):
             checked.append({"ref": key, "page": page, "valid": page in allowed.get(key, set())})
     return checked
 
@@ -309,7 +367,10 @@ def citation_problems(answer: str, sources: list[dict], pdf_dir=compliance.DEFAU
             if key is None:
                 problems.append(f"Unknown document or topic in citation: ({match.group(1).strip()}, p. {match.group(2)})")
                 continue
-            for p in map(int, re.findall(r"\d+", match.group(2))):
+            pages = citation_pages(match.group(2))
+            if not pages:
+                problems.append(f"Invalid page range: {key} pp. {match.group(2)}")
+            for p in pages:
                 text = compliance.page_text(str(pdf_dir), documents.get(key, key), p)
                 if text:
                     texts.append(text)
@@ -429,9 +490,9 @@ async def run_agent(client: Client, model, question: str, *, max_steps: int = 12
         if result.unverified_ids:
             result.answer += "\nUnverified topic IDs: " + ", ".join(result.unverified_ids)
     # Guard: an answer built on catalog results must point to at least one PDF page.
-    result.missing_page_citation = bool(result.sources) and not PAGE_REF.search(result.answer)
     # Guard: a cited page must belong to the evidence the tools returned for that topic or document.
     result.citations = check_citations(result.answer, result.sources)
+    result.missing_page_citation = bool(result.sources) and not result.citations
     result.invalid_citations = [f"{c['ref']} p.{c['page']}" for c in result.citations if not c["valid"]]
     # Guard: unknown documents, altered quotes and figures absent from the cited page.
     result.citation_problems = [] if stopped else citation_problems(result.answer, result.sources)

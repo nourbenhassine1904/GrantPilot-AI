@@ -286,6 +286,14 @@ def test_real_documents_and_catalog():
 
 # --- P1 stabilisation: NOT_APPLICABLE is never counted as satisfied -------------------------------------------
 
+def test_unrecognised_country_and_blank_consortium_are_unknown(pages):
+    profile = Profile(country="Frnace", organisation_type="higher_education", consortium_countries=[" "])
+    result = compliance.check_eligibility(record(), profile)
+    assert result.overall == "INDETERMINATE"
+    for key in ("funding_country", "china_established", "russia_belarus", "gender_equality_plan", "consortium"):
+        assert by_id(result)[key].status == "INDETERMINATE"
+
+
 def test_not_applicable_rules_are_reported_as_such(pages):
     sme = by_id(compliance.check_eligibility(record(), FULL.model_copy(update={"organisation_type": "private_for_profit"})))
     assert sme["gender_equality_plan"].status == "NOT_APPLICABLE"  # GEP rule exempts private for-profit entities

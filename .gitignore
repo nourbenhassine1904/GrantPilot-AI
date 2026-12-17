@@ -22,3 +22,7 @@ dist/
 .env
 
 .campaign.lock
+*.tmp
+*.temp
+*.swp
+*~

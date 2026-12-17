@@ -151,6 +151,13 @@ def test_ask_validation_and_missing_groq_key(db_path, monkeypatch):
     assert response.status_code == 503 and "GROQ_API_KEY" in response.json()["detail"]
 
 
+def test_model_configuration_is_not_echoed(db_path):
+    async def fail(question):
+        raise ValueError("private configuration detail")
+    response = TestClient(api.create_app(db_path, agent_runner=fail)).post("/ask", json={"question": "test"})
+    assert response.status_code == 503 and "private configuration detail" not in response.text
+
+
 def test_ask_upstream_failure_is_reported_without_details(db_path):
     async def failing(question):
         raise OSError("secret upstream detail")

@@ -321,6 +321,31 @@ def test_top_k_above_the_cap_is_accepted_and_reduced_instead_of_rejected(db_path
     assert schema["properties"]["top_k"]["maximum"] == 50
 
 
+def test_large_search_results_keep_whole_new_evidence_only(db_path):
+    hits = [dict(PASSAGE, page=i, chunk_id=f"id-{i}", text=f"page {i} " + "word " * 240) for i in range(1, 9)]
+    server = mcp_server.create_server(db_path, document_search=lambda query, k: hits if query == "first" else
+                                      [hits[0], hits[-1]])
+    model = ScriptedModel(tool_call("search_documents", "a", query="first", top_k=8),
+                          tool_call("search_documents", "b", query="second"),
+                          AIMessage(content="Claim (general_annexes.pdf, pp. 1-8)."))
+    result = run(server, model)
+    first, second = [json.loads(m.content) for m in model.prompts[-1] if isinstance(m, ToolMessage)]
+    assert 0 < len(first) < 7 and first == hits[:len(first)]
+    assert second == [hits[-1]]
+    assert [s["quote"] for s in result.sources] == [h["text"] for h in first + second]
+    assert not result.citations[-2]["valid"] and result.confidence == "partial"
+
+
+def test_repeated_hits_do_not_erase_previous_evidence(db_path):
+    server, seen = counting_server(db_path)
+    model = ScriptedModel(tool_call("search_documents", "1", query="one"),
+                          tool_call("search_documents", "2", query="two"), AIMessage(content="No answer."))
+    result = run(server, model)
+    assert len(seen) == 2 and len(result.sources) == 1
+    assert PASSAGE["chunk_id"] not in model.prompts[-1][-1].content
+    assert result.tool_calls[1].get("executed", True)
+
+
 def test_identical_tool_call_is_not_run_twice(db_path):
     server, seen = counting_server(db_path)
     model = ScriptedModel(tool_call("search_documents", "1", query="page limit"),
@@ -473,6 +498,37 @@ PAGES = {
 @pytest.fixture
 def fake_pages(monkeypatch):
     monkeypatch.setattr(agent.compliance, "page_text", lambda pdf_dir, doc, page: PAGES.get((doc, page)))
+
+
+def test_range_requires_each_page_and_a_document():
+    sources = [{"topic_id": None, "document": "a.pdf", "pages": [1, 3, 6]}]
+    checked = agent.check_citations("(a.pdf, pp. 1–3, 6)", sources)
+    assert [(c["page"], c["valid"]) for c in checked] == [(1, True), (2, False), (3, True), (6, True)]
+    for spec in ("27-4", "1-1000000", "1-2-3", "0"):
+        assert agent.citation_problems(f"(a.pdf, pp. {spec})", sources)[0].startswith("Invalid page range")
+
+
+def test_bare_page_is_not_verified(db_path):
+    model = ScriptedModel(call("get_funding_call", topic_id=TOPIC), AIMessage(content="Claim (p. 191)."))
+    result = run(mcp_server.create_server(db_path), model)
+    assert result.missing_page_citation and result.confidence == "partial"
+
+
+def test_boolean_questions_or_contradictions_are_not_declarations():
+    for key, value, question in [
+        ("has_gender_equality_plan", True, "Do we need a GEP?"),
+        ("has_gender_equality_plan", True, ELP04),
+        ("controlled_by_china", False, "Are Chinese entities eligible?"),
+        ("controlled_by_china", True, ELP06),
+        ("uses_satellite_data", False, "What if we use satellite data?"),
+    ]:
+        assert agent.guard_profile({key: value}, question) == ({}, {key: value})
+
+
+def test_country_substrings_do_not_establish_a_profile():
+    for c, phrase in [("Mali", "formalities"), ("India", "indicative"), ("Australia", "Austrian"),
+                      ("Poland", "polished"), ("Oman", "woman")]:
+        assert not agent.country_stated(c, phrase)
 
 
 def test_unknown_document_in_a_citation_is_flagged(fake_pages):

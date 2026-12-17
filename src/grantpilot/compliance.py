@@ -217,6 +217,9 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     member_states = {_key(n) for n in lists.get("Member State", (None, []))[1]}
     associated = {_key(n) for n in lists.get("Associated Country", (None, []))[1]}
     country = _key(profile.country) if profile.country else None
+    # An unrecognised spelling cannot establish an exemption or rule out a restricted country.
+    if country not in membership and country not in {"china", "russia", "belarus", "ukraine"}:
+        country = None
     criteria: list[Criterion] = []
 
     def add(cid, name, status, why, evidence):
@@ -228,7 +231,8 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     # 1. Country eligible for funding (General Annex B, lists on pp. 11-12).
     if country is None:
         add("funding_country", "Established in a country eligible for funding", "INDETERMINATE",
-            "Country of establishment not provided.", [p for p, _ in lists.values()] or [annex("not_listed", pdf_dir)])
+            "Country missing or unrecognised. Check the spelling and funding exceptions.",
+            [p for p, _ in lists.values()] or [annex("not_listed", pdf_dir)])
     elif country in membership:
         name = membership[country]
         add("funding_country", "Established in a country eligible for funding", "SATISFIED",
@@ -249,7 +253,7 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     if record.action_type:
         add("china_established", "Not a legal entity established in China",
             "INDETERMINATE" if country is None else ("NOT_SATISFIED" if country == "china" else "SATISFIED"),
-            "Country of establishment not provided." if country is None else
+            "Country missing or unrecognised." if country is None else
             ("Legal entities established in China are not eligible for this topic." if country == "china"
              else f"Established in {profile.country}, not in China."), china_proofs)
 
@@ -268,7 +272,7 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     evidence = [annex("russia", pdf_dir), annex("russia_any", pdf_dir)]
     if country is None:
         add("russia_belarus", "Not established in Russia, Belarus or non-government controlled territories of "
-            "Ukraine", "INDETERMINATE", "Country of establishment not provided.", evidence)
+            "Ukraine", "INDETERMINATE", "Country missing or unrecognised.", evidence)
     elif country in ("russia", "belarus"):
         add("russia_belarus", "Not established in Russia, Belarus or non-government controlled territories of "
             "Ukraine", "NOT_SATISFIED", f"Legal entities established in {profile.country} are not eligible to "
@@ -284,7 +288,7 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     # 5. Consortium composition (General Annex B; the topic conditions state no other composition).
     composition = [annex("consortium", pdf_dir)]
     partners = profile.consortium_countries
-    if partners is None:
+    if not partners or not any(c.strip() for c in partners):
         add("consortium", "Consortium of at least three independent legal entities from different countries",
             "INDETERMINATE", "Countries of the consortium's independent beneficiaries not provided.", composition)
     else:
@@ -311,7 +315,7 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     in_ms_ac = country in member_states | associated if country else None
     if kind is None or country is None:
         add("gender_equality_plan", "Gender equality plan (public bodies, research organisations, higher "
-            "education establishments)", "INDETERMINATE", "Organisation type or country not provided.", gep)
+            "education establishments)", "INDETERMINATE", "Organisation type or country missing or unrecognised.", gep)
     elif not in_ms_ac:
         add("gender_equality_plan", "Gender equality plan (public bodies, research organisations, higher "
             "education establishments)", "NOT_APPLICABLE", "Not applicable: the requirement concerns legal entities "

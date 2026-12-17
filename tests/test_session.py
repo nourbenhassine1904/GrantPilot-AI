@@ -239,6 +239,8 @@ def test_real_mcp_subprocess_is_reused(db_path):
 def test_server_subprocess_receives_qdrant_settings_but_not_the_groq_key(monkeypatch, tmp_path):
     monkeypatch.setenv("QDRANT_URL", "http://127.0.0.1:6333")
     monkeypatch.setenv("GROQ_API_KEY", "not-for-the-server")
+    monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     env = server_parameters(tmp_path / "c.db").env
     assert env["QDRANT_URL"] == "http://127.0.0.1:6333" and "PATH" in env
     assert "GROQ_API_KEY" not in env
+    assert env["PYTHON_DOTENV_DISABLED"] == "1"

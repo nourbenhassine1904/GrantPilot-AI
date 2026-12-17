@@ -31,7 +31,8 @@ SYSTEM = (
 
 # The SDK passes only a safe whitelist (PATH, TEMP, ...) to the server; add the server's own settings
 # so a shell override (e.g. QDRANT_URL) reaches it. GROQ_API_KEY is not needed there and is not passed.
-SERVER_ENV = ("QDRANT_URL", "QDRANT_COLLECTION", "QDRANT_API_KEY", "HF_HOME", "HF_HUB_OFFLINE")
+SERVER_ENV = ("QDRANT_URL", "QDRANT_COLLECTION", "QDRANT_API_KEY", "HF_HOME", "HF_HUB_OFFLINE",
+              "PYTHON_DOTENV_DISABLED")
 
 
 def server_parameters(db_path: Path = DEFAULT_DB) -> StdioServerParameters:
