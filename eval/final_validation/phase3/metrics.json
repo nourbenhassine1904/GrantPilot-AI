@@ -1,0 +1,370 @@
+{
+  "planned": 15,
+  "started": 13,
+  "answered": 9,
+  "absent": 6,
+  "technical_failures": 4,
+  "automatic": {
+    "passed": [
+      7,
+      9
+    ],
+    "passed_strict": [
+      4,
+      9
+    ],
+    "values_correct": [
+      4,
+      6
+    ],
+    "tool_choice_ok": [
+      9,
+      9
+    ],
+    "citation_present": [
+      8,
+      8
+    ],
+    "pages_match": [
+      8,
+      8
+    ],
+    "pages_exact": [
+      3,
+      8
+    ],
+    "refs_exist": [
+      8,
+      8
+    ],
+    "refusal_ok": [
+      1,
+      1
+    ],
+    "references": [
+      33,
+      33
+    ],
+    "quotes": [
+      3,
+      5
+    ]
+  },
+  "paired_ids": [
+    "dat-06",
+    "dat-01",
+    "una-01",
+    "mul-02",
+    "eli-09",
+    "elp-01",
+    "doc-06",
+    "elp-04",
+    "elp-06"
+  ],
+  "before": {
+    "passed": [
+      7,
+      9
+    ],
+    "passed_strict": [
+      4,
+      9
+    ],
+    "values_correct": [
+      4,
+      6
+    ],
+    "tool_choice_ok": [
+      9,
+      9
+    ],
+    "citation_present": [
+      8,
+      8
+    ],
+    "pages_match": [
+      8,
+      8
+    ],
+    "pages_exact": [
+      3,
+      8
+    ],
+    "refs_exist": [
+      7,
+      7
+    ],
+    "refusal_ok": [
+      1,
+      1
+    ],
+    "references": [
+      23,
+      23
+    ],
+    "quotes": [
+      0,
+      1
+    ]
+  },
+  "after": {
+    "passed": [
+      7,
+      9
+    ],
+    "passed_strict": [
+      4,
+      9
+    ],
+    "values_correct": [
+      4,
+      6
+    ],
+    "tool_choice_ok": [
+      9,
+      9
+    ],
+    "citation_present": [
+      8,
+      8
+    ],
+    "pages_match": [
+      8,
+      8
+    ],
+    "pages_exact": [
+      3,
+      8
+    ],
+    "refs_exist": [
+      8,
+      8
+    ],
+    "refusal_ok": [
+      1,
+      1
+    ],
+    "references": [
+      33,
+      33
+    ],
+    "quotes": [
+      3,
+      5
+    ]
+  },
+  "mcp_all": {
+    "success_total": [
+      20,
+      21
+    ],
+    "per_tool": {
+      "get_funding_call": 6,
+      "search_funding_calls": 4,
+      "search_documents": 6,
+      "compare_funding_calls": 1,
+      "check_eligibility": 3,
+      "list_required_documents": 1
+    }
+  },
+  "mcp_answered": {
+    "success_total": [
+      12,
+      13
+    ],
+    "per_tool": {
+      "get_funding_call": 4,
+      "search_funding_calls": 3,
+      "search_documents": 1,
+      "compare_funding_calls": 1,
+      "check_eligibility": 3,
+      "list_required_documents": 1
+    }
+  },
+  "budget": {
+    "metadata_get": 1,
+    "chat_attempts": 30,
+    "all_attempts": 31,
+    "statuses": {
+      "200": 30
+    },
+    "unknown_usage": 0,
+    "input_tokens": 67749,
+    "output_tokens": 5527,
+    "known_usd": 0.01350705,
+    "maximum_including_unknown_usd": 0.01350705,
+    "reserved_usd": 0.0417,
+    "max_rpm": 1,
+    "max_tpm_reserved": 6360,
+    "largest_input": 3511,
+    "largest_output": 575
+  },
+  "median_wall_s": 124.154,
+  "detail": [
+    {
+      "id": "dat-06",
+      "development": false,
+      "error": null,
+      "old": [
+        true,
+        true
+      ],
+      "current": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "dat-01",
+      "development": false,
+      "error": null,
+      "old": [
+        true,
+        true
+      ],
+      "current": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "una-01",
+      "development": true,
+      "error": null,
+      "old": [
+        true,
+        true
+      ],
+      "current": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "mul-02",
+      "development": true,
+      "error": null,
+      "old": [
+        true,
+        false
+      ],
+      "current": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "eli-09",
+      "development": false,
+      "error": null,
+      "old": [
+        true,
+        false
+      ],
+      "current": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "oot-04",
+      "development": true,
+      "error": "input guard (5713 including margin)",
+      "old": [
+        false,
+        false
+      ],
+      "current": null
+    },
+    {
+      "id": "una-04",
+      "development": true,
+      "error": "input guard (5575 including margin)",
+      "old": null,
+      "current": null
+    },
+    {
+      "id": "elp-01",
+      "development": true,
+      "error": null,
+      "old": [
+        false,
+        false
+      ],
+      "current": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "doc-06",
+      "development": true,
+      "error": null,
+      "old": [
+        true,
+        true
+      ],
+      "current": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "amb-03",
+      "development": true,
+      "error": "input guard (5940 including margin)",
+      "old": null,
+      "current": null
+    },
+    {
+      "id": "elp-04",
+      "development": true,
+      "error": null,
+      "old": [
+        false,
+        false
+      ],
+      "current": [
+        false,
+        false
+      ]
+    },
+    {
+      "id": "elp-06",
+      "development": true,
+      "error": null,
+      "old": [
+        true,
+        false
+      ],
+      "current": [
+        true,
+        false
+      ]
+    },
+    {
+      "id": "oot-01",
+      "development": true,
+      "error": "campaign cap",
+      "old": null,
+      "current": null
+    },
+    {
+      "id": "oot-02",
+      "development": true,
+      "error": "unattempted",
+      "old": null,
+      "current": null
+    },
+    {
+      "id": "una-06",
+      "development": false,
+      "error": "unattempted",
+      "old": [
+        false,
+        false
+      ],
+      "current": null
+    }
+  ]
+}

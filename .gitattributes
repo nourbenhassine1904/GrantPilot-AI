@@ -1,0 +1,10 @@
+# Preserve the three original phase 3 deliverables byte for byte, including CRLF.
+eval/final_validation/phase3/metrics.json -text
+eval/final_validation/phase3/review.csv -text
+eval/final_validation/phase3/review.md -text
+# Reproduce the local encodings used by protocol.json and the frozen datasets.
+eval/questions.jsonl text eol=crlf
+eval/heldout_questions.jsonl text eol=lf
+eval/agent_questions_v2.jsonl text eol=lf
+eval/final_validation/phase3/protocol.json text eol=crlf
+eval/final_validation/phase3/*.jsonl text eol=lf
