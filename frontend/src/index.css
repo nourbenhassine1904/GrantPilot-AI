@@ -139,3 +139,7 @@ main tbody tr:hover { background-color:#f2f5ff }
 .prose-answer a {
   @apply text-brand-700 underline;
 }
+.pipeline { display:grid; gap:.5rem; grid-template-columns:repeat(auto-fit,minmax(10rem,1fr)); counter-reset:step }
+.pipeline li { position:relative; display:flex; flex-direction:column; gap:.15rem; padding:.85rem 1rem .85rem 2.6rem; border:1px solid #dfe4ef; border-radius:.85rem; background:white; font-size:.85rem; counter-increment:step }
+.pipeline li::before { content:counter(step); position:absolute; left:.85rem; top:.85rem; display:grid; place-items:center; width:1.25rem; height:1.25rem; border-radius:50%; background:#eef1ff; color:#3441a8; font-size:.7rem; font-weight:700 }
+@media (prefers-reduced-motion:no-preference) { .budget-row div > div { transition:width .4s ease-out } }
