@@ -101,7 +101,7 @@ function EvidenceTable({ sources, citations }: { sources: AgentSource[]; citatio
               <tr key={`${c.ref}-${c.page}`} className="bg-rose-50/60">
                 <td className="px-3 py-2 font-medium text-rose-800">Citation in the answer</td>
                 <td className="px-3 py-2 text-rose-800">—</td>
-                <td className="px-3 py-2 font-mono text-rose-800">{c.ref}</td>
+                <td className="px-3 py-2 font-mono text-rose-800">{c.cited_as ? `“${c.cited_as}” → ${c.ref}` : c.ref}</td>
                 <td className="px-3 py-2 text-rose-800">p. {c.page}</td>
                 <td className="px-3 py-2"><span className="inline-flex items-center gap-1 text-rose-700"><CircleX className="h-3.5 w-3.5" /> Page not in evidence</span></td>
               </tr>
@@ -115,7 +115,7 @@ function EvidenceTable({ sources, citations }: { sources: AgentSource[]; citatio
 
 function StatusLabel({ status }: { status: RowStatus }) {
   return status === 'cited' ? (
-    <span className="inline-flex items-center gap-1 text-emerald-700"><CircleCheck className="h-3.5 w-3.5" /> Cited, page verified</span>
+    <span className="inline-flex items-center gap-1 text-emerald-700" title="The cited page is in the evidence returned for this source. The wording of the claim is not proven by this check."><CircleCheck className="h-3.5 w-3.5" /> Cited, page in evidence</span>
   ) : (
     <span className="inline-flex items-center gap-1 text-slate-500"><CircleHelp className="h-3.5 w-3.5" /> Returned, not cited</span>
   )

@@ -75,6 +75,27 @@ export interface Citation {
   ref: string
   page: number
   valid: boolean
+  /** Informal name the answer used (e.g. "Cluster 5"), resolved without ambiguity to `ref`. */
+  cited_as?: string
+}
+
+/** Where recorded model turns come from: shown with every replayed answer. */
+export interface Recording {
+  model: string
+  provider: string
+  recorded_utc: string
+  archive: string
+}
+
+export interface ReplayScenario {
+  id: string
+  question: string
+  model_turns: number
+}
+
+export interface ReplayScenarios {
+  recording: Recording
+  scenarios: ReplayScenario[]
 }
 
 export type ConfidenceLevel = 'high' | 'partial' | 'insufficient'
@@ -90,6 +111,8 @@ export interface AgentSource {
 
 export interface AskResponse {
   generation?: 'replay'
+  scenario?: string
+  recording?: Recording
   question: string
   answer: string
   tool_calls: ToolCall[]

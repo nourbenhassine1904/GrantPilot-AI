@@ -533,8 +533,75 @@ def test_country_substrings_do_not_establish_a_profile():
 
 def test_unknown_document_in_a_citation_is_flagged(fake_pages):
     """elp-03 cited '(General Annex 13, p. 13)', a document that does not exist."""
+    # The title reads as general_annexes.pdf, but no evidence was returned for p. 13: still flagged, never accepted.
     problems = agent.citation_problems("At least three entities (General Annex 13, p. 13).", [])
-    assert problems == ["Unknown document or topic in citation: (General Annex 13, p. 13)"]
+    assert len(problems) == 1 and problems[0].startswith("Citation (General Annex 13, p. 13) names general_annexes.pdf")
+    assert agent.citation_problems("At least three entities (Annex Thirteen, p. 13).", []) == [
+        "Unknown or ambiguous document or topic in citation: (Annex Thirteen, p. 13)"]
+
+
+D324 = "HORIZON-CL5-2027-02-D3-24"
+# Evidence get_funding_call returns for D3-24 (requirements field): p. 172 is the topic page, p. 109 the destination.
+D324_SOURCES = [
+    {"topic_id": D324, "document": "cluster5.pdf", "pages": [172], "field": "requirements", "quote": "TRL 7-8"},
+    {"topic_id": D324, "document": "cluster5.pdf", "pages": [109], "field": "requirements", "quote": "China"},
+]
+CORPUS = {"cluster5.pdf", "general_annexes.pdf", "general_intro.pdf"}
+
+
+def test_canonical_citations_are_valid(fake_pages):
+    answer = f"TRL 7-8 ({D324}, p. 172). China entities are not eligible (cluster5.pdf, p. 109)."
+    checked = agent.check_citations(answer, D324_SOURCES)
+    assert [(c["ref"], c["page"], c["valid"]) for c in checked] == [(D324, 172, True), ("cluster5.pdf", 109, True)]
+    assert not any("cited_as" in c for c in checked)
+    assert agent.citation_problems(answer, D324_SOURCES) == []
+
+
+def test_alias_resolves_only_to_a_single_document():
+    assert agent.resolve_ref("Cluster 5", CORPUS) == ("cluster5.pdf", True)
+    assert agent.resolve_ref("General Annex B", CORPUS) == ("general_annexes.pdf", True)
+    assert agent.resolve_ref("General Introduction", CORPUS) == ("general_intro.pdf", True)
+    assert agent.resolve_ref("General", CORPUS) == (None, False)  # annexes or introduction: ambiguous
+    assert agent.resolve_ref("Cluster 6", CORPUS) == (None, False)  # unknown document
+    assert agent.resolve_ref(f"topic {D324}", CORPUS) == (D324, False)
+
+
+def test_ambiguous_and_unknown_documents_are_flagged(fake_pages):
+    for ref in ("General", "Cluster 6", "Work Programme"):
+        assert agent.citation_problems(f"Claim ({ref}, p. 109).", D324_SOURCES) == [
+            f"Unknown or ambiguous document or topic in citation: ({ref}, p. 109)"]
+        assert agent.check_citations(f"Claim ({ref}, p. 109).", D324_SOURCES) == []
+
+
+def test_wrong_page_is_invalid_even_for_a_known_topic():
+    checked = agent.check_citations(f"Budget ({D324}, p. 40).", D324_SOURCES)
+    assert checked == [{"ref": D324, "page": 40, "valid": False}]
+
+
+def test_answer_without_evidence_has_no_valid_citation():
+    assert agent.check_citations("Entities from China are not eligible.", D324_SOURCES) == []
+    assert agent.check_citations(f"Claim ({D324}, p. 172).", []) == [{"ref": D324, "page": 172, "valid": False}]
+
+
+def test_observed_d3_24_citations(fake_pages):
+    """Groq Live answer to 'What are the requirements of HORIZON-CL5-2027-02-D3-24?' (browser test by Nour).
+
+    '(Cluster 5, p. 109)' is an informal name for a correct page; '(General Annex B, p. 172)' attributes the topic's
+    own page (cluster5.pdf p. 172, which only refers to Annex B) to the 44-page General Annexes.
+    """
+    answer = ("- Entities controlled by China are not eligible (General Annex B, p. 172).\n"
+              "- Legal entities established in China are not eligible (Cluster 5, p. 109).")
+    checked = agent.check_citations(answer, D324_SOURCES)
+    assert checked == [
+        {"ref": "general_annexes.pdf", "page": 172, "valid": False, "cited_as": "General Annex B"},
+        {"ref": "cluster5.pdf", "page": 109, "valid": True, "cited_as": "Cluster 5"},
+    ]
+    assert agent.citation_problems(answer, D324_SOURCES) == [
+        "Citation (General Annex B, p. 172) names general_annexes.pdf, but p. 172 is not in its returned evidence "
+        "(that page is evidence from cluster5.pdf); not corrected automatically"]
+    # The page check still runs on the accepted alias: a figure absent from p. 109 is reported.
+    assert agent.citation_problems("TRL 7-8 (Cluster 5, p. 109)", D324_SOURCES) == [
+        "Figure(s) 7-8 not found on Cluster 5 p. 109"]
 
 
 def test_altered_quote_is_flagged_but_typographic_variants_are_not(fake_pages):

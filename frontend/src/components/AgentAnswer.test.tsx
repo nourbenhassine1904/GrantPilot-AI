@@ -23,3 +23,10 @@ it.each<[Partial<AskResponse['warnings']>, string]>([
   expect(html).toContain('role="note"')
   expect(html).toContain(text)
 })
+
+it('shows an informal citation next to the document it was resolved to, as not in evidence', () => {
+  const citations = [{ ref: 'general_annexes.pdf', page: 172, valid: false, cited_as: 'General Annex B' }]
+  const html = renderToStaticMarkup(<AgentAnswer response={{ ...response, citations }} />)
+  expect(html).toContain('“General Annex B” → general_annexes.pdf')
+  expect(html).toContain('Page not in evidence')
+})

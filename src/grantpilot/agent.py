@@ -41,6 +41,9 @@ Rules:
   that exact field in field_pages, or the page of that field's evidence_quotes entry. Never cite a page only
   because it appears in source_pages, and never pick the first page of a list by default.
   Never cite JSON field names, list indexes or 【】 markers.
+- Name a document only by its exact file name from the tool results (the "document" or "source_document" field,
+  e.g. cluster5.pdf), never by a title such as "Cluster 5" or "General Annex B". A topic page that says
+  "see General Annex B" is still a page of that topic: cite (topic_id, p. N), not the General Annexes.
 - A call ID (e.g. HORIZON-CL5-2026-09) groups several topics; a topic ID adds a suffix (e.g. HORIZON-CL5-2026-09-D4-01).
   get_funding_call accepts topic IDs only. For a question about a call, use search_funding_calls with the call ID
   as keyword. If a tool returns an error, read it and retry with what it suggests before answering.
@@ -310,20 +313,66 @@ def citation_pages(spec: str) -> list[int]:
     return pages
 
 
-def check_citations(answer: str, sources: list[dict]) -> list[dict]:
-    """Each (ref, p. N) citation in the answer; valid when page N belongs to that topic/document's evidence."""
+def _alnum(text: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", text.casefold())
+
+
+def known_documents(sources: list[dict], pdf_dir=compliance.DEFAULT_PDF_DIR) -> set[str]:
+    """Corpus PDF names: those the tools returned plus those on disk."""
+    names = {s["document"] for s in sources if s.get("document")}
+    try:
+        names |= {p.name for p in Path(pdf_dir).glob("*.pdf")}
+    except OSError:
+        pass
+    return names
+
+
+def resolve_ref(ref: str, documents: set[str]) -> tuple[str | None, bool]:
+    """(canonical key, via_alias) for a citation's reference text; (None, False) when unknown or ambiguous.
+
+    Canonical: a topic ID or an exact .pdf name. Alias: a title whose letters and digits start with a single
+    document's stem ("Cluster 5" -> cluster5.pdf, "General Annex B" -> general_annexes.pdf), or a 4+ character
+    prefix of it. Two candidate documents ("General") is ambiguous and stays unresolved.
+    """
+    key = next(iter(TOPIC_ID.findall(ref) or DOCUMENT.findall(ref)), None)
+    if key:
+        return key, False
+    norm = _alnum(ref)
+    if not norm:
+        return None, False
+    hits = []
+    for doc in documents:
+        base = re.sub(r"e?s$", "", _alnum(Path(doc).stem))  # general_annexes -> generalannex
+        if norm.startswith(base) or (len(norm) >= 4 and base.startswith(norm)):
+            hits.append(doc)
+    return (hits[0], True) if len(hits) == 1 else (None, False)
+
+
+def evidence_pages(sources: list[dict]) -> dict[str, set[int]]:
     allowed: dict[str, set[int]] = {}
     for s in sources:
         for key in filter(None, (s["topic_id"], s["document"])):
             allowed.setdefault(key, set()).update(s["pages"])
+    return allowed
+
+
+def check_citations(answer: str, sources: list[dict], pdf_dir=compliance.DEFAULT_PDF_DIR) -> list[dict]:
+    """Each (ref, p. N) citation in the answer; valid when page N belongs to that topic/document's evidence.
+
+    Valid means the reference exists in the returned evidence, not that the sentence is supported by the page.
+    """
+    allowed = evidence_pages(sources)
+    documents = known_documents(sources, pdf_dir)
     checked = []
     for match in CITATION.finditer(answer):
-        ref = match.group(1)
-        key = next(iter(TOPIC_ID.findall(ref) or DOCUMENT.findall(ref)), None)
+        key, alias = resolve_ref(match.group(1), documents)
         if key is None:
-            continue  # not a topic or document reference: nothing to check against
+            continue  # not a topic or document reference: reported by citation_problems
         for page in citation_pages(match.group(2)):
-            checked.append({"ref": key, "page": page, "valid": page in allowed.get(key, set())})
+            entry = {"ref": key, "page": page, "valid": page in allowed.get(key, set())}
+            if alias:
+                entry["cited_as"] = match.group(1).strip()
+            checked.append(entry)
     return checked
 
 
@@ -348,6 +397,8 @@ def citation_problems(answer: str, sources: list[dict], pdf_dir=compliance.DEFAU
     shortcut: a claim without figures or quotes is not checked against its page (e.g. "at least three").
     """
     documents = {s["topic_id"]: s["document"] for s in sources if s["topic_id"]}
+    corpus = known_documents(sources, pdf_dir)
+    allowed = evidence_pages(sources)
     # Citations that directly follow each other, "(a, p. 27)(b, p. 4)", support the same claim together.
     groups: list[list] = []
     for match in CITATION.finditer(answer):
@@ -362,13 +413,23 @@ def citation_problems(answer: str, sources: list[dict], pdf_dir=compliance.DEFAU
         last_end = group[-1].end()
         texts, label = [], ", ".join(f"{m.group(1).strip()} p. {m.group(2)}" for m in group)
         for match in group:
-            key = next(iter(TOPIC_ID.findall(match.group(1)) or DOCUMENT.findall(match.group(1))), None)
+            cited = f"({match.group(1).strip()}, p. {match.group(2)})"
+            key, alias = resolve_ref(match.group(1), corpus)
             if key is None:
-                problems.append(f"Unknown document or topic in citation: ({match.group(1).strip()}, p. {match.group(2)})")
+                problems.append(f"Unknown or ambiguous document or topic in citation: {cited}")
                 continue
             pages = citation_pages(match.group(2))
             if not pages:
                 problems.append(f"Invalid page range: {key} pp. {match.group(2)}")
+            if alias:
+                wrong = [p for p in pages if p not in allowed.get(key, set())]
+                if wrong:
+                    # Never re-point the citation: only say where the evidence for that page came from.
+                    owners = sorted({k for k, ps in allowed.items() if k.endswith(".pdf") and set(wrong) & ps})
+                    problems.append(f"Citation {cited} names {key}, but p. {', '.join(map(str, wrong))} is not in its "
+                                    "returned evidence" + (f" (that page is evidence from {', '.join(owners)})"
+                                                           if owners else "") + "; not corrected automatically")
+                    continue
             for p in pages:
                 text = compliance.page_text(str(pdf_dir), documents.get(key, key), p)
                 if text:
@@ -424,7 +485,8 @@ def assess(result: "AgentResult") -> tuple[str, list[str]]:
         reasons.append("Topic IDs not returned by any tool: " + ", ".join(result.unverified_ids))
     if reasons:
         return "partial", reasons
-    return "high", ["Every cited page belongs to the evidence returned by the tools, and no warning was raised."]
+    return "high", ["Every cited page belongs to the evidence returned by the tools, and no warning was raised. "
+                    "This checks references, quotes and figures; other wording is not verified against the page."]
 
 
 def invalid_tool_call(exc: BaseException) -> bool:
