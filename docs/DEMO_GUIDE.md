@@ -1,30 +1,41 @@
 # Démonstration du 18 décembre 2026
 
-## Démarrage rapide pour le poste déjà préparé
+## Lancement sur le poste préparé
 
-Ouvrir Docker Desktop dans le menu Démarrer et attendre que le moteur soit prêt. Prévoir plusieurs minutes avant l’oral. Dans une première fenêtre PowerShell, démarrer le conteneur existant puis le site. Le lanceur passe directement par Python du projet et règle les variables hors ligne dans la fenêtre courante.
+Le port 18210 évite les anciennes instances observées sur 8000 et 8010. Après le démarrage de Docker Desktop, exécuter depuis PowerShell à la racine du dépôt.
 
 ```powershell
 Set-Location C:\GrantPilot-AI
 docker compose up -d --no-recreate --pull never qdrant
-docker compose ps qdrant
-.\deliverables\Start-GrantPilot.ps1
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Port 18210
 ```
 
-Dans une seconde fenêtre PowerShell, attendre que la santé de l’API indique `catalog=True` et `mcp=ready`. Le lanceur vérifie les quatre fiches, effectue une recherche locale, exécute les six outils et le rejeu. Laisser le terminal sur la fin de la trace. En cas de démarrage incomplet du serveur, attendre puis reprendre cette fenêtre.
+Dans une deuxième fenêtre, attendre `catalog=True`, `generation=offline` et `mcp=ready` avant le rejeu.
 
 ```powershell
 Set-Location C:\GrantPilot-AI
-Invoke-RestMethod 'http://127.0.0.1:8000/api/health'
-.\deliverables\Start-GrantPilot.ps1 -Replay
+Invoke-RestMethod http://127.0.0.1:18210/api/health
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Replay -Port 18210
 ```
 
-Si l’exécution des scripts est bloquée, suivre les blocs manuels ci-dessous. Ne pas modifier la politique de sécurité. Le site unique sert React et FastAPI sur le port 8000. Pour utiliser 8010, ajouter `-Port 8010` aux deux appels du lanceur et modifier les URL. Ne pas lancer deux serveurs sur le même port.
+Vérifier le filtre **Innovation Actions** dans Funding Explorer. Trois fiches doivent apparaître, puis D4-03 seule avec le mot-clé HORIZON-CL5-2026-09. Réinitialiser les filtres.
+
+Ouvrir [Funding Explorer](http://127.0.0.1:18210/explorer). Le catalogue, les documents, les règles et la comparaison fonctionnent localement. L’assistant indique que la génération est désactivée. Le rejeu exécute les six outils et LangGraph avec deux messages enregistrés du modèle. Annoncer ce choix au jury.
+
+**Live, uniquement si l’usage de Groq est autorisé.** Arrêter le serveur précédent avec Ctrl+C. Relancer depuis la racine dans un processus neuf.
+
+```powershell
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Live -Port 18210
+```
+
+Attendre `generation=live` et `mcp=ready` avant d’ouvrir [AI Assistant](http://127.0.0.1:18210/assistant). Le lanceur recharge la configuration Groq de `.env`, fixe `openai/gpt-oss-20b` et conserve MiniLM et Qdrant locaux. Le démarrage vérifie la construction du client. Seule une réponse distante confirme l’accès au fournisseur. Chaque envoi peut entraîner des frais. Les plafonds de l’essai de clôture concernent uniquement cet essai. Ne pas associer `-Live` à `-Replay`.
+
+Dans les deux modes, Ctrl+C dans le terminal serveur arrête le site. Le rejeu se termine seul. Laisser Qdrant actif s’il était déjà démarré. Si le port est occupé, choisir un port libre et remplacer le numéro dans les commandes et les liens.
 
 ### Une minute pendant la diapositive 13
 
-- **0–15 s** · Préparer [le comparatif](http://127.0.0.1:8000/compare?ids=HORIZON-CL5-2026-09-D4-01,HORIZON-CL5-2026-09-D4-03). Dire « Même clôture, deux types d’action. »
-- **15–35 s** · Préparer [la fiche](http://127.0.0.1:8000/explorer/HORIZON-CL5-2026-09-D4-01) sur un contrôle vide déjà exécuté. Saisir Russia puis relancer. Dire « La restriction de participation est documentée. Le financement reste à vérifier. »
+- **0–15 s** · Préparer [le comparatif](http://127.0.0.1:18210/compare?ids=HORIZON-CL5-2026-09-D4-01,HORIZON-CL5-2026-09-D4-03). Dire « Même clôture, deux types d’action. »
+- **15–35 s** · Préparer [la fiche](http://127.0.0.1:18210/explorer/HORIZON-CL5-2026-09-D4-01) sur un contrôle vide déjà exécuté. Saisir Russia puis relancer. Dire « La restriction de participation est documentée. Le financement reste à vérifier. »
 - **35–55 s** · Afficher la fin du rejeu et le PDF local à la page 191. Dire « L’outil a consulté SQLite sur ce poste. Les deux tours du modèle sont enregistrés. Le total est de 15,75 M€. »
 - **55–60 s** · Revenir à la diapositive 14. Si l’application bloque, utiliser les captures de la livraison et annoncer que la manipulation est remplacée par des traces.
 
@@ -68,6 +79,8 @@ $env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
 $env:HF_HOME = (Resolve-Path .cache/huggingface).Path
 $env:HF_HUB_OFFLINE = '1'
 $env:PYTHON_DOTENV_DISABLED = '1'
+$env:GRANTPILOT_MODE = 'offline'
+$env:TRANSFORMERS_OFFLINE = '1'
 $env:PYTHONUTF8 = '1'
 $env:LANGSMITH_TRACING = 'false'
 $env:LANGCHAIN_TRACING_V2 = 'false'
@@ -82,21 +95,21 @@ passage avec `npm.cmd --prefix frontend run build -- --emptyOutDir=false`.
 Dans la première fenêtre, lancer l’API et le frontend compilé ensemble.
 
 ```powershell
-& $py -m grantpilot.serve --host 127.0.0.1 --port 8000
+& $py -m grantpilot.serve --host 127.0.0.1 --port 18210
 ```
 
 Dans la seconde, attendre `catalog=True` et `mcp=ready`. Relancer le contrôle si
 le préchauffage est en cours. Il a pris environ 29 s lors de la répétition.
 
 ```powershell
-$api = 'http://127.0.0.1:8000/api'
+$api = 'http://127.0.0.1:18210/api'
 Invoke-RestMethod "$api/health"
 (Invoke-RestMethod "$api/calls").count
 ```
 
 ### Devant le jury
 
-1. Ouvrir [Funding Explorer](http://127.0.0.1:8000/explorer). Montrer quatre fiches
+1. Ouvrir [Funding Explorer](http://127.0.0.1:18210/explorer). Montrer quatre fiches
    structurées et distinguer ce catalogue du corpus de 406 pages.
 2. Cliquer sur Smart Buildings, `HORIZON-CL5-2026-09-D4-01`. L’appel est clos.
    Montrer la date du 15 septembre 2026 p. 31 et le budget total de 15,75 M€ p. 191.
@@ -109,7 +122,7 @@ Invoke-RestMethod "$api/health"
 & $py -m grantpilot search "total indicative budget HORIZON-CL5-2026-09-D4-01" -k 3
 ```
 
-4. Ouvrir [Compare Opportunities](http://127.0.0.1:8000/compare), cocher D4-01
+4. Ouvrir [Compare Opportunities](http://127.0.0.1:18210/compare), cocher D4-01
    et D4-03 de l’appel 2026-09. Le tableau apparaît automatiquement. Comparer
    Research and Innovation Actions et Innovation Actions. Vérifier aussi le JSON.
 
@@ -142,7 +155,7 @@ $body = @{topic_ids=@($t,'HORIZON-CL5-2026-09-D4-03')} | ConvertTo-Json
 8. Annoncer « Les deux tours de modèle sont enregistrés. Le graphe et la consultation
    MCP s’exécutent maintenant. » Suivre la trace question → choix enregistré →
    `get_funding_call` → réponse archivée → contrôle p. 191. Ne pas présenter
-   le niveau de confiance comme une probabilité. L’onglet Assistant exige une clé.
+   le niveau de confiance comme une probabilité. En mode hors ligne, l’onglet Assistant indique que la génération est désactivée.
 9. Montrer le [tableau de recherche](EVALUATION.md) et les résultats de génération.
    Distinguer 102 questions de recherche, 50 questions agent et 9 réponses du dernier
    échantillon de 15. Montrer 3/8 pages exactes et les six absences. Ouvrir si besoin
@@ -151,14 +164,14 @@ $body = @{topic_ids=@($t,'HORIZON-CL5-2026-09-D4-03')} | ConvertTo-Json
 ### Arrêt et récupération
 
 - Les clients quittent seuls. Dans la première fenêtre, utiliser Ctrl+C. Vérifier que
-  `Test-NetConnection 127.0.0.1 -Port 8000 -InformationLevel Quiet` renvoie False.
-  En cas de terminal bloqué, identifier le PID avec `netstat.exe -ano -p TCP | Select-String '127\.0\.0\.1:8000'`.
+  `Test-NetConnection 127.0.0.1 -Port 18210 -InformationLevel Quiet` renvoie False.
+  En cas de terminal bloqué, identifier le PID avec `netstat.exe -ano -p TCP | Select-String '127\.0\.0\.1:18210'`.
   Comparer avec le PID Uvicorn affiché au lancement. Seulement pour ce processus démarré
   par vous et confirmé à l’écoute, exécuter `Stop-Process -Id (Read-Host 'PID Uvicorn confirmé')`.
   Fermer les deux terminaux. Laisser tourner le conteneur déjà actif avant la séance.
   Si vous l’avez démarré pour la séance et qu’il est inutilisé, `docker compose stop qdrant`
   préserve le volume. Aucun nettoyage de données.
-- Si le port est occupé, choisir `--port 8010` et remplacer 8000 dans les liens et contrôles.
+- Si le port est occupé, choisir `--port 18211` et remplacer 18210 dans les liens et contrôles.
 - Si Qdrant manque, contrôler Docker Desktop, le projet Compose, le volume et la collection.
   Redémarrer le service puis le site après rétablissement. Ne pas basculer sur les 61 passages.
   En mode dégradé, utiliser le catalogue, la comparaison, les règles, les PDF et le premier

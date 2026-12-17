@@ -1,6 +1,66 @@
+# Validation finale de GrantPilot AI
+
+**17 décembre 2026 · TEK-UP · Groupe 5 · Prêt avec limitations**
+
+Périmètre vérifié avec le courriel du 16 octobre (AI Engineering, Nadjib Mohamed Mehdi Bendaoud), la page 2 de *AI Engineering Project Topics* et la feuille d’inscription. Le courriel autorise un sujet proposé par le groupe et précise que le fine-tuning est facultatif. Les documents de cours et la feuille d’inscription restent privés.
+
+## Conformité aux consignes
+
+| Exigence | Module ou livrable | Test ou preuve | Statut |
+|---|---|---|---|
+| Groupe de deux à quatre | [Rapport](../deliverables/GrantPilot_AI_Rapport_Final.pdf) et diaporama | Groupe 5, Nour Ben Hassine, Hadir Felli, Nouhe Ben Khelil, Nouha Briki | Vérifié |
+| Ingestion, mises à jour et métadonnées | `documents.py`, `index.py`, `catalog/store.py` | `test_reingestion_replaces_old_chunks_and_keeps_same_named_sources_distinct`, `test_import_is_idempotent_and_updates_in_place`, [manifeste](../eval/final_validation/corpus.json) | Validé en isolation. Collection finale lue sans réingestion |
+| RAG, preuves et documentation | `hybrid.py`, `rag.py`, `agent.py`, [architecture](ARCHITECTURE.md) | Recherche p. 32 et 191, champ du budget p. 191, abstention sur identifiant inconnu, tests de citations | Validé sur les cas contrôlés |
+| Tool Calling, serveur MCP et client avec ≥ 2 outils | `mcp_server.py`, `mcp_client.py` | [Client stdio](../eval/demo_offline.py) avec six outils réels, sélection en direct de `get_funding_call` | Validé |
+| LangChain ou LangGraph | `agent.py` | Graphe, messages d’outils, deux tours enregistrés puis essai Live distinct | Validé |
+| ≥ 50 questions, Recall@k et MRR | `benchmark/metrics.py`, `benchmark/retrieval.py` | [Résultats](EVALUATION.md), 119 formulations distinctes. Dix classements archivés recalculés | Validé |
+| Évaluation de la génération et limites | `eval/phase3_metrics.py`, [revue](review/AI_REVIEW_SUMMARY.md) | 41/50 en novembre, 9/15 en décembre. Concordance intégrale avec `metrics.json` | Réalisé, couverture partielle et aucune revue humaine indépendante |
+| Interface Web | FastAPI, React, `serve.py` | Vitest, build, sondes HTTP et rendu des composants React avec les données réelles | Fonctionnel. Contrôle visuel final dans Chrome indisponible |
+| Code documenté et historique GitHub | [README](../README.md), [branche](https://github.com/nourbenhassine1904/GrantPilot-AI/tree/final-validation) | Commits conservés, publication sans fusion dans main | Publié |
+| Rapport technique | [Word](../deliverables/GrantPilot_AI_Rapport_Final.docx) et [PDF](../deliverables/GrantPilot_AI_Rapport_Final.pdf) | 12 pages PDF rendues, identité, objectifs, architecture, protocole, limites et références | Livré |
+| Démonstration et présentation | [PowerPoint](../deliverables/GrantPilot_AI_Soutenance.pptx), [guide](DEMO_GUIDE.md) | 14 diapositives et 14 pages PDF, cinq guides, quatre prises de parole de trois minutes | Supports prêts, répétition collective à faire |
+| Fine-tuning | Facultatif selon le courriel | Aucun entraînement | Hors périmètre |
+
+## Contrôles de la version livrée
+
+Les modules Python indiqués ci-dessus se trouvent sous `src/grantpilot/`. Le rapport et les figures conservent les 239 succès et le test ignoré de leur validation initiale. Les quatre nouveaux tests de `tests/test_api.py` couvrent la confusion des types, le verrou hors ligne, la séparation du client Live et du serveur MCP, puis la confidentialité d’une erreur de configuration.
+
+- **Poste** — Python 3.12.3 dans `.venv`, Node 22.12.0, npm 10.9.0, Docker Compose et Qdrant 1.20.0. Collection `grantpilot_minilm_final_v1` verte, 1 450 points, 384 dimensions, Cosine. MiniLM local. Vérification des 406 pages, des textes, des UUID et des positions par `eval/verify_corpus.py`. Maximum final de 222 tokens sur 256. Les fichiers Cluster 5, annexes et introduction fournissent respectivement 1 200, 189 et 61 passages.
+- **Tests** — `python -m pytest -q tests eval/test_phase3_limits.py --tb=short -rs` avec `GRANTPILOT_MODEL_TEST=1`, `GRANTPILOT_SERVER_TEST=0` et réseau modèle désactivé. 243 réussites, un test Docker facultatif ignoré pour éviter sa suppression de collection, un avertissement de dépréciation OpenTelemetry, 93,47 s. Vitest 9/9 sur deux fichiers. Lint, TypeScript et Vite réussis, 2 504 modules.
+- **Catalogue** — React envoie le libellé choisi. SQLite recherchait une sous-chaîne et incluait Research and Innovation Actions dans Innovation Actions. La comparaison porte maintenant sur le début du libellé, sans distinction de casse, pour conserver aussi le préfixe `research`. Les résultats ci-dessous concordent dans SQLite, FastAPI et le composant Explorer. Mot libre, domaine, programme, dates et résultat vide contrôlés séparément.
+
+| Filtre | Avant | Après |
+|---|---:|---:|
+| Aucun | 4 | 4 |
+| Innovation Actions | 4 | 3 |
+| Research and Innovation Actions | 1 | 1 |
+| HORIZON-CL5-2026-09 | 2 | 2 |
+| Même appel et Innovation Actions | 2 | 1 (D4-03) |
+
+- **Fiches et conformité** — Comparaison D4-01 et D4-03, 11 pièces ou entrées documentaires pour D4-01. Un profil vide ou `Frnace` laisse le résultat INDETERMINATE. Pour elp-01, la restriction de participation donne NOT_SATISFIED et le financement reste INDETERMINATE. Pour elp-04, le plan d’égalité manque. Pour elp-06, les critères vérifiés sont SATISFIED et le satellite est non applicable. Aucun de ces résultats ne constitue une décision juridique. Les erreurs 404, 422 et 503 hors ligne sont attendues.
+- **Interface** — Démarrages indépendants de l’API et du site compilé, `catalog=true` et `mcp=ready` dans les deux modes. Les ports 8000 et 8010 étaient occupés. Les nouveaux serveurs ont été arrêtés après contrôle. Le tableau de bord affiche les statistiques du catalogue. Les expériences sont présentées dans les rapports, les graphiques et le diaporama. Le contrôle d’intégration temporaire sous Vitest a rendu le tableau de bord, Explorer et Assistant avec les vraies réponses HTTP, en simulant le cycle des hooks React. L’accès au navigateur Windows a expiré. Vérifier l’affichage sur le projecteur.
+- **Intégrité** — Les 117 SHA-256 de la référence locale et les 70 entrées du manifeste de base concordent. Les contrôles de publication ont porté sur les fichiers suivis, les archives d’évaluation, les documents Office décompressés et les PDF. Aucune valeur secrète détectée. [Restauration hors Git](RESTORATION.md).
+
+## Mesures historiques et essai ponctuel
+
+Les fichiers de recherche contiennent 65 questions principales et 37 réservées, dont 58 et 32 avec preuves. Les 26 questions supplémentaires de l’agent en reprennent quatre du premier fichier et cinq du second. L’union contient 119 formulations distinctes. La sélection agent associe 24 questions annotées du jeu principal et les 26 supplémentaires, soit 50 textes distincts. Le jeu réservé a déjà été consulté. Il ne constitue plus une évaluation à l’aveugle.
+
+Le recalcul depuis les identifiants des passages et les annotations reproduit Recall@1/3/5 et MRR pour les huit classements de phase 2 et les deux reprises hybrides. L’hybride obtient le meilleur rappel à cinq sur les deux jeux. BM25 obtient le meilleur MRR principal (0,6974 contre 0,6440). Les [tableaux complets](EVALUATION.md) détaillent les autres mesures.
+
+`phase3_metrics.run(False)` conserve les archives. Sur 15 cas fixés avant génération, dont 11 de développement et aucun cas réservé, 13 ont démarré. Neuf réponses, quatre échecs techniques et deux questions non lancées donnent six absences. Les 30 appels chat HTTP 200 coûtent 0,01350705 USD selon les usages connus. Un GET de métadonnées est compté séparément. Réussites automatiques 7/9, strictes 4/9, outils 9/9, pages exactes 3/8. Les neuf questions avec réponse avaient déjà reçu une réponse en novembre. Les deux campagnes totalisent 50 réponses sur 41 formulations distinctes. Les deux passes et l’arbitrage des neuf textes proviennent de la même IA.
+
+Le **rejeu** dat-06 emploie deux tours enregistrés et exécute le véritable outil local. L’**essai Live autorisé** a soumis une seule fois « What is the total indicative budget for HORIZON-CL5-2026-09-D4-01? » via le gestionnaire du formulaire React et Axios dans Vitest. La réponse affichée donne EUR 15.75 million pour le sujet, avec `cluster5.pdf` p. 191, à distinguer de 5,25 M€ par projet. LangGraph a sélectionné `get_funding_call` via MCP, puis contrôlé la citation. Aucune alerte de preuve.
+
+Un client temporairement instrumenté a limité cet essai à six tentatives, 0,01 USD, 5 000 tokens estimés en entrée et 1 000 en sortie par requête, sans relance automatique. Le contrôle a pris en compte les [quotas retournés par Groq](https://console.groq.com/docs/rate-limits). Deux appels HTTP 200, 4 445 tokens d’entrée, 165 de sortie, soit **0,00081505 USD** au [tarif du modèle](https://console.groq.com/docs/model/openai/gpt-oss-20b). Ce cas isolé reste exclu des campagnes et ne mesure aucun gain général.
+
+---
+
+<details>
+<summary>Procès-verbal antérieur à la livraison, conservé pour traçabilité</summary>
+
 # Procès-verbal final · GrantPilot AI
 
-> **Archive de la validation avant livraison.** Les statuts de publication et les actions K à N décrivent la situation avant la phase 5. Ne pas réexécuter les commandes Git ci-dessous. Consulter le [bilan actualisé](FINAL_DELIVERY.md), la [revue documentaire](review/AI_REVIEW_SUMMARY.md) et le [guide hors ligne](DEMO_GUIDE.md). Le scénario distant est exclu de la soutenance.
+> **Archive de la validation avant livraison.** Les statuts de publication et les actions K à N décrivent la situation avant la phase 5. Ne pas réexécuter les commandes Git ci-dessous. Consulter le [bilan actualisé](#validation-finale-de-grantpilot-ai), la [revue documentaire](review/AI_REVIEW_SUMMARY.md) et le [guide hors ligne](DEMO_GUIDE.md). Le scénario distant est exclu de la soutenance.
 
 17 décembre 2026 · Version locale fondée sur `fa29df2` · **GO AVEC RÉSERVES** pour le
 [parcours A](DEMO_GUIDE.md). Aucune nouvelle inférence Groq, aucune dépense, aucune
@@ -261,3 +321,5 @@ essentiel sont démontrables localement. Le feu vert porte sur le parcours A ave
 La revue humaine, la répétition à quatre et la publication restent ouvertes. Les limites
 d’abstention et de citation, la couverture réelle de 9/15 et l’absence de nouvelle mesure
 du modèle excluent toute annonce de gain de qualité après correction.
+
+</details>

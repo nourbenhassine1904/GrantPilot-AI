@@ -15,3 +15,9 @@ Le rapport PDF et les diapositives sont les supports universitaires. Les guides 
 Les captures [catalogue](figures/catalogue.png), [fiche](figures/fiche.png) et [comparaison](figures/comparaison.png) servent en cas de panne. Les graphiques sont disponibles séparément pour le [rappel](figures/recall.png), le [MRR](figures/mrr.png), la [campagne](figures/campagne.png), les [citations](figures/citations.png), le [contexte](figures/contexte.png) et les [tests](figures/tests.png).
 
 Les liens vers docs et eval dans les guides supposent le dépôt complet. L’archive de lecture ne contient ni les PDF sources ni les données locales de l’application. Ne pas y lancer le script hors de son emplacement dans le dépôt.
+
+## Mise à jour de clôture
+
+Le rapport et la figure des tests décrivent la vérification initiale. Les quatre tests supplémentaires portent le total à **243 réussites Python et un test ignoré**. Les neuf tests frontend passent. Utiliser le [guide actualisé](04_DEMONSTRATION_PAS_A_PAS.md) sur le port 18210. Le mode par défaut reste hors ligne.
+
+L’essai Live unique sur D4-01 a confirmé 15,75 M€ et la page 191 via le formulaire React testé sous Vitest. Il est distinct des neuf réponses historiques de décembre. Aucun autre appel n’est nécessaire pour la soutenance. Vérifier le rendu dans Chrome et sur le projecteur avant l’oral.

@@ -5,7 +5,7 @@ Python 3.12 : PDF → PyMuPDF → chunks LangChain → MiniLM local (CPU, 384 di
 
 ## Soutenance du 18 décembre 2026
 
-[Livrables et ordre de lecture](deliverables/INDEX.md) · [Rapport](docs/FINAL_REPORT.md) · [Revue IA](docs/review/AI_REVIEW_SUMMARY.md) · [Bilan de livraison](docs/FINAL_DELIVERY.md)
+[Livrables et ordre de lecture](deliverables/INDEX.md) · [Rapport](docs/FINAL_REPORT.md) · [Revue IA](docs/review/AI_REVIEW_SUMMARY.md) · [Bilan de livraison](docs/FINAL_VALIDATION.md)
 
 Le parcours local est prêt avec réserves. Les deux passes de la même IA concernent neuf textes historiques. Aucune validation humaine indépendante ou nouvelle mesure de qualité après correction n’est revendiquée.
 
@@ -32,30 +32,37 @@ pas le numéro imprimé dans le document. Chaque chunk conserve `filename`, `sou
 Le découpage respecte paragraphes et phrases lorsque possible, avec un budget de
 220 tokens MiniLM et un chevauchement cible de 32 tokens, sous la limite du modèle.
 
-## Démonstration locale sans Groq
+## Lancement sur le poste préparé
 
-Sur un poste déjà préparé, démarrer Docker Desktop, puis exécuter depuis la racine dans PowerShell.
+Le port 18210 évite les anciennes instances observées sur 8000 et 8010. Après le démarrage de Docker Desktop, exécuter depuis PowerShell à la racine du dépôt.
 
 ```powershell
+Set-Location C:\GrantPilot-AI
 docker compose up -d --no-recreate --pull never qdrant
-$env:QDRANT_URL = 'http://127.0.0.1:6333'
-$env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
-$env:HF_HOME = (Resolve-Path .cache/huggingface).Path
-$env:HF_HUB_OFFLINE = '1'
-$env:PYTHON_DOTENV_DISABLED = '1'
-Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
-.\.venv\Scripts\python.exe eval/demo_offline.py
-.\.venv\Scripts\python.exe -m grantpilot.serve --host 127.0.0.1 --port 8000
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Port 18210
 ```
 
-Ouvrir http://127.0.0.1:8000/api/health et attendre `mcp=ready`, puis ouvrir
-http://127.0.0.1:8000/explorer. Consulter D4-01, ses preuves et ses documents, vérifier un profil,
-puis comparer avec D4-03. Le catalogue contient quatre topics. Les 1 450 passages du RAG
-couvrent les 406 pages des trois PDF. La recherche est locale. La génération de l'assistant
-requiert une clé et une autorisation distincte. Arrêter le serveur par Ctrl+C et fermer ce terminal. Ces variables temporaires désactivent la lecture de `.env` par le processus principal pendant la démo.
+Dans une deuxième fenêtre, attendre `catalog=True`, `generation=offline` et `mcp=ready` avant le rejeu.
 
-Voir [la validation et les limites mesurées](docs/EVALUATION.md) et le
-[manifeste de référence](eval/final_validation/corpus.json).
+```powershell
+Set-Location C:\GrantPilot-AI
+Invoke-RestMethod http://127.0.0.1:18210/api/health
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Replay -Port 18210
+```
+
+Ouvrir [Funding Explorer](http://127.0.0.1:18210/explorer). Le catalogue, les documents, les règles et la comparaison fonctionnent localement. L’assistant indique que la génération est désactivée. Le rejeu exécute les six outils et LangGraph avec deux messages enregistrés du modèle. Annoncer ce choix au jury.
+
+**Live, uniquement si l’usage de Groq est autorisé.** Arrêter le serveur précédent avec Ctrl+C. Relancer depuis la racine dans un processus neuf.
+
+```powershell
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Live -Port 18210
+```
+
+Attendre `generation=live` et `mcp=ready` avant d’ouvrir [AI Assistant](http://127.0.0.1:18210/assistant). Le lanceur recharge la configuration Groq de `.env`, fixe `openai/gpt-oss-20b` et conserve MiniLM et Qdrant locaux. Le démarrage vérifie la construction du client. Seule une réponse distante confirme l’accès au fournisseur. Chaque envoi peut entraîner des frais. Les plafonds de l’essai de clôture concernent uniquement cet essai. Ne pas associer `-Live` à `-Replay`.
+
+Dans les deux modes, Ctrl+C dans le terminal serveur arrête le site. Le rejeu se termine seul. Laisser Qdrant actif s’il était déjà démarré. Si le port est occupé, choisir un port libre et remplacer le numéro dans les commandes et les liens.
+
+[Sauvegardes et restauration sans ingestion](docs/RESTORATION.md) · [Procès-verbal final](docs/FINAL_VALIDATION.md)
 
 ## Exécution sous PowerShell
 
