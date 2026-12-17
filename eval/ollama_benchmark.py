@@ -182,8 +182,8 @@ def main():
     os.environ.update(GRANTPILOT_PROVIDER="ollama", GRANTPILOT_MODE="live", PYTHON_DOTENV_DISABLED="1",
                       HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", LANGSMITH_TRACING="false",
                       LANGCHAIN_TRACING="false", LANGCHAIN_TRACING_V2="false", LANGSMITH_TRACING_V2="false",
-                      HF_HOME=str(Path(".cache/huggingface").resolve()), QDRANT_URL="http://127.0.0.1:6333",
-                      QDRANT_COLLECTION="grantpilot_minilm_final_v1")
+                      HF_HOME=str(Path(".cache/huggingface").resolve()), QDRANT_URL="http://127.0.0.1:6333")
+    os.environ.setdefault("QDRANT_COLLECTION", "grantpilot_minilm_final_v1")  # Test-GrantPilotOllama.ps1 sets it
     for key in ("GROQ_API_KEY", "OLLAMA_API_KEY"):
         os.environ.pop(key, None)
     folder = ROOT / args.run_id

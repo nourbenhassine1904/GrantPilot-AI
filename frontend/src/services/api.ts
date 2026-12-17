@@ -11,6 +11,7 @@ import type {
   EligibilityProfile,
   EligibilityResult,
   HealthResponse,
+  ReplayScenarios,
   SearchFilters,
   SearchResponse,
 } from '../types/api'
@@ -35,7 +36,8 @@ export const api = {
   checkEligibility: (topicId: string, profile: EligibilityProfile) =>
     http.post<EligibilityResult>(`/calls/${encodeURIComponent(topicId)}/eligibility`, profile).then((r) => r.data),
   eligibilityCountries: () => http.get<CountryLists>('/eligibility/countries').then((r) => r.data),
-  replay: () => http.post<AskResponse>('/replay').then((r) => r.data),
+  replayScenarios: () => http.get<ReplayScenarios>('/replay/scenarios').then((r) => r.data),
+  replay: (id?: string) => http.post<AskResponse>('/replay', id ? { id } : undefined).then((r) => r.data),
   ask: (question: string, timeout = 180) => http.post<AskResponse>('/ask', { question }, { timeout: (timeout * 6 + 30) * 1000 }).then((r) => r.data),
 }
 

@@ -29,7 +29,11 @@ if ($Run) {
     foreach ($path in 'data/processed/catalog.db','data/raw/cluster5.pdf','data/raw/general_annexes.pdf','data/raw/general_intro.pdf','.cache/huggingface/hub') {
         if (-not (Test-Path -LiteralPath $path)) { throw "Missing $path. Restore the prepared data first." }
     }
-    $q=(Invoke-RestMethod 'http://127.0.0.1:6333/collections/grantpilot_minilm_final_v1' -TimeoutSec 8).result
+    $q=$null
+    foreach ($name in 'grantpilot_minilm_final_v1','grantpilot_minilm_v1') {
+        try { $q=(Invoke-RestMethod "http://127.0.0.1:6333/collections/$name" -TimeoutSec 8).result; $env:QDRANT_COLLECTION=$name; break } catch { }
+    }
+    if (-not $q) { throw 'No GrantPilot Qdrant collection. Start Docker Desktop and docker compose up -d.' }
     if ($q.status -ne 'green' -or $q.points_count -ne 1450 -or $q.config.params.vectors.size -ne 384 -or $q.config.params.vectors.distance -ne 'Cosine') {
         throw 'Unexpected collection. Do not re-ingest.'
     }

@@ -16,7 +16,7 @@ from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from groq import APIError
+from groq import APIConnectionError, APIError, APITimeoutError, RateLimitError
 from httpx import HTTPError
 from langgraph.errors import GraphRecursionError
 from mcp.shared.exceptions import MCPError
@@ -45,6 +45,10 @@ class CompareRequest(BaseModel):
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
+
+
+class ReplayRequest(BaseModel):
+    id: str = Field(min_length=1, max_length=40, pattern=r"^[a-z]{3}-\d{2}$")
 
 
 def default_model():
@@ -89,8 +93,10 @@ def create_app(
             if hasattr(model, "settings"):
                 model_info = {"provider": "ollama", "model": model.settings.ollama_model,
                               "timeout_s": model.settings.ollama_timeout}
+            elif type(model).__name__ == "ChatGroq":
+                model_info = {"provider": "groq", "model": model.model_name}
         except Exception:
-            raise RuntimeError("Live configuration invalid. Check Ollama settings and dependencies.") from None
+            raise RuntimeError("Live configuration invalid. Check the provider settings and dependencies.") from None
     if session is None and agent_runner is None:
         session = mcp_session(db_path)
     runner = agent_runner or mcp_agent_runner(session, (lambda: model) if mode == "live" else default_model)
@@ -191,12 +197,21 @@ def create_app(
         if not request.question.strip():
             raise HTTPException(422, "Question must not be empty.")
         if mode == "offline":
-            raise HTTPException(503, "Offline mode. Live generation is disabled.")
+            raise HTTPException(503, "Offline mode. Live generation is disabled; use a recorded replay scenario.")
         require_catalog()
         try:
             result = await runner(request.question)
         except LocalError as exc:
             raise HTTPException(exc.status, str(exc)) from None
+        except RateLimitError as exc:
+            # Free-tier quota reached after the SDK's bounded retries: surface it, never switch provider.
+            retry = exc.response.headers.get("retry-after")
+            raise HTTPException(429, "Groq rate limit reached (free tier). Wait and retry, or use Ollama or a "
+                                     "replay scenario.", headers={"Retry-After": retry} if retry else None) from None
+        except APITimeoutError:
+            raise HTTPException(504, "Groq did not answer within 60 s. Retry later.") from None
+        except APIConnectionError:
+            raise HTTPException(503, "Groq is unreachable. Check the network connection.") from None
         except SessionUnavailable as exc:  # generated locally from the exception type only
             raise HTTPException(503, str(exc)) from exc
         except ValueError as exc:
@@ -208,21 +223,37 @@ def create_app(
             raise HTTPException(502, f"Agent failed ({type(exc).__name__}).") from exc
         return response_body(request.question, result)
 
-    @app.post("/replay")
-    async def replay() -> dict:
-        """One fixed historical question, fresh local MCP lookup, no model inference."""
-        if mode != "offline" or session is None:
-            raise HTTPException(409, "Replay is available only in offline mode.")
-        require_catalog()
-        from grantpilot.replay import recorded_budget
+    @app.get("/replay/scenarios")
+    def replay_scenarios() -> dict:
+        """Recorded questions whose model turns can be replayed against fresh MCP results."""
+        from grantpilot import replay as recordings
         try:
-            question, recorded = recorded_budget()
+            return {"recording": recordings.recording(), "scenarios": recordings.scenarios()}
+        except (OSError, ValueError, KeyError) as exc:
+            raise HTTPException(503, "Replay archive unavailable.") from exc
+
+    @app.post("/replay")
+    async def replay(request: ReplayRequest | None = None) -> dict:
+        """Recorded model turns (no inference), fresh local MCP tool calls and fresh citation checks."""
+        if session is None:
+            raise HTTPException(409, "Replay needs the local MCP session.")
+        require_catalog()
+        from grantpilot import replay as recordings
+        scenario = request.id if request else recordings.DEFAULT_ID
+        try:
+            question, recorded = recordings.recorded(scenario)
+        except KeyError:
+            raise HTTPException(404, f"Unknown replay scenario: {scenario}") from None
+        except (OSError, ValueError) as exc:
+            raise HTTPException(503, "Replay archive unavailable.") from exc
+        try:
             result = await run_agent(await session.get(), recorded, question)
         except SessionUnavailable as exc:
             raise HTTPException(503, "Local tools are not ready.") from exc
         except (OSError, ValueError, KeyError, TypeError, RuntimeError, MCPError, ExceptionGroup) as exc:
             raise HTTPException(502, "Replay failed. Check the archive and local evidence.") from exc
-        return {**response_body(question, result), "generation": "replay"}
+        return {**response_body(question, result), "generation": "replay", "scenario": scenario,
+                "recording": recordings.recording()}
 
     def response_body(question: str, result: AgentResult) -> dict:
         data = asdict(result)

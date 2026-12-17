@@ -30,8 +30,8 @@ class Settings:
         provider = os.getenv("GRANTPILOT_PROVIDER", "disabled").lower()
         if os.getenv("GRANTPILOT_MODE") == "offline":
             provider = "disabled"
-        elif os.getenv("GRANTPILOT_MODE") == "live":
-            provider = "ollama"
+        elif os.getenv("GRANTPILOT_MODE") == "live" and provider not in ("groq", "ollama"):
+            provider = "ollama"  # live without an explicit provider stays local; Groq must be chosen by name
         return cls(
             provider=provider,
             ollama_model=os.getenv("OLLAMA_MODEL", cls.ollama_model),

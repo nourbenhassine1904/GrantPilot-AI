@@ -31,7 +31,9 @@ def test_key_never_enables_network_implicitly(monkeypatch):
     with pytest.raises(ValueError, match="disabled"):
         llm.chat_model(Settings.from_env())
     monkeypatch.setenv("GRANTPILOT_MODE", "live")
-    assert Settings.from_env().provider == "ollama"
+    assert Settings.from_env().provider == "groq"  # explicit choice is kept
+    monkeypatch.setenv("GRANTPILOT_PROVIDER", "disabled")
+    assert Settings.from_env().provider == "ollama"  # live without a provider stays local, never Groq
     with pytest.raises(ValueError):
         llm.chat_model(Settings(provider="ollama", ollama_model="example:cloud"))
 
@@ -118,3 +120,33 @@ def test_replay_route_with_real_mcp(tmp_path, monkeypatch):
         assert data["generation"] == "replay" and data["model_calls"] == 2
         assert data["tool_calls"][0]["tool"] == "get_funding_call"
         assert data["citations"] == [{"ref": "cluster5.pdf", "page": 191, "valid": True}]
+        assert data["scenario"] == "dat-06" and data["recording"]["model"] == "openai/gpt-oss-20b"
+
+        listed = client.get("/replay/scenarios").json()
+        ids = [s["id"] for s in listed["scenarios"]]
+        assert "dat-06" in ids and "oot-04" not in ids  # runs stopped by the input guard are not replayable
+        other = client.post("/replay", json={"id": "dat-01"})
+        assert other.status_code == 200 and other.json()["scenario"] == "dat-01"
+        assert other.json()["tool_calls"] and other.json()["steps"][0]["detail"] == listed["scenarios"][ids.index(
+            "dat-01")]["question"]
+        assert client.post("/replay", json={"id": "zzz-99"}).status_code == 404
+        assert client.post("/replay", json={"id": "../x"}).status_code == 422
+
+
+def test_groq_rate_limit_is_reported_not_retried_forever(tmp_path):
+    from groq import RateLimitError
+    request = httpx.Request("POST", "https://api.groq.com/openai/v1/chat/completions")
+
+    async def limited(question):
+        raise RateLimitError("limit", response=httpx.Response(429, headers={"retry-after": "7"}, request=request),
+                             body=None)
+    db = tmp_path / "catalog.db"
+    db.touch()
+    r = TestClient(api.create_app(db, limited)).post("/ask", json={"question": "q"})
+    assert r.status_code == 429 and r.headers["retry-after"] == "7" and "free tier" in r.json()["detail"]
+
+
+def test_groq_client_retries_are_bounded():
+    from grantpilot.mcp_client import groq_model
+    model = groq_model(Settings(groq_api_key="dummy"))
+    assert model.max_retries == 2 and model.request_timeout == 60

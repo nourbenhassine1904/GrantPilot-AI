@@ -6,8 +6,9 @@ export type ApiStatus = 'checking' | 'online' | 'no-catalog' | 'offline'
 
 export function modeLabel(h?: HealthResponse) {
   if (h?.generation === 'offline') return 'Replay'
-  if (h?.generation === 'live' && h.provider === 'ollama') return 'Ollama Live'
-  return 'Mode unavailable'
+  if (h?.generation === 'live' && h.provider === 'ollama') return 'Ollama Local'
+  if (h?.generation === 'live' && h.provider === 'groq') return 'Groq Live'
+  return 'Replay only'
 }
 
 export function useApiHealth() {

@@ -194,7 +194,9 @@ def groq_model(settings: Settings):
         raise ValueError("GROQ_API_KEY is required for --ask; the demo without --ask needs no key.")
     from langchain_groq import ChatGroq
 
-    return ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key, temperature=0, timeout=60)
+    # Bounded: 2 SDK retries, which honour Retry-After on 429; then the API reports the 429 to the user.
+    return ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key, temperature=0, timeout=60,
+                    max_retries=2)
 
 
 async def run(args: argparse.Namespace) -> None:
