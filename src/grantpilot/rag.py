@@ -1,4 +1,4 @@
-"""Basic LangChain/Groq RAG with source-resolved quotations and citations."""
+"""Basic LangChain RAG with source-resolved quotations and citations."""
 
 import json
 import re
@@ -147,14 +147,8 @@ def answer_question(question: str, hits: list[SearchHit], settings: Settings, *,
     if not hits:
         return MISSING_EVIDENCE
     if model is None:
-        if not settings.groq_api_key:
-            raise ValueError("GROQ_API_KEY is required for ask; search works without it.")
-        from langchain_groq import ChatGroq
-
-        model = ChatGroq(
-            model=settings.groq_model, api_key=settings.groq_api_key,
-            temperature=0, timeout=60, max_retries=2, max_tokens=2048,
-        )
+        from grantpilot.llm import chat_model
+        model = chat_model(settings)
     context = json.dumps([
         {"source_id": index, "text": hit.document.page_content}
         for index, hit in enumerate(hits, start=1)

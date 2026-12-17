@@ -37,7 +37,7 @@ SERVER_ENV = ("QDRANT_URL", "QDRANT_COLLECTION", "QDRANT_API_KEY", "HF_HOME", "H
 
 def server_parameters(db_path: Path = DEFAULT_DB) -> StdioServerParameters:
     env = get_default_environment() | {k: os.environ[k] for k in SERVER_ENV if k in os.environ}
-    if os.getenv("GRANTPILOT_MODE") == "live":
+    if os.getenv("GRANTPILOT_MODE") == "live" or os.getenv("GRANTPILOT_PROVIDER") == "ollama":
         # Local tools already receive the index settings and need no model credentials.
         env["PYTHON_DOTENV_DISABLED"] = "1"
     return StdioServerParameters(
@@ -198,7 +198,8 @@ def groq_model(settings: Settings):
 
 
 async def run(args: argparse.Namespace) -> None:
-    model = groq_model(Settings.from_env()) if args.ask else None
+    from grantpilot.llm import chat_model
+    model = chat_model(Settings.from_env()) if args.ask else None
     async with Client(server_parameters(args.db)) as client:
         if model is None:
             await demo(client)
@@ -213,14 +214,14 @@ async def run(args: argparse.Namespace) -> None:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="grantpilot.mcp_client", description=__doc__.splitlines()[0])
     parser.add_argument("--db", type=Path, default=DEFAULT_DB)
-    parser.add_argument("--ask", help="Question for which a Groq model picks the MCP tools")
+    parser.add_argument("--ask", help="Question for which the configured model picks the MCP tools")
     args = parser.parse_args(argv)
     if not args.db.is_file():
         print(f"Error: catalog not found: {args.db}. Run: python -m grantpilot catalog import", file=sys.stderr)
         return 1
     try:
         asyncio.run(run(args))
-    except (ValueError, OSError) as exc:
+    except (ValueError, OSError, RuntimeError) as exc:
         print(f"Error ({type(exc).__name__}): {exc}", file=sys.stderr)
         return 1
     return 0

@@ -24,6 +24,7 @@ from pydantic import BaseModel, Field
 
 from grantpilot import catalog, compliance
 from grantpilot.agent import AgentResult, run_agent
+from grantpilot.llm import LocalError, chat_model
 from grantpilot.mcp_client import PersistentSession, SessionUnavailable
 
 DEFAULT_DB = Path("data/processed/catalog.db")
@@ -48,9 +49,7 @@ class AskRequest(BaseModel):
 
 def default_model():
     from grantpilot.config import Settings
-    from grantpilot.mcp_client import groq_model
-
-    return groq_model(Settings.from_env())  # ValueError without GROQ_API_KEY
+    return chat_model(Settings.from_env())
 
 
 def mcp_session(db_path: Path) -> PersistentSession:
@@ -65,7 +64,7 @@ def mcp_session(db_path: Path) -> PersistentSession:
 def mcp_agent_runner(session: PersistentSession, model_factory: Callable = default_model) -> AgentRunner:
     """Default runner: chat model + the shared MCP session (no subprocess per question)."""
     async def runner(question: str) -> AgentResult:
-        model = model_factory()  # checked first: without a Groq key, no MCP work is started
+        model = model_factory()  # Check configuration before starting MCP work.
         return await run_agent(await session.get(), model, question)
     return runner
 
@@ -82,12 +81,16 @@ def create_app(
     unless a custom `agent_runner` is given without a session)."""
     db_path = Path(db_path)
     mode = os.getenv("GRANTPILOT_MODE")
+    model_info = {}
     if mode == "live" and agent_runner is None:
         # Construct the client without sending a request. Never log configuration errors.
         try:
             model = default_model()
+            if hasattr(model, "settings"):
+                model_info = {"provider": "ollama", "model": model.settings.ollama_model,
+                              "timeout_s": model.settings.ollama_timeout}
         except Exception:
-            raise RuntimeError("Live configuration invalid. Check local Groq settings.") from None
+            raise RuntimeError("Live configuration invalid. Check Ollama settings and dependencies.") from None
     if session is None and agent_runner is None:
         session = mcp_session(db_path)
     runner = agent_runner or mcp_agent_runner(session, (lambda: model) if mode == "live" else default_model)
@@ -120,7 +123,7 @@ def create_app(
     @app.get("/health")
     def health() -> dict:
         return {"status": "ok", "catalog": db_path.is_file(),
-                **({"generation": mode} if mode in ("offline", "live") else {}),
+                **model_info, **({"generation": mode} if mode in ("offline", "live") else {}),
                 "mcp": session.status() if session is not None else "external"}
 
     @app.get("/calls")
@@ -192,18 +195,39 @@ def create_app(
         require_catalog()
         try:
             result = await runner(request.question)
+        except LocalError as exc:
+            raise HTTPException(exc.status, str(exc)) from None
         except SessionUnavailable as exc:  # generated locally from the exception type only
             raise HTTPException(503, str(exc)) from exc
         except ValueError as exc:
             # Validation errors from model clients can include their configuration.
-            raise HTTPException(503, "Agent unavailable. Check GROQ_API_KEY and model configuration.") from exc
+            raise HTTPException(503, "Check the model configuration. Only legacy Groq requires GROQ_API_KEY.") from exc
         except (APIError, HTTPError, GraphRecursionError, OSError, MCPError, ExceptionGroup) as exc:
             # Groq, network, step limit, MCP session or subprocess failures (anyio wraps the latter in an
             # ExceptionGroup). Upstream details may be verbose or sensitive: report the type only.
             raise HTTPException(502, f"Agent failed ({type(exc).__name__}).") from exc
+        return response_body(request.question, result)
+
+    @app.post("/replay")
+    async def replay() -> dict:
+        """One fixed historical question, fresh local MCP lookup, no model inference."""
+        if mode != "offline" or session is None:
+            raise HTTPException(409, "Replay is available only in offline mode.")
+        require_catalog()
+        from grantpilot.replay import recorded_budget
+        try:
+            question, recorded = recorded_budget()
+            result = await run_agent(await session.get(), recorded, question)
+        except SessionUnavailable as exc:
+            raise HTTPException(503, "Local tools are not ready.") from exc
+        except (OSError, ValueError, KeyError, TypeError, RuntimeError, MCPError, ExceptionGroup) as exc:
+            raise HTTPException(502, "Replay failed. Check the archive and local evidence.") from exc
+        return {**response_body(question, result), "generation": "replay"}
+
+    def response_body(question: str, result: AgentResult) -> dict:
         data = asdict(result)
         return {
-            "question": request.question, "answer": data["answer"], "tool_calls": data["tool_calls"],
+            "question": question, "answer": data["answer"], "tool_calls": data["tool_calls"],
             "sources": data["sources"],
             "warnings": {"unverified_topic_ids": data["unverified_ids"],
                          "missing_page_citation": data["missing_page_citation"],

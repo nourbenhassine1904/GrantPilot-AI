@@ -122,7 +122,10 @@ def run_agent_command(args, questions) -> int:
 
     if not args.db.is_file():
         raise ValueError(f"catalog not found: {args.db}")
-    model = groq_model(Settings.from_env())
+    settings = Settings.from_env()
+    if settings.provider != "groq":
+        raise ValueError("Historical Groq benchmark disabled. For local evaluation use eval/ollama_benchmark.py.")
+    model = groq_model(settings)
     rows = asyncio.run(agent_eval.run_agent_benchmark(questions, server_parameters(args.db), model))
     summary = agent_eval.summarise(rows)
     meta = {"dataset_sha256": dataset_hash(args.dataset), "model": Settings.from_env().groq_model,

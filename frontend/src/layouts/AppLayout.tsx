@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Outlet, useLocation } from 'react-router'
 
 import { ErrorBoundary } from '../components/ErrorBoundary'
+import { FadeContent } from '../components/Motion'
 import { ScrollToTop } from '../components/ScrollToTop'
 import { Sidebar } from '../components/Sidebar'
 import { TopBar } from '../components/TopBar'
@@ -19,10 +20,10 @@ export function AppLayout() {
       <div className="flex min-h-full flex-col lg:pl-64">
         <TopBar onMenu={() => setMenuOpen(true)} />
         <main id="content" className="flex-1 px-4 py-8 sm:px-6 lg:px-10">
-          <div className="mx-auto max-w-6xl">
+          <div className="mx-auto min-w-0 max-w-6xl">
             {/* key: a crash on one page is cleared by navigating elsewhere */}
             <ErrorBoundary key={pathname}>
-              <Outlet />
+              <FadeContent><Outlet /></FadeContent>
             </ErrorBoundary>
           </div>
         </main>

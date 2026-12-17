@@ -1,23 +1,37 @@
 import { useEffect, useState } from 'react'
-
 import { api } from '../services/api'
+import type { HealthResponse } from '../types/api'
 
 export type ApiStatus = 'checking' | 'online' | 'no-catalog' | 'offline'
 
-/** Real backend status from GET /health (no simulated value). */
-export function useApiHealth(): ApiStatus {
-  const [status, setStatus] = useState<ApiStatus>('checking')
+export function modeLabel(h?: HealthResponse) {
+  if (h?.generation === 'offline') return 'Replay'
+  if (h?.generation === 'live' && h.provider === 'ollama') return 'Ollama Live'
+  return 'Mode unavailable'
+}
 
+export function useApiHealth() {
+  const [health, setHealth] = useState<HealthResponse>()
+  const [status, setStatus] = useState<ApiStatus>('checking')
   useEffect(() => {
     let active = true
-    api
-      .health()
-      .then((h) => active && setStatus(h.catalog ? 'online' : 'no-catalog'))
-      .catch(() => active && setStatus('offline'))
-    return () => {
-      active = false
+    let timer: ReturnType<typeof setTimeout>
+    async function check() {
+      try {
+        const h = await api.health()
+        if (!active) return
+        setHealth(h)
+        setStatus(h.catalog ? 'online' : 'no-catalog')
+        timer = setTimeout(check, h.mcp === 'starting' ? 3000 : 30000)
+      } catch {
+        if (!active) return
+        setHealth(undefined)
+        setStatus('offline')
+        timer = setTimeout(check, 10000)
+      }
     }
+    void check()
+    return () => { active = false; clearTimeout(timer) }
   }, [])
-
-  return status
+  return { health, status }
 }

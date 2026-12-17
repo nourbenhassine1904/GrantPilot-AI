@@ -37,7 +37,7 @@ export function CatalogStats() {
 
   return (
     <div className="space-y-4">
-      <section aria-label="Catalog status" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <section aria-label="Catalog status" className="grid grid-cols-2 gap-3 xl:grid-cols-4">
         <Stat icon={Layers} label="Topics in catalog" value={data?.total} error={!!error} hint={data && `${data.documents} source document${data.documents === 1 ? '' : 's'}`} />
         <Stat icon={CircleCheck} label="Open now" value={data?.open} error={!!error} />
         <Stat icon={Clock} label="Upcoming" value={data?.upcoming} error={!!error} />
@@ -61,7 +61,7 @@ export function CatalogStats() {
                 <p className="text-xs text-slate-500">in {daysUntil(t.deadline!)} days</p>
               </div>
               <div className="min-w-0 flex-1">
-                <Link to={`/explorer/${encodeURIComponent(t.topic_id)}`} className="block truncate text-sm font-medium text-slate-900 hover:text-brand-700">
+                <Link to={`/explorer/${encodeURIComponent(t.topic_id)}`} className="block text-sm font-semibold text-slate-900 hover:text-brand-700">
                   {t.title}
                 </Link>
                 <p className="font-mono text-xs text-slate-500">{t.topic_id}</p>
@@ -82,12 +82,12 @@ export function CatalogStats() {
 function Stat({ icon: Icon, label, value, error, hint }: { icon: LucideIcon; label: string; value?: number; error: boolean; hint?: string }) {
   return (
     <div className="flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-navy-900 text-brand-500">
+      <span className="icon-tile shrink-0">
         <Icon className="h-5 w-5" />
       </span>
       <div>
         <p className="text-xs text-slate-500">{label}</p>
-        <p className="mt-0.5 text-lg font-semibold text-slate-900">
+        <p className="mt-1 text-3xl font-semibold tracking-tight text-slate-900">
           {value ?? (error ? <span className="text-sm font-medium text-rose-600">Unavailable</span> : <span className="inline-block h-5 w-10 animate-pulse rounded bg-slate-200 align-middle" />)}
         </p>
         {hint && <p className="text-xs text-slate-500">{hint}</p>}

@@ -30,7 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   {
     path: '/assistant',
     label: 'AI Assistant',
-    description: 'Ask questions in natural language and get answers cited with PDF pages.',
+    description: 'Review a recorded example or ask the local model for page references.',
     icon: Bot,
   },
 ]

@@ -1,69 +1,54 @@
-import { BookOpenCheck, Info, Quote, ShieldCheck, Workflow } from 'lucide-react'
-
+import { ArrowRight, BookOpenCheck, Quote, Workflow } from 'lucide-react'
+import { Link } from 'react-router'
 import { CatalogStats } from '../components/CatalogStats'
 import { FeatureCard } from '../components/FeatureCard'
 import { InfoCard } from '../components/InfoCard'
 import { NAV_ITEMS } from '../components/navigation'
-import { PageHeader } from '../components/PageHeader'
 
 export function DashboardPage() {
-  const features = NAV_ITEMS.filter((item) => item.path !== '/')
   return (
-    <div className="space-y-10">
-      <section className="relative overflow-hidden rounded-3xl bg-navy-900 px-6 py-10 text-white sm:px-10">
-        <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-500/20 blur-3xl" aria-hidden="true" />
-        <div className="relative max-w-2xl">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-brand-100">
-            <ShieldCheck className="h-3.5 w-3.5" /> Evidence-grounded funding intelligence
+    <div className="space-y-8">
+      <section className="flight">
+        <div className="relative z-10 max-w-xl">
+          <p className="kicker">Horizon Europe · 2026–27</p>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">Funding workspace</h1>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-indigo-100 sm:text-base">
+            Explore Cluster 5 topics, compare funding conditions and check the original programme pages.
           </p>
-          <h1 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-            Navigate Horizon Europe funding with sources you can check.
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
-            GrantPilot AI helps you explore funding topics, compare opportunities and ask questions. Every fact
-            comes with the document and the PDF page that support it.
-          </p>
+          <Link className="mt-6 inline-flex items-center gap-3 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-navy-900 hover:bg-indigo-50" to="/explorer">
+            Explore funding <ArrowRight size={16} />
+          </Link>
         </div>
+        <svg aria-hidden="true" className="flight-map" viewBox="0 0 400 260" fill="none">
+          <g stroke="#b3c4ff" strokeWidth=".8" opacity=".32">
+            {[55,87,119,151,183,215].map(r => <circle key={r} cx="268" cy="92" r={r} />)}
+            <path d="M28 92H400 M268 0V260 M108 -68L428 252 M108 252L428 -68" />
+          </g>
+          <path d="M-12 227C75 130 150 260 184 181S91 133 145 178Q189 210 260 102" stroke="#bdd2ff" strokeWidth="2" strokeDasharray="4 7" />
+          <g stroke="white" strokeWidth="1.5" strokeLinejoin="round">
+            <path d="M210 83L336 39L276 154L262 106Z" fill="#a5baf8"/>
+            <path d="M210 83L336 39L262 106Z" fill="#eef4ff"/>
+            <path d="M262 106L336 39L247 96L239 130Z" fill="#768be7"/>
+          </g>
+          <circle cx="79" cy="187" r="5" fill="#7de5d8" />
+        </svg>
       </section>
-
-      <div className="space-y-2">
-        <p className="text-xs font-medium text-slate-500">Live from the catalog</p>
+      <section>
+        <h2 className="section-heading">Catalog overview</h2>
         <CatalogStats />
-      </div>
-
-      <section aria-labelledby="features" className="space-y-4">
-        <PageHeader
-          eyebrow="Get started"
-          title="What would you like to do?"
-          description="Choose a workspace. Each module reads the GrantPilot API and shows the PDF page behind every value."
-        />
-        <h2 id="features" className="sr-only">Features</h2>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((item) => (
-            <FeatureCard key={item.path} item={item} />
-          ))}
+      </section>
+      <section>
+        <h2 className="section-heading">Where would you like to start?</h2>
+        <div className="grid gap-4 md:grid-cols-3">
+          {NAV_ITEMS.slice(1).map(item => <FeatureCard item={item} key={item.path} />)}
         </div>
       </section>
-
-      <section aria-labelledby="how" className="space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 id="how" className="text-lg font-semibold text-slate-900">How GrantPilot works</h2>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">
-            <Info className="h-3.5 w-3.5" /> Product overview
-          </span>
-        </div>
+      <section>
+        <h2 className="section-heading">How GrantPilot works</h2>
         <div className="grid gap-4 md:grid-cols-3">
-          <InfoCard icon={Quote} title="Verbatim evidence">
-            Dates, budgets and requirements are extracted from the official work programme with the exact quote
-            and physical page that prove them.
-          </InfoCard>
-          <InfoCard icon={Workflow} title="Tool-based agent">
-            The assistant queries the catalog through MCP tools, then answers only from the results it received.
-          </InfoCard>
-          <InfoCard icon={BookOpenCheck} title="Checkable answers">
-            Missing information is stated as missing. GrantPilot reports documented conditions and never decides
-            eligibility for you.
-          </InfoCard>
+          <InfoCard icon={Quote} title="Original evidence">Each documented field includes the physical PDF page and the original wording.</InfoCard>
+          <InfoCard icon={Workflow} title="Local tools">The agent uses six MCP tools to look up topics, documents and conditions.</InfoCard>
+          <InfoCard icon={BookOpenCheck} title="Your assessment">Review missing facts and exceptions with the funding authority before applying.</InfoCard>
         </div>
       </section>
     </div>

@@ -1,73 +1,45 @@
-import { X } from 'lucide-react'
+import { Library, X } from 'lucide-react'
+import { useEffect, useRef } from 'react'
 import { NavLink } from 'react-router'
-
 import { Logo } from './Logo'
 import { NAV_ITEMS } from './navigation'
 
-interface SidebarProps {
-  open: boolean
-  onClose: () => void
-}
+interface SidebarProps { open: boolean; onClose: () => void }
 
-/** Fixed on large screens, off-canvas drawer on small screens. */
 export function Sidebar({ open, onClose }: SidebarProps) {
-  return (
-    <>
-      <div
-        className={`fixed inset-0 z-30 bg-navy-950/60 backdrop-blur-sm transition-opacity lg:hidden ${
-          open ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-        onClick={onClose}
-        aria-hidden="true"
-      />
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-navy-900 transition-transform duration-200 lg:translate-x-0 ${
-          open ? 'translate-x-0' : '-translate-x-full'
-        }`}
-        aria-label="Main navigation"
-      >
-        <div className="flex h-16 items-center justify-between border-b border-white/5 px-5">
-          <Logo inverted />
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-md p-1.5 text-slate-400 hover:bg-white/5 hover:text-white lg:hidden"
-            aria-label="Close navigation"
-          >
-            <X className="h-5 w-5" />
-          </button>
+  const drawer = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    const el = drawer.current
+    if (open) el?.showModal()
+    else el?.close()
+  }, [open])
+  const links = (
+    <div className="rail">
+      <div className="flex items-center justify-between px-5 py-6">
+        <Logo />
+        <button onClick={onClose} className="p-2 lg:hidden" aria-label="Close navigation"><X size={18} /></button>
+      </div>
+      <nav aria-label="Workspace" className="px-3">
+        <p className="kicker px-3 pt-6 pb-3">Workspace</p>
+        {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
+          <NavLink key={path} to={path} end={path === '/'} onClick={onClose}
+            className={({ isActive }) => 'rail-link' + (isActive ? ' current' : '')}>
+            <Icon size={18} aria-hidden="true" />{label}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="mt-auto p-4">
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+          <Library className="mb-3 text-brand-700" size={20} />
+          <p className="text-sm font-semibold">Horizon Europe</p>
+          <p className="mt-1 text-xs leading-5 text-slate-600">Work programme 2026–27<br />Cluster 5 and general rules</p>
         </div>
-
-        <nav className="flex-1 space-y-1 px-3 py-5">
-          <p className="px-3 pb-2 text-[11px] font-semibold tracking-wider text-slate-500 uppercase">Workspace</p>
-          {NAV_ITEMS.map(({ path, label, icon: Icon }) => (
-            <NavLink
-              key={path}
-              to={path}
-              end={path === '/'}
-              onClick={onClose}
-              className={({ isActive }) =>
-                `group flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                  isActive ? 'bg-brand-500/15 text-white' : 'text-slate-400 hover:bg-white/5 hover:text-white'
-                }`
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon className={`h-[18px] w-[18px] ${isActive ? 'text-brand-500' : 'text-slate-500 group-hover:text-slate-300'}`} />
-                  {label}
-                </>
-              )}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="border-t border-white/5 p-4">
-          <p className="text-xs leading-relaxed text-slate-500">
-            Answers are grounded in the Horizon Europe 2026-2027 work programme, with PDF page citations.
-          </p>
-        </div>
-      </aside>
-    </>
+      </div>
+    </div>
   )
+  return <>
+    <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 lg:block">{links}</aside>
+    <dialog ref={drawer} onCancel={onClose} onClick={e => { if (e.target === drawer.current) onClose() }}
+      aria-label="Navigation" className="m-0 h-dvh max-h-none w-72 backdrop:bg-navy-950/50">{open && links}</dialog>
+  </>
 }

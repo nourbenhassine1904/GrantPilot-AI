@@ -35,7 +35,8 @@ export const api = {
   checkEligibility: (topicId: string, profile: EligibilityProfile) =>
     http.post<EligibilityResult>(`/calls/${encodeURIComponent(topicId)}/eligibility`, profile).then((r) => r.data),
   eligibilityCountries: () => http.get<CountryLists>('/eligibility/countries').then((r) => r.data),
-  ask: (question: string) => http.post<AskResponse>('/ask', { question }).then((r) => r.data),
+  replay: () => http.post<AskResponse>('/replay').then((r) => r.data),
+  ask: (question: string, timeout = 180) => http.post<AskResponse>('/ask', { question }, { timeout: (timeout * 6 + 30) * 1000 }).then((r) => r.data),
 }
 
 /** Human-readable message for any API failure (backend detail when available). */
@@ -44,6 +45,7 @@ export function apiErrorMessage(error: unknown): string {
     const detail = (error.response?.data as ApiErrorBody | undefined)?.detail
     if (typeof detail === 'string') return detail
     if (Array.isArray(detail)) return detail.map((d) => d.msg).join('; ')
+    if (error.code === 'ECONNABORTED') return 'Request timed out. Check the local service before retrying.'
     if (!error.response) return `Backend unreachable at ${config.apiBaseUrl}`
     return `Request failed (${error.response.status})`
   }

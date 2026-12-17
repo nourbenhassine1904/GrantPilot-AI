@@ -26,7 +26,6 @@ from grantpilot.compliance import ANNEXES
 from grantpilot.config import Settings
 from grantpilot.mcp_client import (
     DEFAULT_DB,
-    groq_model,
     server_parameters,
     tool_output,
     tool_specs,
@@ -524,7 +523,8 @@ def render(question: str, result: AgentResult) -> str:
 
 
 async def ask(question: str, db_path: Path) -> str:
-    model = groq_model(Settings.from_env())
+    from grantpilot.llm import chat_model
+    model = chat_model(Settings.from_env())
     async with Client(server_parameters(db_path)) as client:
         return render(question, await run_agent(client, model, question))
 
@@ -540,7 +540,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.db.is_file():
             raise ValueError(f"catalog not found: {args.db}. Run: python -m grantpilot catalog import")
         print(asyncio.run(ask(args.question, args.db)))
-    except (ValueError, OSError, GraphRecursionError) as exc:
+    except (ValueError, OSError, RuntimeError, GraphRecursionError) as exc:
         print(f"Error ({type(exc).__name__}): {exc}", file=sys.stderr)
         return 1
     return 0

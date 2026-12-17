@@ -89,6 +89,7 @@ export interface AgentSource {
 }
 
 export interface AskResponse {
+  generation?: 'replay'
   question: string
   answer: string
   tool_calls: ToolCall[]
@@ -111,6 +112,10 @@ export interface HealthResponse {
   status: string
   catalog: boolean
   generation?: 'offline' | 'live'
+  provider?: 'ollama' | 'groq'
+  model?: string
+  timeout_s?: number
+  mcp?: string
 }
 
 /** FastAPI error body: a message, or a list of validation errors (422). */

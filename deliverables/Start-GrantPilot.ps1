@@ -3,21 +3,31 @@
 param(
     [Parameter(ParameterSetName='Replay')][switch]$Replay,
     [Parameter(ParameterSetName='Live')][switch]$Live,
+    [string]$Model = 'qwen3:4b-instruct',
+    [string]$OllamaUrl = 'http://127.0.0.1:11434',
+    [ValidateRange(2048,131072)][int]$Context = 8192,
+    [ValidateRange(1,900)][int]$TimeoutSec = 180,
+    [ValidateRange(1,65536)][int]$MaxTokens = 768,
     [ValidateRange(1024,65535)][int]$Port = 8000
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
 $py = '.\.venv\Scripts\python.exe'
 $env:GRANTPILOT_MODE = 'offline'
-Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+$env:PYTHON_DOTENV_DISABLED = '1'
+$env:GRANTPILOT_PROVIDER = 'disabled'
+Remove-Item Env:GROQ_API_KEY,Env:OLLAMA_API_KEY -ErrorAction SilentlyContinue
 if ($Live) {
-    Remove-Item Env:PYTHON_DOTENV_DISABLED -ErrorAction SilentlyContinue
     $env:GRANTPILOT_MODE = 'live'
-    $env:GROQ_MODEL = 'openai/gpt-oss-20b'
-    $env:GROQ_API_BASE = 'https://api.groq.com'
+    $env:GRANTPILOT_PROVIDER = 'ollama'
+    $env:OLLAMA_MODEL = $Model
+    $env:OLLAMA_BASE_URL = $OllamaUrl
+    $env:OLLAMA_NUM_CTX = "$Context"
+    $env:OLLAMA_TIMEOUT = "$TimeoutSec"
+    $env:OLLAMA_NUM_PREDICT = "$MaxTokens"
+    Write-Output "Ollama Live | $Model | local inference on submission only"
 } else {
-    $env:PYTHON_DOTENV_DISABLED = '1'
-    Write-Output 'Offline | Live generation disabled. Recorded turns only with -Replay.'
+    Write-Output 'Replay | No live inference. Recorded turns with real local tools.'
 }
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
