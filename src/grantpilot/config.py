@@ -12,7 +12,7 @@ VECTOR_SIZE = 384
 @dataclass(frozen=True)
 class Settings:
     qdrant_url: str = "http://127.0.0.1:6333"  # IPv4: compose binds 127.0.0.1 (localhost may try ::1 first)
-    collection: str = "grantpilot_minilm_v1"
+    collection: str = "grantpilot_minilm_final_v1"
     qdrant_api_key: str | None = None
     groq_api_key: str | None = None
     groq_model: str = "openai/gpt-oss-20b"  # model of the reported agent benchmark

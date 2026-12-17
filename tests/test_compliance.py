@@ -73,7 +73,11 @@ FULL = Profile(country="France", organisation_type="research_organisation", has_
 
 def test_profile_satisfying_every_documented_criterion(pages):
     result = compliance.check_eligibility(record(), FULL)
-    assert {c.status for c in result.criteria} == {"SATISFIED"} and result.overall == "SATISFIED"
+    # P1: "no satellite data" makes the Copernicus condition NOT_APPLICABLE, no longer SATISFIED.
+    statuses = {c.id: c.status for c in result.criteria}
+    assert statuses.pop("copernicus_galileo") == "NOT_APPLICABLE"
+    assert set(statuses.values()) == {"SATISFIED"} and result.overall == "SATISFIED"
+    assert "1 condition(s) do not apply to this profile" in result.summary
     assert "does not establish eligibility" in result.summary  # never "eligible"
     assert {c.id for c in result.not_assessed} == {"eligible_activities", "restrictive_measures", "capacity_exclusion"}
     funding = by_id(result)["funding_country"]
@@ -117,7 +121,7 @@ def test_mixed_statuses_and_prudent_overall(pages):
     result = compliance.check_eligibility(record(), profile)
     statuses = {c.id: c.status for c in result.criteria}
     assert statuses["funding_country"] == "SATISFIED"  # listed low/middle-income country
-    assert statuses["gender_equality_plan"] == "SATISFIED"  # not applicable outside Member/Associated Countries
+    assert statuses["gender_equality_plan"] == "NOT_APPLICABLE"  # outside Member/Associated Countries (P1)
     assert statuses["copernicus_galileo"] == "INDETERMINATE"  # satellite use not declared
     assert statuses["consortium"] == "INDETERMINATE"  # Kenya unrecognised for composition, too few countries
     assert result.overall == "INDETERMINATE"
@@ -277,3 +281,31 @@ def test_real_documents_and_catalog():
             "HORIZON-CL5-2026-09-D4-01", "HORIZON-CL5-2026-09-D4-03", "HORIZON-CL5-2027-02-D3-24", TOPIC)}
         assert limits == {"HORIZON-CL5-2026-09-D4-01": 45, "HORIZON-CL5-2026-09-D4-03": 45,
                           "HORIZON-CL5-2027-02-D3-24": 40, TOPIC: 45}
+
+
+
+# --- P1 stabilisation: NOT_APPLICABLE is never counted as satisfied -------------------------------------------
+
+def test_not_applicable_rules_are_reported_as_such(pages):
+    sme = by_id(compliance.check_eligibility(record(), FULL.model_copy(update={"organisation_type": "private_for_profit"})))
+    assert sme["gender_equality_plan"].status == "NOT_APPLICABLE"  # GEP rule exempts private for-profit entities
+    assert sme["gender_equality_plan"].evidence[-1].page == 18
+    russia = by_id(compliance.check_eligibility(record(), Profile(country="Russia", organisation_type="ngo")))
+    assert russia["gender_equality_plan"].status == "NOT_APPLICABLE"  # elp-01: was shown as SATISFIED
+
+
+def test_overall_ignores_not_applicable_but_never_upgrades_unknowns(pages):
+    # Only NOT_APPLICABLE + INDETERMINATE: the overall must stay INDETERMINATE, never SATISFIED.
+    result = compliance.check_eligibility(record(), Profile(country="Russia", organisation_type="ngo",
+                                                            uses_satellite_data=False))
+    assert result.overall == "NOT_SATISFIED"  # Russia exclusion still decides
+    unknown = compliance.check_eligibility(record(), Profile(uses_satellite_data=False))
+    assert by_id(unknown)["copernicus_galileo"].status == "NOT_APPLICABLE"
+    assert unknown.overall == "INDETERMINATE" and "do not apply" in unknown.summary
+
+
+def test_unverified_evidence_turns_not_applicable_into_indeterminate(pages):
+    for page, quote in [compliance.Q["gep"], compliance.Q["gep_exempt"]]:
+        pages[(compliance.ANNEXES, page)] = pages[(compliance.ANNEXES, page)].replace(quote, "")
+    sme = by_id(compliance.check_eligibility(record(), FULL.model_copy(update={"organisation_type": "private_for_profit"})))
+    assert sme["gender_equality_plan"].status == "INDETERMINATE"

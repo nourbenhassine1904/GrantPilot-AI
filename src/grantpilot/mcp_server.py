@@ -25,6 +25,7 @@ from grantpilot.catalog import field_pages
 DEFAULT_DB = Path("data/processed/catalog.db")
 SUMMARY_EXCLUDE = {"requirements", "evidence_quotes"}
 MIN_COSINE = 0.25  # same a-priori gate as the `search` command (--score-threshold default)
+MAX_PASSAGES = 8
 DocumentSearch = Callable[[str, int], list[dict]]
 
 
@@ -156,7 +157,8 @@ def create_server(db_path: Path = DEFAULT_DB, document_search: DocumentSearch | 
     def check_eligibility(
         topic_id: Annotated[str, Field(description="Topic ID, e.g. HORIZON-CL5-2026-09-D4-01")],
         country: Annotated[str | None, Field(max_length=100, description="Country of establishment")] = None,
-        organisation_type: compliance.OrgType | None = None,
+        organisation_type: Annotated[compliance.OrgType | None, Field(description=(
+            "Only if stated. SME or company -> private_for_profit; university -> higher_education"))] = None,
         has_gender_equality_plan: bool | None = None,
         controlled_by_china: Annotated[bool | None, Field(
             description="Directly or indirectly controlled by China or by an entity established in China")] = None,
@@ -167,7 +169,10 @@ def create_server(db_path: Path = DEFAULT_DB, document_search: DocumentSearch | 
     ) -> compliance.EligibilityResult:
         """Indicative eligibility pre-check of a profile against the documented conditions of one topic.
 
-        Each criterion is SATISFIED, NOT_SATISFIED or INDETERMINATE (missing information or unverifiable
+        Pass only facts the user stated; leave every other field unset (unset = unknown -> INDETERMINATE).
+
+        Each criterion is SATISFIED, NOT_SATISFIED, NOT_APPLICABLE (rule does not concern the profile; never
+        report it as met) or INDETERMINATE (missing information or unverifiable
         evidence), with its justification and verified quotes (document, page). Omitted profile fields give
         INDETERMINATE. Never present the result as an official eligibility decision: report `disclaimer`.
         """
@@ -191,14 +196,18 @@ def create_server(db_path: Path = DEFAULT_DB, document_search: DocumentSearch | 
     def search_documents(
         query: Annotated[str, Field(min_length=3, max_length=500, description=(
             "Question or keywords about the official documents, e.g. 'maximum funding rate Innovation action'"))],
-        top_k: Annotated[int, Field(ge=1, le=8, description="Number of passages")] = 5,
+        # Groq rejects a whole generation whose arguments break the schema (top_k=10 with le=8 left 6 benchmark
+        # questions without an answer): accept a wide range and cap it here instead.
+        top_k: Annotated[int, Field(ge=1, le=50, description=(
+            f"Number of passages; values above {MAX_PASSAGES} are reduced to {MAX_PASSAGES}"))] = 5,
     ) -> list[dict[str, Any]]:
         """Search the official Horizon Europe PDFs (General Introduction, General Annexes, Cluster 5 work
         programme) for rules, conditions and topic scope. Returns verbatim passages with document and
         physical page: cite them as (document, p. N). An empty list means no relevant passage was found.
+        Passages about another subject do not answer the question: do not repeat the search, say it was not found.
         """
         try:
-            return documents(query, top_k)
+            return documents(query, min(top_k, MAX_PASSAGES))
         except ValueError as exc:
             raise ToolError(str(exc)) from exc
 

@@ -125,7 +125,9 @@ def test_ask_returns_answer_tools_sources_and_warnings(db_path):
                                    "summary": f"Topic {TOPIC}: 6 evidence quote(s)."}]
     assert {"topic_id": TOPIC, "document": "cluster5.pdf", "pages": [191], "field": "indicative_budget",
             "quote": "indicative_budget quote 15.75"} in body["sources"]
-    assert body["warnings"] == {"unverified_topic_ids": [], "missing_page_citation": False, "invalid_citations": []}
+    assert body["warnings"] == {"unverified_topic_ids": [], "missing_page_citation": False, "invalid_citations": [],
+                                "stopped": None, "unsourced_specifics": False,
+                                "citation_problems": []}
 
 
 def test_ask_flags_answers_without_pages_and_invented_ids(db_path):
@@ -136,7 +138,8 @@ def test_ask_flags_answers_without_pages_and_invented_ids(db_path):
     )
     body = TestClient(api.create_app(db_path, runner)).post("/ask", json={"question": "Topics?"}).json()
     assert body["warnings"] == {"unverified_topic_ids": ["HORIZON-CL5-2099-01-D9-99"], "missing_page_citation": True,
-                                "invalid_citations": []}
+                                "invalid_citations": [], "stopped": None, "unsourced_specifics": False,
+                                "citation_problems": []}
 
 
 def test_ask_validation_and_missing_groq_key(db_path, monkeypatch):
@@ -210,3 +213,20 @@ def test_ask_maps_mcp_failures_to_502(db_path, error):
         raise error
     response = TestClient(api.create_app(db_path, failing)).post("/ask", json={"question": "q?"})
     assert response.status_code == 502 and response.json()["detail"] == f"Agent failed ({type(error).__name__})."
+
+
+def test_ask_turns_an_invalid_tool_call_into_a_controlled_answer_not_a_502(db_path):
+    class BadRequestError(Exception):
+        pass
+
+    class Failing(ScriptedModel):
+        async def ainvoke(self, messages):
+            raise BadRequestError("Error code: 400 - {'code': 'tool_use_failed'}")
+
+    async def runner(question):
+        async with Client(mcp_server.create_server(db_path)) as client:
+            return await run_agent(client, Failing(), question)
+    response = TestClient(api.create_app(db_path, runner)).post("/ask", json={"question": "Success rate 2025?"})
+    body = response.json()
+    assert response.status_code == 200 and body["answer"].startswith("The information was not found")
+    assert "tool schema" in body["warnings"]["stopped"] and body["confidence"]["level"] == "insufficient"

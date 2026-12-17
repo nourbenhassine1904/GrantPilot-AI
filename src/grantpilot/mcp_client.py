@@ -69,6 +69,7 @@ class PersistentSession:
         self._client: Client | None = None
         self._ready = self._stop = None
         self.error: BaseException | None = None
+        self._warm = False
         self.starts = 0  # successful openings, for tests and /health
 
     def start(self) -> None:
@@ -80,13 +81,21 @@ class PersistentSession:
     async def _own(self) -> None:
         try:
             async with self._connect() as client:
+                self._warm = False
+                self._warm_failed = False
                 self._client = client
                 self.starts += 1
                 self._ready.set()
                 if self._warmup is not None:
                     started = time.perf_counter()
-                    await self._warmup(client)
+                    result = await self._warmup(client)
+                    if getattr(result, "is_error", False):
+                        self._warm_failed = True
+                        log.warning("Document search failed to warm up; catalog tools remain available")
+                        await self._stop.wait()
+                        return
                     log.info("MCP warm-up done in %.1f s", time.perf_counter() - started)
+                self._warm = True
                 await self._stop.wait()
         except Exception as exc:  # noqa: BLE001 - supervisor boundary: kept and reported by get()/status()
             self.error = exc
@@ -105,7 +114,9 @@ class PersistentSession:
 
     def status(self) -> str:
         if self._client is not None:
-            return "ready"
+            if self._warm_failed:
+                return "degraded (document search)"
+            return "ready" if self._warm else "starting"
         if self._task is not None and not self._task.done():
             return "starting"
         return f"error ({type(self.error).__name__})" if self.error else "stopped"

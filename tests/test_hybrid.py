@@ -70,15 +70,48 @@ def test_hybrid_search_on_a_real_in_memory_index(tmp_path, make_pdf, embedder):
         rrf = [h.document.metadata["page"] for h in hybrid_search(
             client, "docs", embedder, f"budget of {TOPIC_B}", top_k=4, entity_filter=False)]
         assert rrf.index(4) < rrf.index(2)
-        # Entity filter: only topic B's section remains; an unknown ID falls back to the whole corpus.
+        # Entity filter: only topic B's section remains; unknown IDs have no supporting section.
         hits = hybrid_search(client, "docs", embedder, f"budget of {TOPIC_B}", top_k=4)
         assert sorted(h.document.metadata["page"] for h in hits) == [3, 4]
         unknown = hybrid_search(client, "docs", embedder, "budget of HORIZON-CL5-2099-09-D9-77", top_k=4)
-        assert len(unknown) == 4
+        assert unknown == []
         assert all("vector_score" in h.document.metadata for h in hits)
         assert all(h.document.page_content for h in hits)
         with pytest.raises(ValueError, match="top_k"):
             hybrid_search(client, "docs", embedder, "budget", top_k=0)
+
+
+def test_deadline_of_next_call_is_not_returned_for_previous_call():
+    first, second = "HORIZON-CL5-2026-09", "HORIZON-CL5-2026-10"
+    index = HybridIndex.from_payloads([
+        payload(31, f"{first} Overview of this call Deadline 15 Sep"),
+        payload(33, f"General Annex G. {second} Overview of this call Deadline 08 Oct"),
+    ])
+    assert index.section_chunks({first}) == {"wp.pdf-31-0"}
+    assert index.section_chunks({second}) == {"wp.pdf-33-0"}
+
+
+def test_two_stage_call_across_a_page_break():
+    parent = "HORIZON-CL5-2026-08-Two-Stage"
+    topic = parent + "-D1-06"
+    index = HybridIndex.from_payloads([
+        payload(29, f"Call - CLIMATE {parent} Part 8 - Page 29 of 348"),
+        payload(30, "Overview of this call46 Proposals"),
+        payload(55, f"{topic}: Climate action Call: CLIMATE"),
+    ])
+    assert index.has_sections(topic.lower())
+    assert hybrid.mentioned_sections(topic) == {parent.upper(), topic.upper()}
+    assert index.contexts[1] == [parent.upper()]
+
+
+def test_unknown_section_cannot_borrow_a_known_call_or_another_topic():
+    parent = "HORIZON-CL5-2099-01"
+    index = HybridIndex.from_payloads([
+        payload(1, f"{parent} Overview of this call"),
+        payload(2, f"{TOPIC_A}: Topic A title Call: TEST CALL"),
+    ])
+    for query in [TOPIC_B.lower(), f"{TOPIC_A} versus {TOPIC_B}", "HORIZON-CL5-2099-09", TOPIC_A + "-EXTRA"]:
+        assert hybrid_search(None, "docs", None, query, index=index) == []
 
 
 # --- search_documents MCP tool ------------------------------------------------------------

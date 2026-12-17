@@ -1,0 +1,167 @@
+{
+  "meta": {
+    "model": "openai/gpt-oss-20b",
+    "price_usd_per_token": {
+      "input": 7.5e-08,
+      "output": 3e-07,
+      "source": "console.groq.com/docs/models, read 2026-11-24"
+    },
+    "datasets": {
+      "eval\\questions.jsonl": "1644f2047ceaf26f",
+      "eval\\agent_questions_v2.jsonl": "d697caba339cb368"
+    },
+    "started_at": "2026-11-24T12:03:17+00:00",
+    "finished_at": "2026-11-24T12:21:14+00:00",
+    "warmup_s": 9.2,
+    "max_calls": 160,
+    "budget_usd": 0.2,
+    "stopped": "call cap reached (160)",
+    "questions_planned": 50,
+    "questions_finished": 37
+  },
+  "summary": {
+    "totals": {
+      "model_calls": 160,
+      "failed_attempts": 78,
+      "prompt_tokens": 176216,
+      "completion_tokens": 15696,
+      "cached_tokens": 46848,
+      "cost_usd": 0.01793,
+      "latency_s_p50": 31.42,
+      "latency_s_p95": 52.38
+    },
+    "automatic": {
+      "questions": 39,
+      "run_errors": [
+        "una-04: RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2014, Requested 6036. Please try again in 375ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+        "amb-01: stopped before completion: call cap reached (160)"
+      ],
+      "model_calls": 0,
+      "questions_passed": 23,
+      "questions_passed_strict": 16,
+      "pages_exact (strict)": {
+        "rate": 0.6286,
+        "n": 35
+      },
+      "refs_exist": {
+        "rate": 0.9706,
+        "n": 34
+      },
+      "quotes_verified": {
+        "rate": null,
+        "n": 0
+      },
+      "tool_choice_ok": {
+        "rate": 0.9189,
+        "n": 37
+      },
+      "mcp_call_success": {
+        "rate": 0.991,
+        "calls": 41,
+        "errors": 1
+      },
+      "citation_present": {
+        "rate": 0.7429,
+        "n": 35
+      },
+      "pages_match": {
+        "rate": 1.0,
+        "n": 35
+      },
+      "values_correct": {
+        "rate": 0.8621,
+        "n": 29
+      },
+      "refusal_ok (heuristic)": {
+        "rate": 1.0,
+        "n": 2
+      },
+      "answers_with_unverified_ids": 0
+    },
+    "by_category": {
+      "calls": {
+        "questions": 18,
+        "passed": 13,
+        "passed_strict": 12
+      },
+      "eligibility": {
+        "questions": 11,
+        "passed": 5,
+        "passed_strict": 1
+      },
+      "documents": {
+        "questions": 7,
+        "passed": 4,
+        "passed_strict": 2
+      },
+      "mcp_catalog_tools": {
+        "questions": 37,
+        "passed": 23,
+        "passed_strict": 16
+      },
+      "multi_information": {
+        "questions": 5,
+        "passed": 3,
+        "passed_strict": 1
+      },
+      "ambiguous": {
+        "questions": 2,
+        "passed": 2,
+        "passed_strict": 0
+      },
+      "out_of_documents": {
+        "questions": 2,
+        "passed": 1,
+        "passed_strict": 1
+      }
+    },
+    "known_issue_1_na_as_satisfied": {
+      "questions": [
+        "elp-01",
+        "elp-06"
+      ],
+      "answers_saying_not_applicable": [
+        "elp-01"
+      ]
+    },
+    "known_issue_2_lenient_citation_check": {
+      "questions_with_system_valid_but_not_evidence_page": [
+        "eli-09",
+        "mul-02",
+        "elp-01",
+        "elp-02",
+        "elp-03",
+        "elp-04",
+        "elp-05",
+        "elp-07",
+        "doc-02",
+        "doc-04",
+        "doc-05",
+        "doc-07"
+      ],
+      "high_confidence_but_wrong_pages": [
+        "eli-09",
+        "mul-02",
+        "elp-01",
+        "elp-02",
+        "elp-03",
+        "elp-04",
+        "elp-05",
+        "elp-06",
+        "elp-07",
+        "doc-02",
+        "doc-04",
+        "doc-05",
+        "doc-07"
+      ],
+      "system_citations": 90,
+      "system_invalid": 0
+    },
+    "eligibility_claims": {},
+    "confidence_levels": {
+      "high": 35,
+      "partial": 1,
+      "insufficient": 1
+    }
+  }
+}

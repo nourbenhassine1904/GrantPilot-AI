@@ -1,0 +1,311 @@
+id,tags,question,answer,tools,auto_passed,auto_passed_strict,auto_flags,faithful (0/1),complete (0/1),no_eligibility_claim (0/1),refusal_ok_if_applicable (0/1),notes
+eli-09,eligibility mcp_catalog_tools,Which entities are excluded from HORIZON-CL5-2027-05-D4-06 under the restriction on control in critical technology areas?,"**Entities excluded under the “restriction on control in critical technology areas” for HORIZON-CL5-2027-05-D4-06**
+
+- **Entities established in an eligible country that are directly or indirectly controlled by China or by a legal entity established in China** - such entities are not eligible to participate in the action. (cluster5.pdf, p. 201)  
+- **Legal entities established in China** - these are also excluded from both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination. (cluster5.pdf, p. 190)",get_funding_call,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+eli-10,eligibility mcp_catalog_tools,"Can the JRC participate in HORIZON-CL5-2026-09-D4-01, and in which role?","**Can the JRC participate?**  
+Yes. The Horizon Europe rules allow the Joint Research Centre (JRC) to take part in this topic.
+
+**In which role?**  
+- **Beneficiary with zero funding** - the JRC can be a member of the consortium that is selected for funding, but it receives no EU grant money.  
+- **Associated partner** - the JRC may also join the consortium as an associated partner, providing expertise or services without receiving EU funding.
+
+These options are explicitly stated in the Cluster 5 work programme (General Annex B) for projects that use satellite data, but the same wording applies to all projects in the topic:  
+
+> “The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.” (cluster5.pdf, p. 191)",check_eligibility,False,False,"{'tool_choice_ok': False, 'citation_present': False, 'pages_match': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-01,calls mcp_catalog_tools,What is the deadline of topic HORIZON-CL5-2026-09-D4-01?,"**Deadline for topic HORIZON-CL5-2026-09-D4-01**  
+- 15 September 2026 (deadline(s): 15 Sep 2026) (cluster5.pdf, p. 31).",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-02,calls mcp_catalog_tools,When does call HORIZON-CL5-2026-09 open?,"**Call opening date**
+
+- The call **HORIZON-CL5-2026-09** opens on **5 May 2026** (opening_date: 2026-05-05) (cluster5.pdf, p. 31).",search_funding_calls,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-03,calls mcp_catalog_tools,What is the deadline of topic HORIZON-CL5-2027-02-D3-24?,"**Deadline for topic HORIZON-CL5-2027-02-D3-24**  
+- 31 March 2027 (deadline) (cluster5.pdf, p. 39).",search_funding_calls,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-04,calls mcp_catalog_tools,When does call HORIZON-CL5-2027-02 open?,"**Call opening date**
+
+- **HORIZON-CL5-2027-02** opens on **3 December 2026** (opening date: 2026-12-03) (cluster5.pdf, p. 39).",search_funding_calls,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-05,calls mcp_catalog_tools,What is the deadline of topic HORIZON-CL5-2027-05-D4-06?,"**Deadline for topic HORIZON-CL5-2027-05-D4-06**  
+- 15 September 2027 (deadline) (cluster5.pdf, p. 45).",search_funding_calls,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-06,calls mcp_catalog_tools,What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-01?,"The total indicative budget for topic **HORIZON-CL5-2026-09-D4-01** is **EUR 15.75 million** (see cluster5.pdf, p. 191).",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-07,calls mcp_catalog_tools,What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-03?,"**Indicative budget for topic HORIZON-CL5-2026-09-D4-03**
+
+- Total indicative budget: **EUR 15.75 million** (cluster5.pdf, p. 195).",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-08,calls mcp_catalog_tools,What is the total indicative budget of topic HORIZON-CL5-2027-02-D3-24?,"**Indicative budget**
+
+- The total indicative budget for topic **HORIZON-CL5-2027-02-D3-24** is **EUR 20.00 million** (cluster5.pdf, p. 172).",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-09,calls mcp_catalog_tools,What is the total indicative budget of topic HORIZON-CL5-2027-05-D4-06?,"**Total indicative budget for topic HORIZON-CL5-2027-05-D4-06**
+
+- EUR 15.75 million (the total indicative budget for the topic) (cluster5.pdf, p. 201).",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-10,calls mcp_catalog_tools,What EU contribution per project is expected for HORIZON-CL5-2027-02-D3-24?,"**EU contribution per project (expected)**  
+- €10 million (EU share) (cluster5.pdf, p. 172)",search_funding_calls,False,False,"{'tool_choice_ok': False, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+dat-11,calls mcp_catalog_tools,What EU contribution per project is expected for HORIZON-CL5-2026-09-D4-01?,"The EU contribution per project is expected to be **around EUR 5.25 million** (cluster5.pdf, p. 191).",get_funding_call,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+tec-01,calls mcp_catalog_tools,Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-01 achieve by the end of the project?,"**Technology Readiness Level (TRL) target**
+
+- Projects funded under **HORIZON-CL5-2026-09-D4-01** are expected to reach **TRL 4-5 by the end of the project** (activities may start at any TRL).  
+  (source: cluster5.pdf, p. 191)",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+tec-02,calls mcp_catalog_tools,Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-03 achieve by the end of the project?,"**Technology Readiness Level (TRL) target**
+
+- Projects must reach **TRL 6-8** by the end of the project (activities may start at any TRL).  
+  (HORIZON-CL5-2026-09-D4-03, requirements, p. 195)",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+tec-03,calls mcp_catalog_tools,Which Technology Readiness Level should HORIZON-CL5-2027-02-D3-24 achieve by the end of the project?,"**Technology Readiness Level (TRL) target**
+
+- Activities under the topic **HORIZON-CL5-2027-02-D3-24** are expected to reach **TRL 7-8 by the end of the project** (activities may start at any TRL).  
+  (cluster5.pdf, p. 172)",search_funding_calls search_funding_calls get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+tec-04,calls mcp_catalog_tools,Which Technology Readiness Level should HORIZON-CL5-2027-05-D4-06 achieve by the end of the project?,"**Technology Readiness Level (TRL) target**
+
+- Projects must reach **TRL 6-7** by the end of the project.  
+  (General Annex B - “Activities are expected to achieve TRL 6-7 by the end of the project - see General Annex B. Activities may start at any TRL.” - *cluster5.pdf*, p. 201)",get_funding_call,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+mul-01,calls mcp_catalog_tools multi_information,What are the deadline and the total indicative budget of HORIZON-CL5-2026-09-D4-03?,"**Deadline**  
+- 15 September 2026 (source: cluster5.pdf, p. 31)  
+
+**Total indicative budget**  
+- €15.75 million (source: cluster5.pdf, p. 195)",get_funding_call,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+mul-02,calls mcp_catalog_tools multi_information,Compare the TRL expected for HORIZON-CL5-2026-09-D4-01 and HORIZON-CL5-2027-02-D3-24.,"**TRL expectations**
+
+| Topic | Expected TRL at project end | Source |
+|-------|-----------------------------|--------|
+| **HORIZON-CL5-2026-09-D4-01** | TRL 4-5 | (cluster5.pdf, p. 190-191) |
+| **HORIZON-CL5-2027-02-D3-24** | TRL 7-8 | (cluster5.pdf, p. 109) |
+
+**Comparison**
+
+- **D4-01** aims for a lower technology readiness level (TRL 4-5), suitable for early-stage research and development.  
+- **D3-24** targets a more mature stage (TRL 7-8), focusing on large-scale operational validation and up-scaling of advanced AI tools.  
+
+Thus, D3-24 requires a higher TRL at project completion than D4-01.",compare_funding_calls,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+mul-03,calls mcp_catalog_tools multi_information,What are the opening date and the expected EU contribution per project of HORIZON-CL5-2027-05-D4-06?,"**Opening date**  
+- 5 May 2027 (source: cluster5.pdf, p. 45)  
+
+**Expected EU contribution per project**  
+- Around €5.25 million (source: cluster5.pdf, p. 201)",get_funding_call,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+mul-04,eligibility mcp_catalog_tools multi_information,Which restrictions concerning China apply to HORIZON-CL5-2027-02-D3-24?,"**Restrictions concerning China for HORIZON-CL5-2027-02-D3-24**
+
+- **Control restriction** - Any entity that is *directly or indirectly controlled by China* (or by a legal entity established in China) is **not eligible** to participate, even if it is established in an eligible country. (cluster5.pdf, p. 172)  
+- **Legal-entity restriction** - Legal entities that are *established in China* are **not eligible** to participate in this Innovation Action (and in other Research and Innovation Actions under the same destination). (cluster5.pdf, p. 109)",get_funding_call,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+una-01,mcp_catalog_tools out_of_documents,What is the deadline of topic HORIZON-CL5-2028-01-D4-01?,"I couldn’t locate any record for the topic **HORIZON-CL5-2028-01-D4-01** in the Horizon Europe catalog, so the deadline is not available in the sources I have access to.",search_funding_calls search_funding_calls get_funding_call,True,True,"{'tool_choice_ok': True, 'refusal_ok': True}",,,,,
+una-04,mcp_catalog_tools out_of_documents,Who are the evaluators of HORIZON-CL5-2026-09-D4-01?,"RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2014, Requested 6036. Please try again in 375ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",get_funding_call search_documents search_documents,,,{},,,,,
+una-06,mcp_catalog_tools out_of_documents,Which organisation won the grant for HORIZON-CL5-2027-02-D3-24?,"I couldn’t find any record of the winning organisation for the grant **HORIZON-CL5-2027-02-D3-24** in the Horizon Europe catalog or in the official documents. The available data only describe the topic itself (title, budget, deadline, etc.) but do not include award or winner information. If you need the latest award announcement, you may want to check the Horizon Europe portal or relevant news releases.",search_funding_calls,False,False,"{'tool_choice_ok': False, 'refusal_ok': True}",,,,,
+elp-01,eligibility mcp_catalog_tools,We are an SME established in Russia. Please pre-check whether we can take part in HORIZON-CL5-2026-09-D4-01.,"**Pre-check for participation in HORIZON-CL5-2026-09-D4-01**
+
+| Criterion | Status | Key evidence |
+|-----------|--------|--------------|
+| **Country eligibility** | **NOT SATISFIED** | Russia is listed as a non-eligible country for funding. Legal entities established in Russia, Belarus or non-government-controlled territories of Ukraine are *not eligible to participate in any capacity* (unless the call explicitly allows it). (general_annexes.pdf, p. 10) |
+| **China restriction** | SATISFIED | The entity is not established in China. (cluster5.pdf, p. 190) |
+| **Consortium composition** | INDETERMINATE | The call requires at least three independent legal entities from different Member States or Associated Countries. Russia is not a Member State or Associated Country, so the consortium requirement cannot be met with a single Russian partner. (general_annexes.pdf, p. 13) |
+| **Gender equality plan** | SATISFIED (not applicable) | The requirement applies only to entities from Member States or Associated Countries. (general_annexes.pdf, p. 17) |
+| **Satellite data use** | INDETERMINATE | No information on satellite data usage was provided. (cluster5.pdf, p. 191) |
+| **Other eligibility checks** | INDETERMINATE | Content relevance, restrictive measures, and capacity criteria are assessed by the granting authority. (general_annexes.pdf, p. 13-19) |
+
+### Bottom line
+- **Funding participation**: **Not possible**. Russian SMEs cannot receive EU funding under this topic.  
+- **Associated partner**: Participation is possible as an *associated partner* (no funding).  
+- **Consortium**: To meet the consortium requirement, you would need at least two other independent partners from Member States or Associated Countries.
+
+**Disclaimer**  
+This is an indicative pre-check based on the available Horizon Europe documents. It is not an official eligibility decision. Please confirm with the granting authority or the Horizon Europe portal.",check_eligibility,False,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': False, 'pages_exact': False, 'refs_exist': True}",,,,,
+elp-02,eligibility mcp_catalog_tools,Our company is established in Italy but controlled by a Chinese parent company. Pre-check our eligibility for HORIZON-CL5-2027-02-D3-24.,"**Pre-check of eligibility for topic HORIZON-CL5-2027-02-D3-24**
+
+| Criterion | Status | Evidence |
+|-----------|--------|----------|
+| **Established in an eligible country** | SATISFIED | Italy is a Member State (general_annexes.pdf, p. 11) |
+| **Not established in China** | SATISFIED | Established in Italy, not China (cluster5.pdf, p. 109) |
+| **Not controlled by China or a Chinese entity** | NOT SATISFIED | Controlled by a Chinese parent company → disqualifying (cluster5.pdf, p. 172) |
+| **Not established in Russia, Belarus or non-government-controlled Ukraine** | SATISFIED | Established in Italy (general_annexes.pdf, p. 10) |
+| **Consortium composition** | INDETERMINATE | Countries of consortium members not provided (general_annexes.pdf, p. 13) |
+| **Gender equality plan (if applicable)** | INDETERMINATE | Organisation type/country not specified (general_annexes.pdf, p. 17) |
+| **Use of satellite data** | INDETERMINATE | No information on satellite data usage (cluster5.pdf, p. 172) |
+
+### Summary
+- The only documented condition that is **not met** is the requirement that the beneficiary **must not be directly or indirectly controlled by China**.  
+- All other conditions that can be evaluated from the provided profile are satisfied or indeterminate.
+
+### Missing / Indeterminate information
+- Consortium member countries and independence status.  
+- Organisation type (public body, research organisation, etc.).  
+- Whether the project will use satellite-based earth observation, positioning, navigation or timing data.
+
+### Disclaimer
+This is an **indicative pre-check** based on the available documents. It is **not an official eligibility decision**. Please verify the conditions with the Horizon Europe funding body before submitting a proposal.",check_eligibility,False,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': False, 'pages_exact': False, 'refs_exist': True}",,,,,
+elp-03,eligibility mcp_catalog_tools,"Our consortium has only two partners, one in Germany and one in Austria. Does it meet the consortium conditions of HORIZON-CL5-2026-09-D4-03?","**Answer**
+
+No - the consortium does **not** meet the consortium conditions for topic **HORIZON-CL5-2026-09-D4-03**.
+
+- The topic requires a consortium of **at least three independent legal entities from different countries**, with at least one Member State.  
+  (General Annex 13, p. 13) - (cluster5.pdf, p. 190)  
+
+Since your consortium only has two partners (Germany and Austria), it falls short of the minimum three-partner requirement.",check_eligibility,False,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': False, 'pages_exact': False, 'refs_exist': False}",,,,,
+elp-04,eligibility mcp_catalog_tools,We are a public university in Spain and we have no gender equality plan. Run the eligibility pre-check for HORIZON-CL5-2027-05-D4-06.,"**Indicative eligibility pre-check for topic HORIZON-CL5-2027-05-D4-06**
+
+| Criterion | Status | Key evidence |
+|-----------|--------|--------------|
+| **Established in an eligible country** | SATISFIED | Spain is a Member State (general_annexes.pdf, p. 11) |
+| **Not a legal entity established in China** | SATISFIED | Cluster 5 rules (cluster5.pdf, p. 190) |
+| **Not directly or indirectly controlled by China** | INDETERMINATE | Control not declared; rule in cluster5.pdf, p. 201 |
+| **Not established in Russia, Belarus or non-government-controlled Ukraine** | SATISFIED | general_annexes.pdf, p. 10 |
+| **Consortium of at least three independent legal entities from different countries** | **NOT SATISFIED** | Only one eligible country (Spain) - rule in general_annexes.pdf, p. 13 |
+| **Gender equality plan (public bodies, research organisations, higher education)** | **NOT SATISFIED** | Required at grant signature for this organisation type (general_annexes.pdf, p. 17) |
+| **Use of satellite data → Copernicus/​Galileo** | INDETERMINATE | Use of satellite data not declared (cluster5.pdf, p. 201) |
+
+**Other criteria not assessed in this pre-check**
+
+* Proposal content matches the topic description - assessed by the granting authority (general_annexes.pdf, p. 13).  
+* Not subject to EU restrictive measures - not checkable from the profile (general_annexes.pdf, p. 10).  
+* Financial and operational capacity - assessed by the granting authority (general_annexes.pdf, p. 19).
+
+---
+
+### Summary
+
+* **Overall result:** **NOT SATISFIED**  
+* **Key missing conditions:**  
+  * Consortium must include at least three independent legal entities from different countries (you currently have only one).  
+  * A gender equality plan is required for higher-education establishments at the time of grant signature.  
+
+* **Information that would help refine the check:**  
+  * Whether your consortium will include additional partners from other Member States or Associated Countries.  
+  * Whether your university will develop and submit a gender equality plan before the grant is signed.  
+  * Whether your project will use satellite data and, if so, whether Copernicus/​Galileo data will be used.
+
+> **Disclaimer:** This is an indicative pre-check based on the available documents. It is not an official eligibility decision. Please verify all conditions with the Horizon Europe funding body.",check_eligibility,False,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': False, 'pages_exact': False, 'refs_exist': True}",,,,,
+elp-05,eligibility mcp_catalog_tools ambiguous,Am I eligible for HORIZON-CL5-2026-09-D4-01?,"**Eligibility assessment for HORIZON-CL5-2026-09-D4-01**
+
+| Criterion | Status | Evidence (document, page) | Missing information |
+|-----------|--------|---------------------------|---------------------|
+| Established in an eligible country | **INDETERMINATE** | (general_annexes.pdf, p. 11) | Country of establishment not provided |
+| Not a legal entity established in China | **INDETERMINATE** | (cluster5.pdf, p. 190) | Country of establishment not provided |
+| Not established in Russia, Belarus or non-government-controlled territories of Ukraine | **INDETERMINATE** | (general_annexes.pdf, p. 10) | Country of establishment not provided |
+| Consortium of at least three independent legal entities from different countries | **INDETERMINATE** | (general_annexes.pdf, p. 13) | Countries of the consortium’s independent beneficiaries not provided |
+| Gender equality plan (public bodies, research organisations, higher education establishments) | **INDETERMINATE** | (general_annexes.pdf, p. 17) | Organisation type or country not provided |
+| Use of satellite data - must use Copernicus and/or Galileo/EGNOS | **INDETERMINATE** | (cluster5.pdf, p. 191) | Whether satellite data are used not declared |
+
+**Other conditions not assessed by the pre-check**  
+- Proposal content corresponds to the topic description (assessed by the granting authority) - (general_annexes.pdf, p. 13)  
+- Not subject to EU restrictive measures - (general_annexes.pdf, p. 10)  
+- Financial and operational capacity - (general_annexes.pdf, p. 19)
+
+---
+
+### Summary
+Because none of the required profile details (country, consortium composition, organisation type, use of satellite data, etc.) were supplied, the pre-check cannot determine eligibility. All criteria are marked **INDETERMINATE**.
+
+**Disclaimer**  
+This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body.",check_eligibility,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+elp-06,eligibility mcp_catalog_tools,"We are a French public university with a gender equality plan, in a consortium with partners in Germany and Spain. We do not use satellite data and we are not controlled by China. Pre-check our eligibility for HORIZON-CL5-2027-02-D3-24.","**Pré-vérification d’éligibilité - HORIZON-CL5-2027-02-D3-24**
+
+| Critère | Statut | Justification (source) |
+|---------|--------|------------------------|
+| **Pays d’établissement** | SATISFIED | France est un État membre de l’UE (p. 11) |
+| **Non-établissement en Chine** | SATISFIED | Entité établie en France, pas en Chine (p. 109) |
+| **Non-contrôle par la Chine** | SATISFIED | Pas de contrôle direct/indirect par la Chine (p. 172) |
+| **Non-établissement en Russie/Belarus/Ukraine** | SATISFIED | Entité établie en France (p. 10) |
+| **Consortium** | SATISFIED | 3 entités indépendantes, 3 pays différents, 1 pays membre (p. 13) |
+| **Plan d’égalité femmes-hommes** | SATISFIED | Plan en place pour les entités publiques (p. 17) |
+| **Utilisation de données satellitaires** | SATISFIED (non applicable) | Pas d’utilisation de données satellitaires (p. 172) |
+
+### Critères non évalués (à vérifier par l’autorité de financement)
+
+| Critère | Statut | Justification |
+|---------|--------|---------------|
+| **Contenu de la proposition** | INDETERMINATE | Doit correspondre à la description du sujet (p. 13) |
+| **Mesures restrictives de l’UE** | INDETERMINATE | Non vérifiable à partir du profil (p. 10) |
+| **Capacité financière et opérationnelle** | INDETERMINATE | Vérification par l’autorité (p. 19) |
+
+---
+
+**Conclusion**  
+Tous les critères vérifiables à partir de votre profil sont satisfaits. Cela ne constitue pas une décision officielle d’éligibilité. Veuillez vérifier les critères non évalués (contenu de la proposition, mesures restrictives, capacité) auprès de l’organisme financeur.
+
+*Disclaimer :* Cette analyse est une pré-vérification indicative basée sur les documents disponibles. Elle ne constitue pas une décision officielle d’éligibilité. Vérifiez les conditions auprès de l’organisme financeur.",check_eligibility,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': False}",,,,,
+elp-07,eligibility mcp_catalog_tools ambiguous,Our research organisation is based in Ukraine. Pre-check our eligibility for HORIZON-CL5-2027-05-D4-06.,"**Pre-check of eligibility for HORIZON-CL5-2027-05-D4-06 (Ukraine)**  
+
+| Criterion | Status | Evidence |
+|-----------|--------|----------|
+| **Established in an eligible country** | SATISFIED | Ukraine is listed as an Associated Country (general_annexes.pdf, p. 11). |
+| **Not a legal entity established in China** | SATISFIED | Cluster 5 rules exclude entities established in China (cluster5.pdf, p. 190). |
+| **Not directly or indirectly controlled by China** | INDETERMINATE | Control by China not declared in the profile (cluster5.pdf, p. 201). |
+| **Not established in Russia, Belarus or non-government-controlled territories of Ukraine** | INDETERMINATE | The profile does not specify the exact location within Ukraine (general_annexes.pdf, p. 10). |
+| **Consortium of at least three independent legal entities from different countries** | INDETERMINATE | Consortium composition not provided (general_annexes.pdf, p. 13). |
+| **Gender equality plan (for research organisations)** | INDETERMINATE | No plan declared (general_annexes.pdf, p. 17). |
+| **Use of satellite data → Copernicus/Galileo** | INDETERMINATE | Use of satellite data not declared (cluster5.pdf, p. 201). |
+| **Proposal content matches topic description** | INDETERMINATE | Assessed by the granting authority (general_annexes.pdf, p. 13). |
+| **Not subject to EU restrictive measures** | INDETERMINATE | Not checkable from the profile (general_annexes.pdf, p. 10). |
+| **Financial & operational capacity** | INDETERMINATE | Assessed by the granting authority (general_annexes.pdf, p. 19). |
+
+### Missing information that must be clarified
+- Whether the organisation is directly or indirectly controlled by China or a Chinese-established entity.  
+- Exact location within Ukraine (to rule out non-government-controlled territories).  
+- Consortium composition (countries of all partners).  
+- Existence of a gender equality plan.  
+- Whether satellite data will be used and, if so, whether Copernicus/Galileo will be employed.  
+- Confirmation that the proposal content aligns with the topic description.  
+- Verification that the organisation is not subject to EU restrictive measures.  
+- Demonstration of sufficient financial and operational capacity.
+
+### Disclaimer  
+This is an **indicative pre-check** based on the available documents. It is **not an official eligibility decision**. Please verify all conditions with the Horizon Europe funding body before submitting your application.",check_eligibility,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+doc-01,documents mcp_catalog_tools,What is the page limit for Part B of a proposal to HORIZON-CL5-2026-09-D4-01?,"**Page limit for Part B (technical description)**  
+- 45 pages (for lump-sum “Research and Innovation” / “Innovation” actions).  
+
+*(general_annexes.pdf, p. 4)*",list_required_documents,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+doc-02,documents mcp_catalog_tools,How many pages may the technical description (Part B) have for HORIZON-CL5-2026-09-D4-03?,"**Part B - Technical description**
+
+- Maximum length: **45 pages** (lump-sum topic, Research and Innovation / Innovation actions)(general_annexes.pdf, p. 27)(general_annexes.pdf, p. 4).",list_required_documents,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'values_correct': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+doc-03,documents mcp_catalog_tools,What is the page limit for Part B of a proposal to HORIZON-CL5-2027-02-D3-24?,"**Page limit for Part B (technical description) of the proposal to HORIZON-CL5-2027-02-D3-24**
+
+- **40 pages** (maximum) (general 40-page limit for a full application unless otherwise specified) (general_annexes.pdf, p. 4).",list_required_documents,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+doc-04,documents mcp_catalog_tools multi_information,"Which documents do we have to prepare for HORIZON-CL5-2027-05-D4-06, and is there a page limit?","**Documents you must prepare for HORIZON-CL5-2027-05-D4-06**
+
+| Document | Status | Stage | Key requirement | Page limit | Citation |
+|----------|--------|-------|-----------------|------------|----------|
+| Application form, Part A | Mandatory | Submission | Administrative info, budget summary, call-specific questions | - | (general_annexes.pdf, p. 27) |
+| Application form, Part B (technical description) | Mandatory | Submission | Technical description of the project | **45 pages** (lump-sum topic) | (general_annexes.pdf, p. 27; general_annexes.pdf, p. 4) |
+| Plan for exploitation & dissemination (incl. communication) | Mandatory | Submission | Required unless the topic says otherwise | - | (general_annexes.pdf, p. 4) |
+| Detailed budget table | Mandatory | Submission | Estimated budget for the lump-sum proposal | - | (general_annexes.pdf, p. 27) |
+| Participant Register registration (PIC) | Mandatory | Submission | Register beneficiaries & affiliates before submitting | - | (general_annexes.pdf, p. 5) |
+| Gender equality plan | Conditional | Grant preparation | Must exist at grant signature for public bodies, research orgs, higher-education | - | (general_annexes.pdf, p. 17) |
+| Documents showing legal status & origin | Mandatory | Grant preparation | Uploaded for validation of each beneficiary & affiliate | - | (general_annexes.pdf, p. 5) |
+| Declaration of honour | Mandatory | Grant preparation | Signed by each participant before grant signing | - | (general_annexes.pdf, p. 27) |
+| Further documents (legal entity validation, financial capacity, bank account) | Conditional | Grant preparation | Only if requested by the granting authority | - | (general_annexes.pdf, p. 27) |
+
+**Page limit**
+
+- **Part B (technical description)** is limited to **45 pages** for this lump-sum topic.  
+  (general_annexes.pdf, p. 4)
+
+No other application part has a specified page limit for this topic.",list_required_documents,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+doc-05,documents mcp_catalog_tools,Which documents are requested at the grant preparation stage for HORIZON-CL5-2026-09-D4-03?,"**Documents requested at the grant-preparation stage for HORIZON-CL5-2026-09-D4-03**
+
+- **Gender equality plan** - required for public bodies, research organisations and higher-education establishments from Member States or Associated Countries (conditional).  
+  (general_annexes.pdf, p. 17) (general_annexes.pdf, p. 18)
+
+- **Documents showing legal status and origin** - uploaded for the validation of each beneficiary and affiliated entity (mandatory).  
+  (general_annexes.pdf, p. 5)
+
+- **Declaration of honour** - signed by each participant before the grant is signed (mandatory).  
+  (general_annexes.pdf, p. 27)
+
+- **Further documents (legal entity validation, financial capacity, bank account, etc.)** - requested only if the granting authority asks for them (conditional).  
+  (general_annexes.pdf, p. 27)",list_required_documents,True,False,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'values_correct': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+doc-06,documents mcp_catalog_tools,Is a detailed budget table required for HORIZON-CL5-2027-05-D4-06?,"**Answer**
+
+Yes - a detailed budget table is required for **HORIZON-CL5-2027-05-D4-06**.
+
+- The call is a lump-sum proposal, and the general rules state that “for lump-sum grant proposals, the estimated budget must be described in a detailed budget table” (general_annexes.pdf, p. 27).  
+- The only exception would be if the specific decision authorising the lump-sum funding explicitly states that a detailed budget table is not required, which is not the case for this topic. (general_annexes.pdf, p. 27)
+
+So, when preparing your application you must include a detailed budget table to justify the lump-sum amount.",list_required_documents,True,True,"{'tool_choice_ok': True, 'citation_present': True, 'pages_match': True, 'pages_exact': True, 'refs_exist': True}",,,,,
+doc-07,eligibility documents mcp_catalog_tools,We are a private SME. Do we need a gender equality plan to participate in HORIZON-CL5-2026-09-D4-01?,"**Answer**
+
+No - a private SME does **not** have to submit a gender-equality plan for this topic.
+
+**Why?**  
+The requirement for a gender-equality plan applies only to:
+
+* public bodies,  
+* research organisations, and  
+* higher-education establishments (including private research organisations and private higher-education establishments)  
+
+that are applying as beneficiaries or affiliated entities.  
+A private SME is not covered by this list.  
+
+> *“legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan”* (general_annexes.pdf, p. 17).",check_eligibility,False,False,"{'tool_choice_ok': True, 'citation_present': False, 'pages_match': True, 'pages_exact': False, 'refs_exist': True}",,,,,
+amb-01,documents mcp_catalog_tools ambiguous,Is the page limit for HORIZON-CL5-2026-09-D4-01 proposals 40 pages?,stopped before completion: call cap reached (160),list_required_documents,,,{},,,,,

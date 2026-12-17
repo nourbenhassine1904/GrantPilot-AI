@@ -1,0 +1,42 @@
+{
+  "run1_completed": {
+    "calls": 41,
+    "errors": 1,
+    "successes": 40,
+    "global_per_call": 0.97561,
+    "mean_per_question": 0.991,
+    "questions_with_calls": 37,
+    "rows": 37,
+    "missing_traces": 0
+  },
+  "completed": {
+    "calls": 43,
+    "errors": 1,
+    "successes": 42,
+    "global_per_call": 0.976744,
+    "mean_per_question": 0.9915,
+    "questions_with_calls": 39,
+    "rows": 41,
+    "missing_traces": 0
+  },
+  "latest_per_recorded_question": {
+    "calls": 60,
+    "errors": 1,
+    "successes": 59,
+    "global_per_call": 0.983333,
+    "mean_per_question": 0.9928,
+    "questions_with_calls": 46,
+    "rows": 48,
+    "missing_traces": 0
+  },
+  "all_recorded_attempts": {
+    "calls": 64,
+    "errors": 1,
+    "successes": 63,
+    "global_per_call": 0.984375,
+    "mean_per_question": 0.9931,
+    "questions_with_calls": 48,
+    "rows": 50,
+    "missing_traces": 0
+  }
+}

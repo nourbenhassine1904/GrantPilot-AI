@@ -1,0 +1,3296 @@
+{
+  "/api/health": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "status": "ok",
+        "catalog": true,
+        "mcp": "ready"
+      }
+    }
+  ],
+  "/api/calls": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 4,
+        "results": [
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Research and Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              191
+            ],
+            "field_pages": {
+              "title": [
+                191
+              ],
+              "programme": [
+                191
+              ],
+              "expected_contribution_per_project": [
+                191
+              ],
+              "indicative_budget": [
+                191
+              ],
+              "action_type": [
+                191
+              ],
+              "requirements": [
+                190,
+                191
+              ],
+              "lump_sum": [
+                191
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-03",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              195
+            ],
+            "field_pages": {
+              "title": [
+                195
+              ],
+              "programme": [
+                195
+              ],
+              "expected_contribution_per_project": [
+                195
+              ],
+              "indicative_budget": [
+                195
+              ],
+              "action_type": [
+                195
+              ],
+              "requirements": [
+                190,
+                195
+              ],
+              "lump_sum": [
+                195
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2027-02-D3-24",
+            "call_id": "HORIZON-CL5-2027-02",
+            "title": "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system",
+            "programme": "Horizon Europe",
+            "domain": "Sustainable, secure and competitive energy supply",
+            "action_type": "Innovation Actions",
+            "opening_date": "2026-12-03",
+            "deadline": "2027-03-31",
+            "indicative_budget": 20.0,
+            "expected_contribution_per_project": 10.0,
+            "indicative_number_of_projects": 2,
+            "lump_sum": false,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              38,
+              39,
+              40,
+              108,
+              109,
+              172
+            ],
+            "field_pages": {
+              "title": [
+                172
+              ],
+              "programme": [
+                172
+              ],
+              "expected_contribution_per_project": [
+                172
+              ],
+              "indicative_budget": [
+                172
+              ],
+              "action_type": [
+                172
+              ],
+              "requirements": [
+                109,
+                172
+              ],
+              "lump_sum": [
+                172
+              ],
+              "domain": [
+                108
+              ],
+              "indicative_number_of_projects": [
+                40
+              ],
+              "call_id": [
+                38
+              ],
+              "opening_date": [
+                39
+              ],
+              "deadline": [
+                39
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2027-05-D4-06",
+            "call_id": "HORIZON-CL5-2027-05",
+            "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Innovation Actions",
+            "opening_date": "2027-05-05",
+            "deadline": "2027-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              44,
+              45,
+              190,
+              201,
+              202
+            ],
+            "field_pages": {
+              "title": [
+                201
+              ],
+              "programme": [
+                201
+              ],
+              "expected_contribution_per_project": [
+                201
+              ],
+              "indicative_budget": [
+                201
+              ],
+              "action_type": [
+                201
+              ],
+              "requirements": [
+                190,
+                201
+              ],
+              "lump_sum": [
+                202
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                45
+              ],
+              "call_id": [
+                44
+              ],
+              "opening_date": [
+                45
+              ],
+              "deadline": [
+                45
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "/": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 641,
+        "type": "text/html; charset=utf-8"
+      }
+    }
+  ],
+  "/explorer": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 641,
+        "type": "text/html; charset=utf-8"
+      }
+    }
+  ],
+  "/explorer/HORIZON-CL5-2026-09-D4-01": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 641,
+        "type": "text/html; charset=utf-8"
+      }
+    }
+  ],
+  "/compare?ids=HORIZON-CL5-2026-09-D4-01,HORIZON-CL5-2026-09-D4-03": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 641,
+        "type": "text/html; charset=utf-8"
+      }
+    }
+  ],
+  "/assistant": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 641,
+        "type": "text/html; charset=utf-8"
+      }
+    }
+  ],
+  "/assets/index-DHyF-eM0.js": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 374506,
+        "type": "text/javascript; charset=utf-8"
+      }
+    }
+  ],
+  "/assets/index-xJRqUTEq.css": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "length": 36671,
+        "type": "text/css; charset=utf-8"
+      }
+    }
+  ],
+  "/api/calls?keyword=smart": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 1,
+        "results": [
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Research and Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              191
+            ],
+            "field_pages": {
+              "title": [
+                191
+              ],
+              "programme": [
+                191
+              ],
+              "expected_contribution_per_project": [
+                191
+              ],
+              "indicative_budget": [
+                191
+              ],
+              "action_type": [
+                191
+              ],
+              "requirements": [
+                190,
+                191
+              ],
+              "lump_sum": [
+                191
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "/api/calls?keyword=HORIZON-CL5-2026-09": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 2,
+        "results": [
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Research and Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              191
+            ],
+            "field_pages": {
+              "title": [
+                191
+              ],
+              "programme": [
+                191
+              ],
+              "expected_contribution_per_project": [
+                191
+              ],
+              "indicative_budget": [
+                191
+              ],
+              "action_type": [
+                191
+              ],
+              "requirements": [
+                190,
+                191
+              ],
+              "lump_sum": [
+                191
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-03",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              195
+            ],
+            "field_pages": {
+              "title": [
+                195
+              ],
+              "programme": [
+                195
+              ],
+              "expected_contribution_per_project": [
+                195
+              ],
+              "indicative_budget": [
+                195
+              ],
+              "action_type": [
+                195
+              ],
+              "requirements": [
+                190,
+                195
+              ],
+              "lump_sum": [
+                195
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "/api/calls?keyword=HORIZON-CL5-2028-01-D4-01": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 0,
+        "results": []
+      }
+    }
+  ],
+  "/api/calls?action_type=Research%20and%20Innovation%20Actions&deadline_to=2026-12-31": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 1,
+        "results": [
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Research and Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              191
+            ],
+            "field_pages": {
+              "title": [
+                191
+              ],
+              "programme": [
+                191
+              ],
+              "expected_contribution_per_project": [
+                191
+              ],
+              "indicative_budget": [
+                191
+              ],
+              "action_type": [
+                191
+              ],
+              "requirements": [
+                190,
+                191
+              ],
+              "lump_sum": [
+                191
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "/api/calls?domain=energy%20use": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "count": 3,
+        "results": [
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Research and Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              191
+            ],
+            "field_pages": {
+              "title": [
+                191
+              ],
+              "programme": [
+                191
+              ],
+              "expected_contribution_per_project": [
+                191
+              ],
+              "indicative_budget": [
+                191
+              ],
+              "action_type": [
+                191
+              ],
+              "requirements": [
+                190,
+                191
+              ],
+              "lump_sum": [
+                191
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2026-09-D4-03",
+            "call_id": "HORIZON-CL5-2026-09",
+            "title": "Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Innovation Actions",
+            "opening_date": "2026-05-05",
+            "deadline": "2026-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              31,
+              32,
+              190,
+              195
+            ],
+            "field_pages": {
+              "title": [
+                195
+              ],
+              "programme": [
+                195
+              ],
+              "expected_contribution_per_project": [
+                195
+              ],
+              "indicative_budget": [
+                195
+              ],
+              "action_type": [
+                195
+              ],
+              "requirements": [
+                190,
+                195
+              ],
+              "lump_sum": [
+                195
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                32
+              ],
+              "call_id": [
+                31
+              ],
+              "opening_date": [
+                31
+              ],
+              "deadline": [
+                31
+              ]
+            }
+          },
+          {
+            "topic_id": "HORIZON-CL5-2027-05-D4-06",
+            "call_id": "HORIZON-CL5-2027-05",
+            "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres",
+            "programme": "Horizon Europe",
+            "domain": "Efficient, sustainable and inclusive energy use",
+            "action_type": "Innovation Actions",
+            "opening_date": "2027-05-05",
+            "deadline": "2027-09-15",
+            "indicative_budget": 15.75,
+            "expected_contribution_per_project": 5.25,
+            "indicative_number_of_projects": 3,
+            "lump_sum": true,
+            "page_limit": null,
+            "source_document": "cluster5.pdf",
+            "source_url": null,
+            "source_pages": [
+              44,
+              45,
+              190,
+              201,
+              202
+            ],
+            "field_pages": {
+              "title": [
+                201
+              ],
+              "programme": [
+                201
+              ],
+              "expected_contribution_per_project": [
+                201
+              ],
+              "indicative_budget": [
+                201
+              ],
+              "action_type": [
+                201
+              ],
+              "requirements": [
+                190,
+                201
+              ],
+              "lump_sum": [
+                202
+              ],
+              "domain": [
+                190
+              ],
+              "indicative_number_of_projects": [
+                45
+              ],
+              "call_id": [
+                44
+              ],
+              "opening_date": [
+                45
+              ],
+              "deadline": [
+                45
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "/api/calls/compare": [
+    {
+      "body": {
+        "topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01",
+          "HORIZON-CL5-2026-09-D4-03"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "call_id": {
+          "HORIZON-CL5-2026-09-D4-01": "HORIZON-CL5-2026-09",
+          "HORIZON-CL5-2026-09-D4-03": "HORIZON-CL5-2026-09"
+        },
+        "title": {
+          "HORIZON-CL5-2026-09-D4-01": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+          "HORIZON-CL5-2026-09-D4-03": "Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)"
+        },
+        "programme": {
+          "HORIZON-CL5-2026-09-D4-01": "Horizon Europe",
+          "HORIZON-CL5-2026-09-D4-03": "Horizon Europe"
+        },
+        "domain": {
+          "HORIZON-CL5-2026-09-D4-01": "Efficient, sustainable and inclusive energy use",
+          "HORIZON-CL5-2026-09-D4-03": "Efficient, sustainable and inclusive energy use"
+        },
+        "action_type": {
+          "HORIZON-CL5-2026-09-D4-01": "Research and Innovation Actions",
+          "HORIZON-CL5-2026-09-D4-03": "Innovation Actions"
+        },
+        "opening_date": {
+          "HORIZON-CL5-2026-09-D4-01": "2026-05-05",
+          "HORIZON-CL5-2026-09-D4-03": "2026-05-05"
+        },
+        "deadline": {
+          "HORIZON-CL5-2026-09-D4-01": "2026-09-15",
+          "HORIZON-CL5-2026-09-D4-03": "2026-09-15"
+        },
+        "indicative_budget": {
+          "HORIZON-CL5-2026-09-D4-01": 15.75,
+          "HORIZON-CL5-2026-09-D4-03": 15.75
+        },
+        "expected_contribution_per_project": {
+          "HORIZON-CL5-2026-09-D4-01": 5.25,
+          "HORIZON-CL5-2026-09-D4-03": 5.25
+        },
+        "indicative_number_of_projects": {
+          "HORIZON-CL5-2026-09-D4-01": 3,
+          "HORIZON-CL5-2026-09-D4-03": 3
+        },
+        "lump_sum": {
+          "HORIZON-CL5-2026-09-D4-01": true,
+          "HORIZON-CL5-2026-09-D4-03": true
+        },
+        "page_limit": {
+          "HORIZON-CL5-2026-09-D4-01": null,
+          "HORIZON-CL5-2026-09-D4-03": null
+        },
+        "requirements": {
+          "HORIZON-CL5-2026-09-D4-01": [
+            "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+            "Activities are expected to achieve TRL 4-5 by the end of the project – see General Annex B. Activities may start at any TRL.",
+            "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          ],
+          "HORIZON-CL5-2026-09-D4-03": [
+            "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+            "Activities are expected to achieve TRL 6-8 by the end of the project – see General Annex B. Activities may start at any TRL.",
+            "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          ]
+        },
+        "source_document": {
+          "HORIZON-CL5-2026-09-D4-01": "cluster5.pdf",
+          "HORIZON-CL5-2026-09-D4-03": "cluster5.pdf"
+        },
+        "source_url": {
+          "HORIZON-CL5-2026-09-D4-01": null,
+          "HORIZON-CL5-2026-09-D4-03": null
+        },
+        "source_pages": {
+          "HORIZON-CL5-2026-09-D4-01": [
+            31,
+            32,
+            190,
+            191
+          ],
+          "HORIZON-CL5-2026-09-D4-03": [
+            31,
+            32,
+            190,
+            195
+          ]
+        },
+        "field_pages": {
+          "HORIZON-CL5-2026-09-D4-01": {
+            "title": [
+              191
+            ],
+            "programme": [
+              191
+            ],
+            "expected_contribution_per_project": [
+              191
+            ],
+            "indicative_budget": [
+              191
+            ],
+            "action_type": [
+              191
+            ],
+            "requirements": [
+              190,
+              191
+            ],
+            "lump_sum": [
+              191
+            ],
+            "domain": [
+              190
+            ],
+            "indicative_number_of_projects": [
+              32
+            ],
+            "call_id": [
+              31
+            ],
+            "opening_date": [
+              31
+            ],
+            "deadline": [
+              31
+            ]
+          },
+          "HORIZON-CL5-2026-09-D4-03": {
+            "title": [
+              195
+            ],
+            "programme": [
+              195
+            ],
+            "expected_contribution_per_project": [
+              195
+            ],
+            "indicative_budget": [
+              195
+            ],
+            "action_type": [
+              195
+            ],
+            "requirements": [
+              190,
+              195
+            ],
+            "lump_sum": [
+              195
+            ],
+            "domain": [
+              190
+            ],
+            "indicative_number_of_projects": [
+              32
+            ],
+            "call_id": [
+              31
+            ],
+            "opening_date": [
+              31
+            ],
+            "deadline": [
+              31
+            ]
+          }
+        }
+      }
+    },
+    {
+      "body": {
+        "topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01"
+        ]
+      },
+      "status": 422,
+      "response": {
+        "detail": [
+          {
+            "type": "too_short",
+            "loc": [
+              "body",
+              "topic_ids"
+            ],
+            "msg": "List should have at least 2 items after validation, not 1",
+            "input": [
+              "HORIZON-CL5-2026-09-D4-01"
+            ],
+            "ctx": {
+              "field_type": "List",
+              "min_length": 2,
+              "actual_length": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "body": {
+        "topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01",
+          "HORIZON-CL5-2026-09-D4-01"
+        ]
+      },
+      "status": 400,
+      "response": {
+        "detail": "Comparison requires at least two different topic IDs."
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2026-09-D4-01": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-01",
+        "call_id": "HORIZON-CL5-2026-09",
+        "title": "Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)",
+        "programme": "Horizon Europe",
+        "domain": "Efficient, sustainable and inclusive energy use",
+        "action_type": "Research and Innovation Actions",
+        "opening_date": "2026-05-05",
+        "deadline": "2026-09-15",
+        "indicative_budget": 15.75,
+        "expected_contribution_per_project": 5.25,
+        "indicative_number_of_projects": 3,
+        "lump_sum": true,
+        "page_limit": null,
+        "requirements": [
+          "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+          "Activities are expected to achieve TRL 4-5 by the end of the project – see General Annex B. Activities may start at any TRL.",
+          "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+        ],
+        "source_document": "cluster5.pdf",
+        "source_url": null,
+        "source_pages": [
+          31,
+          32,
+          190,
+          191
+        ],
+        "evidence_quotes": [
+          {
+            "field": "title",
+            "page": 191,
+            "quote": "HORIZON-CL5-2026-09-D4-01: Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)"
+          },
+          {
+            "field": "programme",
+            "page": 191,
+            "quote": "Horizon Europe - Work Programme 2026-2027"
+          },
+          {
+            "field": "expected_contribution_per_project",
+            "page": 191,
+            "quote": "The Commission estimates that an EU contribution of around EUR 5.25 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts."
+          },
+          {
+            "field": "indicative_budget",
+            "page": 191,
+            "quote": "The total indicative budget for the topic is EUR 15.75 million."
+          },
+          {
+            "field": "action_type",
+            "page": 191,
+            "quote": "Research and Innovation Actions"
+          },
+          {
+            "field": "requirements",
+            "page": 191,
+            "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B."
+          },
+          {
+            "field": "requirements",
+            "page": 191,
+            "quote": "Activities are expected to achieve TRL 4-5 by the end of the project – see General Annex B. Activities may start at any TRL."
+          },
+          {
+            "field": "lump_sum",
+            "page": 191,
+            "quote": "Eligible costs will take the form of a lump sum"
+          },
+          {
+            "field": "domain",
+            "page": 190,
+            "quote": "Efficient, sustainable and inclusive energy use This Destination"
+          },
+          {
+            "field": "requirements",
+            "page": 190,
+            "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          },
+          {
+            "field": "indicative_number_of_projects",
+            "page": 32,
+            "quote": "HORIZON-CL5-2026-09-D4-01: Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership) | RIA | 15.75 | Around 5.25 | 3"
+          },
+          {
+            "field": "call_id",
+            "page": 31,
+            "quote": "HORIZON-CL5-2026-09 Overview of this call"
+          },
+          {
+            "field": "opening_date",
+            "page": 31,
+            "quote": "Opening: 05 May 2026"
+          },
+          {
+            "field": "deadline",
+            "page": 31,
+            "quote": "Deadline(s): 15 Sep 2026"
+          }
+        ],
+        "field_pages": {
+          "title": [
+            191
+          ],
+          "programme": [
+            191
+          ],
+          "expected_contribution_per_project": [
+            191
+          ],
+          "indicative_budget": [
+            191
+          ],
+          "action_type": [
+            191
+          ],
+          "requirements": [
+            190,
+            191
+          ],
+          "lump_sum": [
+            191
+          ],
+          "domain": [
+            190
+          ],
+          "indicative_number_of_projects": [
+            32
+          ],
+          "call_id": [
+            31
+          ],
+          "opening_date": [
+            31
+          ],
+          "deadline": [
+            31
+          ]
+        }
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2026-09-D4-01/documents": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-01",
+        "documents": [
+          {
+            "name": "Application form, Part A",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Administrative information about the applicant organisations, budget summary and call-specific questions.",
+            "page_limit": null,
+            "format": "Filled in directly online in the Funding & Tenders Portal submission system.",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part A (to be filled in directly online) contains administrative information about the applicant organisations",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Application form, Part B (technical description)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Technical description of the project, structured as instructed in the submission form.",
+            "page_limit": 45,
+            "format": "Portal form (not the information templates on the topic page), assembled and uploaded as PDF.",
+            "condition": "Lump sum topic: 45-page limit for Research and Innovation / Innovation actions.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part B (to be downloaded from the Portal submission system, completed and then assembled and re-uploaded as a PDF in the system) contains the technical description of the project.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be submitted using the forms provided inside the electronic submission system (not the templates available on the topic page, which are only for information).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "For topics using lump sum funding, the limit for ‘Research and Innovation’ actions and ‘Innovation’ actions is 45 pages",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Plan for the exploitation and dissemination of results, including communication activities",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Required in the application unless the topic conditions provide otherwise.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must include a plan for the exploitation and dissemination of results including communication activities, unless provided otherwise in the specific call/topic conditions.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Detailed budget table",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Estimated budget of the lump sum proposal, used to justify and/or fix the lump sum amount.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Exceptionally, the lump sum decision may state that it is not required.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "For lump sum grant proposals, the estimated budget must be described in a detailed budget table.",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Exceptionally, the Decision authorising the use of lump sum funding for a specific action might specify that a detailed budget table is not required.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Mandatory annexes and supporting documents",
+            "status": "UNDETERMINED",
+            "stage": "submission",
+            "requirement": "The documents do not list them for this topic: they are shown in the submission system.",
+            "page_limit": null,
+            "format": "PDF files (or other formats allowed by the system).",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Annexes and supporting documents will be directly available in the submission system and must be uploaded as PDF files (or other formats allowed by the system).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Participant Register registration (PIC)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Beneficiaries and affiliated entities register before submitting; a validated PIC is needed only before grant signature.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "Beneficiaries and affiliated entities must register in the Participant Register before submitting their application, in order to get a participant identification code (PIC)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Possible contribution of the JRC (in the proposal)",
+            "status": "OPTIONAL",
+            "stage": "submission",
+            "requirement": "The topic allows the JRC to participate; applicants may describe its possible contribution.",
+            "page_limit": null,
+            "format": null,
+            "condition": "The JRC does not take part in preparing or submitting the proposal.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "applicants may include in their proposals the possible contribution of the JRC",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Gender equality plan",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Must be in place at grant signature; a self-declaration is requested in the Participant Register.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Public bodies, research organisations and higher education establishments from Member States or Associated Countries.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 18,
+                "quote": "A self-declaration will be requested in the Participant Register.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Documents showing legal status and origin",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Uploaded for the validation of each beneficiary and affiliated entity.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "they will be asked to upload the necessary documents showing their legal status and origin during the grant preparation stage",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Declaration of honour",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Signed by each participant before the grant is signed.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Before signing the grant, each participant will have to confirm this again by signing a declaration of honour.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Further documents (legal entity validation, financial capacity, bank account)",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Only if the granting authority asks for them.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Applicants may be asked at a later stage for further documents (for legal entity validation, financial capacity check, bank account validation, etc.).",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body."
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2026-09-D4-03": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-03",
+        "call_id": "HORIZON-CL5-2026-09",
+        "title": "Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)",
+        "programme": "Horizon Europe",
+        "domain": "Efficient, sustainable and inclusive energy use",
+        "action_type": "Innovation Actions",
+        "opening_date": "2026-05-05",
+        "deadline": "2026-09-15",
+        "indicative_budget": 15.75,
+        "expected_contribution_per_project": 5.25,
+        "indicative_number_of_projects": 3,
+        "lump_sum": true,
+        "page_limit": null,
+        "requirements": [
+          "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+          "Activities are expected to achieve TRL 6-8 by the end of the project – see General Annex B. Activities may start at any TRL.",
+          "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+        ],
+        "source_document": "cluster5.pdf",
+        "source_url": null,
+        "source_pages": [
+          31,
+          32,
+          190,
+          195
+        ],
+        "evidence_quotes": [
+          {
+            "field": "title",
+            "page": 195,
+            "quote": "HORIZON-CL5-2026-09-D4-03: Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership)"
+          },
+          {
+            "field": "programme",
+            "page": 195,
+            "quote": "Horizon Europe - Work Programme 2026-2027"
+          },
+          {
+            "field": "expected_contribution_per_project",
+            "page": 195,
+            "quote": "The Commission estimates that an EU contribution of around EUR 5.25 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts."
+          },
+          {
+            "field": "indicative_budget",
+            "page": 195,
+            "quote": "The total indicative budget for the topic is EUR 15.75 million."
+          },
+          {
+            "field": "action_type",
+            "page": 195,
+            "quote": "Innovation Actions"
+          },
+          {
+            "field": "requirements",
+            "page": 195,
+            "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used)."
+          },
+          {
+            "field": "requirements",
+            "page": 195,
+            "quote": "Activities are expected to achieve TRL 6-8 by the end of the project – see General Annex B. Activities may start at any TRL."
+          },
+          {
+            "field": "lump_sum",
+            "page": 195,
+            "quote": "Eligible costs will take the form of a lump sum"
+          },
+          {
+            "field": "domain",
+            "page": 190,
+            "quote": "Efficient, sustainable and inclusive energy use This Destination"
+          },
+          {
+            "field": "requirements",
+            "page": 190,
+            "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          },
+          {
+            "field": "indicative_number_of_projects",
+            "page": 32,
+            "quote": "HORIZON-CL5-2026-09-D4-03: Advanced data platforms to integrate whole life carbon in building information tools, assessments, and certification (Built4People Partnership) | IA | 15.75 | Around 5.25 | 3"
+          },
+          {
+            "field": "call_id",
+            "page": 31,
+            "quote": "HORIZON-CL5-2026-09 Overview of this call"
+          },
+          {
+            "field": "opening_date",
+            "page": 31,
+            "quote": "Opening: 05 May 2026"
+          },
+          {
+            "field": "deadline",
+            "page": 31,
+            "quote": "Deadline(s): 15 Sep 2026"
+          }
+        ],
+        "field_pages": {
+          "title": [
+            195
+          ],
+          "programme": [
+            195
+          ],
+          "expected_contribution_per_project": [
+            195
+          ],
+          "indicative_budget": [
+            195
+          ],
+          "action_type": [
+            195
+          ],
+          "requirements": [
+            190,
+            195
+          ],
+          "lump_sum": [
+            195
+          ],
+          "domain": [
+            190
+          ],
+          "indicative_number_of_projects": [
+            32
+          ],
+          "call_id": [
+            31
+          ],
+          "opening_date": [
+            31
+          ],
+          "deadline": [
+            31
+          ]
+        }
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2026-09-D4-03/documents": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-03",
+        "documents": [
+          {
+            "name": "Application form, Part A",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Administrative information about the applicant organisations, budget summary and call-specific questions.",
+            "page_limit": null,
+            "format": "Filled in directly online in the Funding & Tenders Portal submission system.",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part A (to be filled in directly online) contains administrative information about the applicant organisations",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Application form, Part B (technical description)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Technical description of the project, structured as instructed in the submission form.",
+            "page_limit": 45,
+            "format": "Portal form (not the information templates on the topic page), assembled and uploaded as PDF.",
+            "condition": "Lump sum topic: 45-page limit for Research and Innovation / Innovation actions.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part B (to be downloaded from the Portal submission system, completed and then assembled and re-uploaded as a PDF in the system) contains the technical description of the project.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be submitted using the forms provided inside the electronic submission system (not the templates available on the topic page, which are only for information).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "For topics using lump sum funding, the limit for ‘Research and Innovation’ actions and ‘Innovation’ actions is 45 pages",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 195,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Plan for the exploitation and dissemination of results, including communication activities",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Required in the application unless the topic conditions provide otherwise.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must include a plan for the exploitation and dissemination of results including communication activities, unless provided otherwise in the specific call/topic conditions.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Detailed budget table",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Estimated budget of the lump sum proposal, used to justify and/or fix the lump sum amount.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Exceptionally, the lump sum decision may state that it is not required.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "For lump sum grant proposals, the estimated budget must be described in a detailed budget table.",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 195,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Exceptionally, the Decision authorising the use of lump sum funding for a specific action might specify that a detailed budget table is not required.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Mandatory annexes and supporting documents",
+            "status": "UNDETERMINED",
+            "stage": "submission",
+            "requirement": "The documents do not list them for this topic: they are shown in the submission system.",
+            "page_limit": null,
+            "format": "PDF files (or other formats allowed by the system).",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Annexes and supporting documents will be directly available in the submission system and must be uploaded as PDF files (or other formats allowed by the system).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Participant Register registration (PIC)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Beneficiaries and affiliated entities register before submitting; a validated PIC is needed only before grant signature.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "Beneficiaries and affiliated entities must register in the Participant Register before submitting their application, in order to get a participant identification code (PIC)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Gender equality plan",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Must be in place at grant signature; a self-declaration is requested in the Participant Register.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Public bodies, research organisations and higher education establishments from Member States or Associated Countries.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 18,
+                "quote": "A self-declaration will be requested in the Participant Register.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Documents showing legal status and origin",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Uploaded for the validation of each beneficiary and affiliated entity.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "they will be asked to upload the necessary documents showing their legal status and origin during the grant preparation stage",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Declaration of honour",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Signed by each participant before the grant is signed.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Before signing the grant, each participant will have to confirm this again by signing a declaration of honour.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Further documents (legal entity validation, financial capacity, bank account)",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Only if the granting authority asks for them.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Applicants may be asked at a later stage for further documents (for legal entity validation, financial capacity check, bank account validation, etc.).",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body."
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2027-02-D3-24": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2027-02-D3-24",
+        "call_id": "HORIZON-CL5-2027-02",
+        "title": "Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system",
+        "programme": "Horizon Europe",
+        "domain": "Sustainable, secure and competitive energy supply",
+        "action_type": "Innovation Actions",
+        "opening_date": "2026-12-03",
+        "deadline": "2027-03-31",
+        "indicative_budget": 20.0,
+        "expected_contribution_per_project": 10.0,
+        "indicative_number_of_projects": 2,
+        "lump_sum": false,
+        "page_limit": null,
+        "requirements": [
+          "The conditions are described in General Annex B. The following exceptions apply: In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action. If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used).",
+          "Activities are expected to achieve TRL 7-8 by the end of the project – see General Annex B. Activities may start at any TRL.",
+          "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+        ],
+        "source_document": "cluster5.pdf",
+        "source_url": null,
+        "source_pages": [
+          38,
+          39,
+          40,
+          108,
+          109,
+          172
+        ],
+        "evidence_quotes": [
+          {
+            "field": "title",
+            "page": 172,
+            "quote": "HORIZON-CL5-2027-02-D3-24: Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system"
+          },
+          {
+            "field": "programme",
+            "page": 172,
+            "quote": "Horizon Europe - Work Programme 2026-2027"
+          },
+          {
+            "field": "expected_contribution_per_project",
+            "page": 172,
+            "quote": "The Commission estimates that an EU contribution of around EUR 10.00 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts."
+          },
+          {
+            "field": "indicative_budget",
+            "page": 172,
+            "quote": "The total indicative budget for the topic is EUR 20.00 million."
+          },
+          {
+            "field": "action_type",
+            "page": 172,
+            "quote": "Innovation Actions"
+          },
+          {
+            "field": "requirements",
+            "page": 172,
+            "quote": "The conditions are described in General Annex B. The following exceptions apply: In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action. If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used)."
+          },
+          {
+            "field": "requirements",
+            "page": 172,
+            "quote": "Activities are expected to achieve TRL 7-8 by the end of the project – see General Annex B. Activities may start at any TRL."
+          },
+          {
+            "field": "lump_sum",
+            "page": 172,
+            "quote": "The rules are described in General Annex G. The following exceptions apply: The granting authority may, up to 4 years after the end of the action, object to a transfer of ownership or to the exclusive licensing of results, as set out in the specific provision of Annex 5."
+          },
+          {
+            "field": "domain",
+            "page": 108,
+            "quote": "Sustainable, secure and competitive energy supply This Destination"
+          },
+          {
+            "field": "requirements",
+            "page": 109,
+            "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          },
+          {
+            "field": "indicative_number_of_projects",
+            "page": 40,
+            "quote": "HORIZON-CL5-2027-02-D3-24: Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system | IA | 20.00 | Around 10.00 | 2"
+          },
+          {
+            "field": "call_id",
+            "page": 38,
+            "quote": "HORIZON-CL5-2027-02 Overview of this call"
+          },
+          {
+            "field": "opening_date",
+            "page": 39,
+            "quote": "Opening: 03 Dec 2026"
+          },
+          {
+            "field": "deadline",
+            "page": 39,
+            "quote": "Deadline(s): 31 Mar 2027"
+          }
+        ],
+        "field_pages": {
+          "title": [
+            172
+          ],
+          "programme": [
+            172
+          ],
+          "expected_contribution_per_project": [
+            172
+          ],
+          "indicative_budget": [
+            172
+          ],
+          "action_type": [
+            172
+          ],
+          "requirements": [
+            109,
+            172
+          ],
+          "lump_sum": [
+            172
+          ],
+          "domain": [
+            108
+          ],
+          "indicative_number_of_projects": [
+            40
+          ],
+          "call_id": [
+            38
+          ],
+          "opening_date": [
+            39
+          ],
+          "deadline": [
+            39
+          ]
+        }
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2027-02-D3-24/documents": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2027-02-D3-24",
+        "documents": [
+          {
+            "name": "Application form, Part A",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Administrative information about the applicant organisations, budget summary and call-specific questions.",
+            "page_limit": null,
+            "format": "Filled in directly online in the Funding & Tenders Portal submission system.",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part A (to be filled in directly online) contains administrative information about the applicant organisations",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Application form, Part B (technical description)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Technical description of the project, structured as instructed in the submission form.",
+            "page_limit": 40,
+            "format": "Portal form (not the information templates on the topic page), assembled and uploaded as PDF.",
+            "condition": "No lump sum in the topic's legal and financial set-up: general 40-page limit for a full application.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part B (to be downloaded from the Portal submission system, completed and then assembled and re-uploaded as a PDF in the system) contains the technical description of the project.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be submitted using the forms provided inside the electronic submission system (not the templates available on the topic page, which are only for information).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Unless provided otherwise in the specific call/topic conditions, the limit for a full application is 40 pages",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 172,
+                "quote": "The rules are described in General Annex G. The following exceptions apply: The granting authority may, up to 4 years after the end of the action, object to a transfer of ownership or to the exclusive licensing of results, as set out in the specific provision of Annex 5.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Plan for the exploitation and dissemination of results, including communication activities",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Required in the application unless the topic conditions provide otherwise.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must include a plan for the exploitation and dissemination of results including communication activities, unless provided otherwise in the specific call/topic conditions.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Mandatory annexes and supporting documents",
+            "status": "UNDETERMINED",
+            "stage": "submission",
+            "requirement": "The documents do not list them for this topic: they are shown in the submission system.",
+            "page_limit": null,
+            "format": "PDF files (or other formats allowed by the system).",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Annexes and supporting documents will be directly available in the submission system and must be uploaded as PDF files (or other formats allowed by the system).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Participant Register registration (PIC)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Beneficiaries and affiliated entities register before submitting; a validated PIC is needed only before grant signature.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "Beneficiaries and affiliated entities must register in the Participant Register before submitting their application, in order to get a participant identification code (PIC)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Gender equality plan",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Must be in place at grant signature; a self-declaration is requested in the Participant Register.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Public bodies, research organisations and higher education establishments from Member States or Associated Countries.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 18,
+                "quote": "A self-declaration will be requested in the Participant Register.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Documents showing legal status and origin",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Uploaded for the validation of each beneficiary and affiliated entity.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "they will be asked to upload the necessary documents showing their legal status and origin during the grant preparation stage",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Declaration of honour",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Signed by each participant before the grant is signed.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Before signing the grant, each participant will have to confirm this again by signing a declaration of honour.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Further documents (legal entity validation, financial capacity, bank account)",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Only if the granting authority asks for them.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Applicants may be asked at a later stage for further documents (for legal entity validation, financial capacity check, bank account validation, etc.).",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body."
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2027-05-D4-06": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2027-05-D4-06",
+        "call_id": "HORIZON-CL5-2027-05",
+        "title": "Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres",
+        "programme": "Horizon Europe",
+        "domain": "Efficient, sustainable and inclusive energy use",
+        "action_type": "Innovation Actions",
+        "opening_date": "2027-05-05",
+        "deadline": "2027-09-15",
+        "indicative_budget": 15.75,
+        "expected_contribution_per_project": 5.25,
+        "indicative_number_of_projects": 3,
+        "lump_sum": true,
+        "page_limit": null,
+        "requirements": [
+          "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action.",
+          "Activities are expected to achieve TRL 6-7 by the end of the project – see General Annex B. Activities may start at any TRL.",
+          "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+        ],
+        "source_document": "cluster5.pdf",
+        "source_url": null,
+        "source_pages": [
+          44,
+          45,
+          190,
+          201,
+          202
+        ],
+        "evidence_quotes": [
+          {
+            "field": "title",
+            "page": 201,
+            "quote": "HORIZON-CL5-2027-05-D4-06: Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres"
+          },
+          {
+            "field": "programme",
+            "page": 201,
+            "quote": "Horizon Europe - Work Programme 2026-2027"
+          },
+          {
+            "field": "expected_contribution_per_project",
+            "page": 201,
+            "quote": "The Commission estimates that an EU contribution of around EUR 5.25 million would allow these outcomes to be addressed appropriately. Nonetheless, this does not preclude submission and selection of a proposal requesting different amounts."
+          },
+          {
+            "field": "indicative_budget",
+            "page": 201,
+            "quote": "The total indicative budget for the topic is EUR 15.75 million."
+          },
+          {
+            "field": "action_type",
+            "page": 201,
+            "quote": "Innovation Actions"
+          },
+          {
+            "field": "requirements",
+            "page": 201,
+            "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). In line with the “restriction on control in innovation actions in critical technology areas” delineated in General Annex B of the General Annexes, entities established in an eligible country but which are directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action."
+          },
+          {
+            "field": "requirements",
+            "page": 201,
+            "quote": "Activities are expected to achieve TRL 6-7 by the end of the project – see General Annex B. Activities may start at any TRL."
+          },
+          {
+            "field": "lump_sum",
+            "page": 202,
+            "quote": "Eligible costs will take the form of a lump sum"
+          },
+          {
+            "field": "domain",
+            "page": 190,
+            "quote": "Efficient, sustainable and inclusive energy use This Destination"
+          },
+          {
+            "field": "requirements",
+            "page": 190,
+            "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination."
+          },
+          {
+            "field": "indicative_number_of_projects",
+            "page": 45,
+            "quote": "HORIZON-CL5-2027-05-D4-06: Thermal energy optimisation and waste heat recovery of high energy demand IT rooms in buildings or small edge data centres | IA | 15.75 | Around 5.25 | 3"
+          },
+          {
+            "field": "call_id",
+            "page": 44,
+            "quote": "HORIZON-CL5-2027-05 Overview of this call"
+          },
+          {
+            "field": "opening_date",
+            "page": 45,
+            "quote": "Opening: 05 May 2027"
+          },
+          {
+            "field": "deadline",
+            "page": 45,
+            "quote": "Deadline(s): 15 Sep 2027"
+          }
+        ],
+        "field_pages": {
+          "title": [
+            201
+          ],
+          "programme": [
+            201
+          ],
+          "expected_contribution_per_project": [
+            201
+          ],
+          "indicative_budget": [
+            201
+          ],
+          "action_type": [
+            201
+          ],
+          "requirements": [
+            190,
+            201
+          ],
+          "lump_sum": [
+            202
+          ],
+          "domain": [
+            190
+          ],
+          "indicative_number_of_projects": [
+            45
+          ],
+          "call_id": [
+            44
+          ],
+          "opening_date": [
+            45
+          ],
+          "deadline": [
+            45
+          ]
+        }
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2027-05-D4-06/documents": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2027-05-D4-06",
+        "documents": [
+          {
+            "name": "Application form, Part A",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Administrative information about the applicant organisations, budget summary and call-specific questions.",
+            "page_limit": null,
+            "format": "Filled in directly online in the Funding & Tenders Portal submission system.",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part A (to be filled in directly online) contains administrative information about the applicant organisations",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Application form, Part B (technical description)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Technical description of the project, structured as instructed in the submission form.",
+            "page_limit": 45,
+            "format": "Portal form (not the information templates on the topic page), assembled and uploaded as PDF.",
+            "condition": "Lump sum topic: 45-page limit for Research and Innovation / Innovation actions.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Part B (to be downloaded from the Portal submission system, completed and then assembled and re-uploaded as a PDF in the system) contains the technical description of the project.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be submitted using the forms provided inside the electronic submission system (not the templates available on the topic page, which are only for information).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "For topics using lump sum funding, the limit for ‘Research and Innovation’ actions and ‘Innovation’ actions is 45 pages",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 202,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Plan for the exploitation and dissemination of results, including communication activities",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Required in the application unless the topic conditions provide otherwise.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must include a plan for the exploitation and dissemination of results including communication activities, unless provided otherwise in the specific call/topic conditions.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Detailed budget table",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Estimated budget of the lump sum proposal, used to justify and/or fix the lump sum amount.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Exceptionally, the lump sum decision may state that it is not required.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "For lump sum grant proposals, the estimated budget must be described in a detailed budget table.",
+                "verified": true
+              },
+              {
+                "document": "cluster5.pdf",
+                "page": 202,
+                "quote": "Eligible costs will take the form of a lump sum",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Exceptionally, the Decision authorising the use of lump sum funding for a specific action might specify that a detailed budget table is not required.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Mandatory annexes and supporting documents",
+            "status": "UNDETERMINED",
+            "stage": "submission",
+            "requirement": "The documents do not list them for this topic: they are shown in the submission system.",
+            "page_limit": null,
+            "format": "PDF files (or other formats allowed by the system).",
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Annexes and supporting documents will be directly available in the submission system and must be uploaded as PDF files (or other formats allowed by the system).",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 4,
+                "quote": "Applications must be complete and contain all parts and mandatory Annexes and supporting documents (see Annex E below).",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Participant Register registration (PIC)",
+            "status": "MANDATORY",
+            "stage": "submission",
+            "requirement": "Beneficiaries and affiliated entities register before submitting; a validated PIC is needed only before grant signature.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "Beneficiaries and affiliated entities must register in the Participant Register before submitting their application, in order to get a participant identification code (PIC)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Gender equality plan",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Must be in place at grant signature; a self-declaration is requested in the Participant Register.",
+            "page_limit": null,
+            "format": null,
+            "condition": "Public bodies, research organisations and higher education establishments from Member States or Associated Countries.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 18,
+                "quote": "A self-declaration will be requested in the Participant Register.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Documents showing legal status and origin",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Uploaded for the validation of each beneficiary and affiliated entity.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 5,
+                "quote": "they will be asked to upload the necessary documents showing their legal status and origin during the grant preparation stage",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Declaration of honour",
+            "status": "MANDATORY",
+            "stage": "grant_preparation",
+            "requirement": "Signed by each participant before the grant is signed.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Before signing the grant, each participant will have to confirm this again by signing a declaration of honour.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "name": "Further documents (legal entity validation, financial capacity, bank account)",
+            "status": "CONDITIONAL",
+            "stage": "grant_preparation",
+            "requirement": "Only if the granting authority asks for them.",
+            "page_limit": null,
+            "format": null,
+            "condition": null,
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 27,
+                "quote": "Applicants may be asked at a later stage for further documents (for legal entity validation, financial capacity check, bank account validation, etc.).",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body."
+      }
+    }
+  ],
+  "/api/eligibility/countries": [
+    {
+      "body": null,
+      "status": 200,
+      "response": {
+        "Member State": {
+          "countries": [
+            "Austria",
+            "Belgium",
+            "Bulgaria",
+            "Croatia",
+            "Cyprus",
+            "Czechia",
+            "Denmark",
+            "Estonia",
+            "Finland",
+            "France",
+            "Germany",
+            "Greece",
+            "Hungary",
+            "Ireland",
+            "Italy",
+            "Latvia",
+            "Lithuania",
+            "Luxembourg",
+            "Malta",
+            "Netherlands",
+            "Poland",
+            "Portugal",
+            "Romania",
+            "Slovakia",
+            "Slovenia",
+            "Spain",
+            "Sweden"
+          ],
+          "evidence": {
+            "document": "general_annexes.pdf",
+            "page": 11,
+            "quote": "the Member States of the European Union, including their outermost regions: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden. –",
+            "verified": true
+          }
+        },
+        "Overseas Country or Territory": {
+          "countries": [
+            "Aruba",
+            "Bonaire",
+            "Curação",
+            "French Polynesia",
+            "French Southern and Antarctic Territories",
+            "Greenland",
+            "New Caledonia",
+            "Saba",
+            "Saint Barthélemy",
+            "Sint Eustatius",
+            "Sint Maarten",
+            "St. Pierre and Miquelon",
+            "Wallis and Futuna Islands"
+          ],
+          "evidence": {
+            "document": "general_annexes.pdf",
+            "page": 11,
+            "quote": "linked to the Member States: Aruba (NL), Bonaire (NL), Curação (NL), French Polynesia (FR), French Southern and Antarctic Territories (FR), Greenland (DK), New Caledonia (FR), Saba (NL), Saint Barthélemy (FR), Sint Eustatius (NL), Sint Maarten (NL), St. Pierre and Miquelon (FR), Wallis and Futuna Islands (FR). –",
+            "verified": true
+          }
+        },
+        "Associated Country": {
+          "countries": [
+            "Albania",
+            "Arab Republic of Egypt",
+            "Armenia",
+            "Bosnia and Herzegovina",
+            "Canada",
+            "Faroe Islands",
+            "Georgia",
+            "Iceland",
+            "Israel",
+            "Kosovo",
+            "Moldova",
+            "Montenegro",
+            "New Zealand",
+            "North Macedonia",
+            "Norway",
+            "Republic of Korea",
+            "Serbia",
+            "Switzerland",
+            "Tunisia",
+            "Türkiye",
+            "Ukraine",
+            "United Kingdom"
+          ],
+          "evidence": {
+            "document": "general_annexes.pdf",
+            "page": 11,
+            "quote": "countries associated to Horizon Europe30; Albania, Arab Republic of Egypt, Armenia, Bosnia and Herzegovina, Canada, Faroe Islands, Georgia, Iceland, Israel, Kosovo31, Moldova, Montenegro, New Zealand, North Macedonia, Norway, Republic of Korea, Serbia, Switzerland, Tunisia, Türkiye, Ukraine, United Kingdom 32 . Other third countries",
+            "verified": true
+          }
+        },
+        "low- or middle-income country": {
+          "countries": [
+            "Afghanistan",
+            "Algeria",
+            "Angola",
+            "Argentina",
+            "Azerbaijan",
+            "Bangladesh",
+            "Belarus",
+            "Belize",
+            "Benin",
+            "Bhutan",
+            "Bolivia",
+            "Botswana",
+            "Burkina Faso",
+            "Burundi",
+            "Cabo Verde",
+            "Cambodia",
+            "Cameroon",
+            "Central African Republic",
+            "Chad",
+            "Colombia",
+            "Comoros",
+            "Congo (Democratic Republic)",
+            "Congo (Republic)",
+            "Costa Rica",
+            "Côte d'Ivoire",
+            "Cuba",
+            "Djibouti",
+            "Dominica",
+            "Dominican Republic",
+            "Ecuador",
+            "Egypt (Arab Republic)",
+            "El Salvador",
+            "Equatorial Guinea",
+            "Eritrea",
+            "Eswatini",
+            "Ethiopia",
+            "Fiji",
+            "Gabon",
+            "Gambia",
+            "Ghana",
+            "Grenada",
+            "Guatemala",
+            "Guinea",
+            "Guinea-Bissau",
+            "Guyana",
+            "Haiti",
+            "Honduras",
+            "Indonesia",
+            "Iran (Islamic Republic)",
+            "Iraq",
+            "Jamaica",
+            "Jordan",
+            "Kazakhstan",
+            "Kenya",
+            "Kiribati",
+            "Korea (Democratic People's Republic)",
+            "Kyrgyz Republic",
+            "Lao (People’s Democratic Republic)",
+            "Lebanon",
+            "Lesotho",
+            "Liberia",
+            "Libya",
+            "Madagascar",
+            "Malawi",
+            "Malaysia",
+            "Maldives",
+            "Mali",
+            "Marshall Islands",
+            "Mauritania",
+            "Mauritius",
+            "Micronesia (Federated States)",
+            "Mongolia",
+            "Morocco",
+            "Mozambique",
+            "Myanmar",
+            "Namibia",
+            "Nepal",
+            "Nicaragua",
+            "Niger",
+            "Nigeria",
+            "Niue",
+            "Pakistan",
+            "Palau",
+            "Palestine",
+            "Papua New Guinea",
+            "Paraguay",
+            "Peru",
+            "Philippines",
+            "Rwanda",
+            "Samoa",
+            "São Tomé and Principe",
+            "Senegal",
+            "Sierra Leone",
+            "Solomon Islands",
+            "Somalia",
+            "South Africa",
+            "South Sudan",
+            "Sri Lanka",
+            "St. Lucia",
+            "St. Vincent and the Grenadines",
+            "Sudan",
+            "Suriname",
+            "Syrian Arab Republic",
+            "Tajikistan",
+            "Tanzania",
+            "Thailand",
+            "Timor-Leste",
+            "Togo",
+            "Tonga",
+            "Turkmenistan",
+            "Tuvalu",
+            "Uganda",
+            "Uzbekistan",
+            "Vanuatu",
+            "Venezuela (Bolivarian Republic)",
+            "Vietnam",
+            "Yemen Republic",
+            "Zambia",
+            "Zimbabwe"
+          ],
+          "evidence": {
+            "document": "general_annexes.pdf",
+            "page": 12,
+            "quote": "the following low- and middle-income countries:33. Afghanistan, Algeria, Angola, Argentina, Azerbaijan, Bangladesh, Belarus, Belize, Benin, Bhutan, Bolivia, Botswana, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Central African Republic, Chad, Colombia, Comoros, Congo (Democratic Republic), Congo (Republic), Costa Rica, Côte d'Ivoire, Cuba, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt (Arab Republic), El Salvador, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Fiji, Gabon, Gambia, Ghana, Grenada, Guatemala, Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Indonesia, Iran (Islamic Republic), Iraq, Jamaica, Jordan, Kazakhstan, Kenya, Kiribati, Korea (Democratic People's Republic), Kyrgyz Republic, Lao (People’s Democratic Republic), Lebanon, Lesotho, Liberia, Libya, Madagascar, Malawi, Malaysia, Maldives, Mali, Marshall Islands, Mauritania, Mauritius, Micronesia (Federated States), Mongolia, Morocco, Mozambique, Myanmar, Namibia, Nepal, Nicaragua, Niger, Nigeria, Niue, Pakistan, Palau, Palestine34, Papua New Guinea, Paraguay, Peru, Philippines, Rwanda, Samoa, São Tomé and Principe, Senegal, Sierra Leone, Solomon Islands, Somalia, South Africa, South Sudan, Sri Lanka, St. Lucia, St. Vincent and the Grenadines, Sudan, Suriname, Syrian Arab Republic, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Tonga, Turkmenistan, Tuvalu, Uganda, Uzbekistan, Vanuatu, Venezuela (Bolivarian Republic), Vietnam, Yemen Republic, Zambia, Zimbabwe. Legal entities",
+            "verified": true
+          }
+        }
+      }
+    }
+  ],
+  "/api/calls/HORIZON-CL5-2026-09-D4-01/eligibility": [
+    {
+      "body": {},
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "summary": "Incomplete assessment: 6 condition(s) could not be assessed.",
+        "criteria": [
+          {
+            "id": "funding_country",
+            "criterion": "Established in a country eligible for funding",
+            "status": "INDETERMINATE",
+            "justification": "Country of establishment not provided.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 11,
+                "quote": "the Member States of the European Union, including their outermost regions: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden. –",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 11,
+                "quote": "linked to the Member States: Aruba (NL), Bonaire (NL), Curação (NL), French Polynesia (FR), French Southern and Antarctic Territories (FR), Greenland (DK), New Caledonia (FR), Saba (NL), Saint Barthélemy (FR), Sint Eustatius (NL), Sint Maarten (NL), St. Pierre and Miquelon (FR), Wallis and Futuna Islands (FR). –",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 11,
+                "quote": "countries associated to Horizon Europe30; Albania, Arab Republic of Egypt, Armenia, Bosnia and Herzegovina, Canada, Faroe Islands, Georgia, Iceland, Israel, Kosovo31, Moldova, Montenegro, New Zealand, North Macedonia, Norway, Republic of Korea, Serbia, Switzerland, Tunisia, Türkiye, Ukraine, United Kingdom 32 . Other third countries",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 12,
+                "quote": "the following low- and middle-income countries:33. Afghanistan, Algeria, Angola, Argentina, Azerbaijan, Bangladesh, Belarus, Belize, Benin, Bhutan, Bolivia, Botswana, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Central African Republic, Chad, Colombia, Comoros, Congo (Democratic Republic), Congo (Republic), Costa Rica, Côte d'Ivoire, Cuba, Djibouti, Dominica, Dominican Republic, Ecuador, Egypt (Arab Republic), El Salvador, Equatorial Guinea, Eritrea, Eswatini, Ethiopia, Fiji, Gabon, Gambia, Ghana, Grenada, Guatemala, Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Indonesia, Iran (Islamic Republic), Iraq, Jamaica, Jordan, Kazakhstan, Kenya, Kiribati, Korea (Democratic People's Republic), Kyrgyz Republic, Lao (People’s Democratic Republic), Lebanon, Lesotho, Liberia, Libya, Madagascar, Malawi, Malaysia, Maldives, Mali, Marshall Islands, Mauritania, Mauritius, Micronesia (Federated States), Mongolia, Morocco, Mozambique, Myanmar, Namibia, Nepal, Nicaragua, Niger, Nigeria, Niue, Pakistan, Palau, Palestine34, Papua New Guinea, Paraguay, Peru, Philippines, Rwanda, Samoa, São Tomé and Principe, Senegal, Sierra Leone, Solomon Islands, Somalia, South Africa, South Sudan, Sri Lanka, St. Lucia, St. Vincent and the Grenadines, Sudan, Suriname, Syrian Arab Republic, Tajikistan, Tanzania, Thailand, Timor-Leste, Togo, Tonga, Turkmenistan, Tuvalu, Uganda, Uzbekistan, Vanuatu, Venezuela (Bolivarian Republic), Vietnam, Yemen Republic, Zambia, Zimbabwe. Legal entities",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "china_established",
+            "criterion": "Not a legal entity established in China",
+            "status": "INDETERMINATE",
+            "justification": "Country of establishment not provided.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 190,
+                "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "russia_belarus",
+            "criterion": "Not established in Russia, Belarus or non-government controlled territories of Ukraine",
+            "status": "INDETERMINATE",
+            "justification": "Country of establishment not provided.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "legal entities established in Russia, Belarus, or in non-government controlled territories of Ukraine",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "such legal entities are not eligible to participate in any capacity",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "consortium",
+            "criterion": "Consortium of at least three independent legal entities from different countries",
+            "status": "INDETERMINATE",
+            "justification": "Countries of the consortium's independent beneficiaries not provided.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "the consortium includes, as beneficiaries, three legal entities independent from each other and each established in a different country as follows: – at least one independent legal entity established in a Member State; and – at least two other independent legal entities, each established in different Member States or Associated Countries.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "gender_equality_plan",
+            "criterion": "Gender equality plan (public bodies, research organisations, higher education establishments)",
+            "status": "INDETERMINATE",
+            "justification": "Organisation type or country not provided.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "copernicus_galileo",
+            "criterion": "If satellite data are used: use Copernicus and/or Galileo/EGNOS",
+            "status": "INDETERMINATE",
+            "justification": "Use of satellite data not declared.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "not_assessed": [
+          {
+            "id": "eligible_activities",
+            "criterion": "Proposal content corresponds to the topic description",
+            "status": "INDETERMINATE",
+            "justification": "Assessed by the granting authority on the proposal.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "Applications will only be considered eligible if their content corresponds, wholly or in part, to the topic description for which it is submitted.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "restrictive_measures",
+            "criterion": "Not subject to EU restrictive measures",
+            "status": "INDETERMINATE",
+            "justification": "Not checkable from the profile.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "Entities subject to EU restrictive measures under Article 29 of the Treaty on the European Union (TEU)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "capacity_exclusion",
+            "criterion": "Financial and operational capacity; exclusion criteria",
+            "status": "INDETERMINATE",
+            "justification": "Checked by the granting authority (General Annex C).",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 19,
+                "quote": "C — Financial and operational capacity and exclusion",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body.",
+        "disclaimer_fr": "Cette analyse est une pré-vérification indicative fondée sur les documents disponibles. Elle ne constitue pas une décision officielle d'éligibilité. Vérifiez les conditions auprès de l'organisme financeur."
+      }
+    },
+    {
+      "body": {
+        "country": "France",
+        "organisation_type": "higher_education",
+        "has_gender_equality_plan": true,
+        "uses_satellite_data": false,
+        "consortium_countries": [
+          "France",
+          "Germany",
+          "Spain"
+        ]
+      },
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "SATISFIED",
+        "summary": "Every applicable assessed condition is satisfied by the declared profile. This does not establish eligibility: see the conditions not assessed. 1 condition(s) do not apply to this profile (NOT_APPLICABLE, not counted as satisfied).",
+        "criteria": [
+          {
+            "id": "funding_country",
+            "criterion": "Established in a country eligible for funding",
+            "status": "SATISFIED",
+            "justification": "France is listed as a Member State.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 11,
+                "quote": "the Member States of the European Union, including their outermost regions: Austria, Belgium, Bulgaria, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain, Sweden. –",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "china_established",
+            "criterion": "Not a legal entity established in China",
+            "status": "SATISFIED",
+            "justification": "Established in France, not in China.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 190,
+                "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "russia_belarus",
+            "criterion": "Not established in Russia, Belarus or non-government controlled territories of Ukraine",
+            "status": "SATISFIED",
+            "justification": "Established in France.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "legal entities established in Russia, Belarus, or in non-government controlled territories of Ukraine",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "such legal entities are not eligible to participate in any capacity",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "consortium",
+            "criterion": "Consortium of at least three independent legal entities from different countries",
+            "status": "SATISFIED",
+            "justification": "3 different countries among Member States and Associated Countries, 3 of them Member State(s); independence of the entities is as declared.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "the consortium includes, as beneficiaries, three legal entities independent from each other and each established in a different country as follows: – at least one independent legal entity established in a Member State; and – at least two other independent legal entities, each established in different Member States or Associated Countries.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "gender_equality_plan",
+            "criterion": "Gender equality plan (public bodies, research organisations, higher education establishments)",
+            "status": "SATISFIED",
+            "justification": "Declared: a gender equality plan meeting the minimum requirements is in place.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "copernicus_galileo",
+            "criterion": "If satellite data are used: use Copernicus and/or Galileo/EGNOS",
+            "status": "NOT_APPLICABLE",
+            "justification": "Not applicable: the project does not use satellite data.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "not_assessed": [
+          {
+            "id": "eligible_activities",
+            "criterion": "Proposal content corresponds to the topic description",
+            "status": "INDETERMINATE",
+            "justification": "Assessed by the granting authority on the proposal.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "Applications will only be considered eligible if their content corresponds, wholly or in part, to the topic description for which it is submitted.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "restrictive_measures",
+            "criterion": "Not subject to EU restrictive measures",
+            "status": "INDETERMINATE",
+            "justification": "Not checkable from the profile.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "Entities subject to EU restrictive measures under Article 29 of the Treaty on the European Union (TEU)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "capacity_exclusion",
+            "criterion": "Financial and operational capacity; exclusion criteria",
+            "status": "INDETERMINATE",
+            "justification": "Checked by the granting authority (General Annex C).",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 19,
+                "quote": "C — Financial and operational capacity and exclusion",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body.",
+        "disclaimer_fr": "Cette analyse est une pré-vérification indicative fondée sur les documents disponibles. Elle ne constitue pas une décision officielle d'éligibilité. Vérifiez les conditions auprès de l'organisme financeur."
+      }
+    },
+    {
+      "body": {
+        "country": "Russia",
+        "organisation_type": "private_for_profit"
+      },
+      "status": 200,
+      "response": {
+        "topic_id": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "NOT_SATISFIED",
+        "summary": "1 documented condition(s) are not met by this profile. 1 condition(s) do not apply to this profile (NOT_APPLICABLE, not counted as satisfied).",
+        "criteria": [
+          {
+            "id": "funding_country",
+            "criterion": "Established in a country eligible for funding",
+            "status": "INDETERMINATE",
+            "justification": "Russia is not in the listed countries: funding only if the topic conditions provide for it or the granting authority considers the participation essential; otherwise participation as an associated partner (without funding) is possible.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 12,
+                "quote": "Legal entities which are established in countries not listed above will be eligible for funding if provided for in the specific call/topic conditions, or if their participation is considered essential for implementing the action by the granting authority.",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 12,
+                "quote": "Entities not eligible for funding (and therefore not able to participate as beneficiaries) may participate as associated partners",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "china_established",
+            "criterion": "Not a legal entity established in China",
+            "status": "SATISFIED",
+            "justification": "Established in Russia, not in China.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 190,
+                "quote": "Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "russia_belarus",
+            "criterion": "Not established in Russia, Belarus or non-government controlled territories of Ukraine",
+            "status": "NOT_SATISFIED",
+            "justification": "Legal entities established in Russia are not eligible to participate in any capacity (exceptions only case by case).",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "legal entities established in Russia, Belarus, or in non-government controlled territories of Ukraine",
+                "verified": true
+              },
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "such legal entities are not eligible to participate in any capacity",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "consortium",
+            "criterion": "Consortium of at least three independent legal entities from different countries",
+            "status": "INDETERMINATE",
+            "justification": "Countries of the consortium's independent beneficiaries not provided.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "the consortium includes, as beneficiaries, three legal entities independent from each other and each established in a different country as follows: – at least one independent legal entity established in a Member State; and – at least two other independent legal entities, each established in different Member States or Associated Countries.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "gender_equality_plan",
+            "criterion": "Gender equality plan (public bodies, research organisations, higher education establishments)",
+            "status": "NOT_APPLICABLE",
+            "justification": "Not applicable: the requirement concerns legal entities from Member States and Associated Countries.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 17,
+                "quote": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "copernicus_galileo",
+            "criterion": "If satellite data are used: use Copernicus and/or Galileo/EGNOS",
+            "status": "INDETERMINATE",
+            "justification": "Use of satellite data not declared.",
+            "evidence": [
+              {
+                "document": "cluster5.pdf",
+                "page": 191,
+                "quote": "The conditions are described in General Annex B. The following exceptions apply: If projects use satellite-based earth observation, positioning, navigation and/or related timing data and services, beneficiaries must make use of Copernicus and/or Galileo/EGNOS (other data and services may additionally be used). The Joint Research Centre (JRC) may participate as member of the consortium selected for funding as a beneficiary with zero funding, or as an associated partner. The JRC will not participate in the preparation and submission of the proposal - see General Annex B.",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "not_assessed": [
+          {
+            "id": "eligible_activities",
+            "criterion": "Proposal content corresponds to the topic description",
+            "status": "INDETERMINATE",
+            "justification": "Assessed by the granting authority on the proposal.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 13,
+                "quote": "Applications will only be considered eligible if their content corresponds, wholly or in part, to the topic description for which it is submitted.",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "restrictive_measures",
+            "criterion": "Not subject to EU restrictive measures",
+            "status": "INDETERMINATE",
+            "justification": "Not checkable from the profile.",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 10,
+                "quote": "Entities subject to EU restrictive measures under Article 29 of the Treaty on the European Union (TEU)",
+                "verified": true
+              }
+            ]
+          },
+          {
+            "id": "capacity_exclusion",
+            "criterion": "Financial and operational capacity; exclusion criteria",
+            "status": "INDETERMINATE",
+            "justification": "Checked by the granting authority (General Annex C).",
+            "evidence": [
+              {
+                "document": "general_annexes.pdf",
+                "page": 19,
+                "quote": "C — Financial and operational capacity and exclusion",
+                "verified": true
+              }
+            ]
+          }
+        ],
+        "disclaimer": "This analysis is an indicative pre-check based on the available documents. It is not an official eligibility decision. Check the conditions with the funding body.",
+        "disclaimer_fr": "Cette analyse est une pré-vérification indicative fondée sur les documents disponibles. Elle ne constitue pas une décision officielle d'éligibilité. Vérifiez les conditions auprès de l'organisme financeur."
+      }
+    }
+  ],
+  "/api/calls/NO-SUCH-TOPIC": [
+    {
+      "body": null,
+      "status": 404,
+      "response": {
+        "detail": "Unknown topic in catalog: NO-SUCH-TOPIC"
+      }
+    }
+  ],
+  "/api/ask": [
+    {
+      "body": {
+        "question": " "
+      },
+      "status": 422,
+      "response": {
+        "detail": "Question must not be empty."
+      }
+    },
+    {
+      "body": {
+        "question": "What is the deadline of topic HORIZON-CL5-2026-09-D4-01?"
+      },
+      "status": 503,
+      "response": {
+        "detail": "GROQ_API_KEY is required for --ask; the demo without --ask needs no key."
+      }
+    }
+  ]
+}

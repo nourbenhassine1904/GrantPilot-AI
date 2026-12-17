@@ -26,6 +26,26 @@ def reciprocal_rank(ranked: list[str], relevant: list[set[str]]) -> float:
     return next((1 / rank for rank, cid in enumerate(ranked, start=1) if cid in wanted), 0.0)
 
 
+def precision_at_k(ranked: list[str], relevant: list[set[str]], k: int) -> float:
+    """Share of the top k chunks that contain any evidence (k is the denominator even if fewer were returned).
+
+    With one or two relevant chunks per question the maximum is often 0.2-0.4, not 1.
+    """
+    if not relevant:
+        raise ValueError("Precision is undefined for a question without relevant chunks.")
+    wanted = set().union(*relevant)
+    return sum(1 for cid in ranked[:k] if cid in wanted) / k
+
+
+def percentile(values: list[float], q: float) -> float | None:
+    """Nearest-rank percentile (q in 0-100) of the observed values."""
+    if not values:
+        return None
+    ordered = sorted(values)
+    rank = max(1, -(-len(ordered) * q // 100))  # ceil(n * q / 100)
+    return ordered[int(rank) - 1]
+
+
 def mean(values: list[float]) -> float | None:
     return round(sum(values) / len(values), 4) if values else None
 

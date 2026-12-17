@@ -1,0 +1,1965 @@
+{
+  "meta": {
+    "dataset": "eval\\heldout_questions.jsonl",
+    "dataset_sha256": "5908f347cb22eb73",
+    "collection": "grantpilot_minilm_final_v1",
+    "indexed_chunks": 1450,
+    "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+    "top_k": 5,
+    "mode": "bm25",
+    "run_at": "2026-12-17T14:53:03+00:00",
+    "abstention_curve": [
+      {
+        "threshold": 0.25,
+        "unanswerable_filtered": 0.0,
+        "answerable_lost": 0.0
+      },
+      {
+        "threshold": 0.35,
+        "unanswerable_filtered": 0.0,
+        "answerable_lost": 0.0
+      },
+      {
+        "threshold": 0.45,
+        "unanswerable_filtered": 0.2,
+        "answerable_lost": 0.0
+      },
+      {
+        "threshold": 0.5,
+        "unanswerable_filtered": 0.4,
+        "answerable_lost": 0.0
+      },
+      {
+        "threshold": 0.55,
+        "unanswerable_filtered": 0.8,
+        "answerable_lost": 0.0312
+      },
+      {
+        "threshold": 0.6,
+        "unanswerable_filtered": 0.8,
+        "answerable_lost": 0.2188
+      },
+      {
+        "threshold": 0.65,
+        "unanswerable_filtered": 1.0,
+        "answerable_lost": 0.5
+      }
+    ]
+  },
+  "summary": {
+    "overall": {
+      "questions": 37,
+      "answerable": 32,
+      "recall@1": 0.5,
+      "recall@3": 0.75,
+      "recall@5": 0.8906,
+      "mrr": 0.6557,
+      "page_recall@1": 0.5,
+      "page_recall@3": 0.75,
+      "page_recall@5": 0.9219
+    },
+    "by_type": {
+      "general": {
+        "questions": 12,
+        "answerable": 12,
+        "recall@1": 0.75,
+        "recall@3": 0.8333,
+        "recall@5": 0.9167,
+        "mrr": 0.8083,
+        "page_recall@1": 0.75,
+        "page_recall@3": 0.8333,
+        "page_recall@5": 0.9167
+      },
+      "eligibility": {
+        "questions": 4,
+        "answerable": 4,
+        "recall@1": 0.5,
+        "recall@3": 0.5,
+        "recall@5": 0.75,
+        "mrr": 0.5625,
+        "page_recall@1": 0.5,
+        "page_recall@3": 0.5,
+        "page_recall@5": 1.0
+      },
+      "dates_budgets": {
+        "questions": 4,
+        "answerable": 4,
+        "recall@1": 0.25,
+        "recall@3": 0.75,
+        "recall@5": 1.0,
+        "mrr": 0.5083,
+        "page_recall@1": 0.25,
+        "page_recall@3": 0.75,
+        "page_recall@5": 1.0
+      },
+      "technical": {
+        "questions": 9,
+        "answerable": 9,
+        "recall@1": 0.3333,
+        "recall@3": 0.8889,
+        "recall@5": 1.0,
+        "mrr": 0.6389,
+        "page_recall@1": 0.3333,
+        "page_recall@3": 0.8889,
+        "page_recall@5": 1.0
+      },
+      "multi_passage": {
+        "questions": 3,
+        "answerable": 3,
+        "recall@1": 0.3333,
+        "recall@3": 0.3333,
+        "recall@5": 0.5,
+        "mrr": 0.4167,
+        "page_recall@1": 0.3333,
+        "page_recall@3": 0.3333,
+        "page_recall@5": 0.5
+      }
+    },
+    "unanswerable": {
+      "questions": 5,
+      "abstention_rate_at_threshold": 0.0,
+      "mean_top_score": 0.5294,
+      "answerable_mean_top_score": 0.6629
+    },
+    "extended": {
+      "overall": {
+        "answerable": 32,
+        "recall@1": 0.5,
+        "recall@3": 0.75,
+        "recall@5": 0.8906,
+        "precision@5": 0.1938,
+        "mrr": 0.6557
+      },
+      "by_topic": {
+        "(no catalog topic)": {
+          "answerable": 32,
+          "recall@1": 0.5,
+          "recall@3": 0.75,
+          "recall@5": 0.8906,
+          "precision@5": 0.1938,
+          "mrr": 0.6557
+        }
+      },
+      "latency_ms": {
+        "first": 4.92,
+        "following_mean": 7.8125,
+        "following_p50": 7.83,
+        "following_p95": 11.41,
+        "following_max": 11.51,
+        "n": 37
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "hld-01",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 21.8047,
+      "retrieved": [
+        {
+          "chunk_id": "8a54f028-0317-539d-ab6b-f4ba21ac5861",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 21.8047
+        },
+        {
+          "chunk_id": "bc8fabf1-6f0a-56ca-bbb0-56418582c1c7",
+          "source": "cluster5.pdf",
+          "page": 90,
+          "score": 20.6911
+        },
+        {
+          "chunk_id": "96d54c69-7ed3-516a-a8bc-0c79bdde2933",
+          "source": "cluster5.pdf",
+          "page": 3,
+          "score": 18.907
+        },
+        {
+          "chunk_id": "4ec72d8c-2b12-51d5-a65f-2e61956a2fec",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 18.6281
+        },
+        {
+          "chunk_id": "99072b71-0dce-54e4-b525-bf41669e0a6e",
+          "source": "cluster5.pdf",
+          "page": 93,
+          "score": 17.4753
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.4,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 4.92,
+      "topics": [],
+      "top_cosine": 0.7043
+    },
+    {
+      "id": "hld-02",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 18.907,
+      "retrieved": [
+        {
+          "chunk_id": "96d54c69-7ed3-516a-a8bc-0c79bdde2933",
+          "source": "cluster5.pdf",
+          "page": 3,
+          "score": 18.907
+        },
+        {
+          "chunk_id": "8a54f028-0317-539d-ab6b-f4ba21ac5861",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 18.892
+        },
+        {
+          "chunk_id": "bc8fabf1-6f0a-56ca-bbb0-56418582c1c7",
+          "source": "cluster5.pdf",
+          "page": 90,
+          "score": 16.6114
+        },
+        {
+          "chunk_id": "1196aeb2-9086-5406-8f5f-d734c1d43d8b",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 15.5255
+        },
+        {
+          "chunk_id": "89f9b477-7320-5523-aab1-045d4d47615e",
+          "source": "cluster5.pdf",
+          "page": 93,
+          "score": 15.0054
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 7.31,
+      "topics": [],
+      "top_cosine": 0.6412
+    },
+    {
+      "id": "hld-03",
+      "type": "eligibility",
+      "answerable": true,
+      "top_score": 20.2377,
+      "retrieved": [
+        {
+          "chunk_id": "a77bbb82-b67d-5bc3-9580-6f8fd8290735",
+          "source": "cluster5.pdf",
+          "page": 93,
+          "score": 20.2377
+        },
+        {
+          "chunk_id": "ad6882cf-ae66-56c1-81b1-308ca770cf1e",
+          "source": "cluster5.pdf",
+          "page": 90,
+          "score": 19.4292
+        },
+        {
+          "chunk_id": "96d54c69-7ed3-516a-a8bc-0c79bdde2933",
+          "source": "cluster5.pdf",
+          "page": 3,
+          "score": 18.907
+        },
+        {
+          "chunk_id": "8a54f028-0317-539d-ab6b-f4ba21ac5861",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 18.1465
+        },
+        {
+          "chunk_id": "bc8fabf1-6f0a-56ca-bbb0-56418582c1c7",
+          "source": "cluster5.pdf",
+          "page": 90,
+          "score": 16.6114
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.25,
+      "first_relevant_rank": 4,
+      "latency_ms": 8.46,
+      "topics": [],
+      "top_cosine": 0.6398
+    },
+    {
+      "id": "hld-04",
+      "type": "dates_budgets",
+      "answerable": true,
+      "top_score": 18.7677,
+      "retrieved": [
+        {
+          "chunk_id": "dd88f389-6224-54e2-b401-c7eebeda2954",
+          "source": "cluster5.pdf",
+          "page": 129,
+          "score": 18.7677
+        },
+        {
+          "chunk_id": "3217ddef-69f8-53a2-9309-dff1c5a09d48",
+          "source": "cluster5.pdf",
+          "page": 143,
+          "score": 17.7815
+        },
+        {
+          "chunk_id": "bfda9fb2-8fa8-51ab-8c96-e56c48efb7b4",
+          "source": "cluster5.pdf",
+          "page": 128,
+          "score": 17.7442
+        },
+        {
+          "chunk_id": "9de71d0c-bff5-5178-ae36-0f8f04b8f088",
+          "source": "cluster5.pdf",
+          "page": 174,
+          "score": 17.303
+        },
+        {
+          "chunk_id": "52e0417d-ecd4-5090-94d7-45fdb9be61c0",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 17.2497
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.3333333333333333,
+      "first_relevant_rank": 3,
+      "latency_ms": 8.17,
+      "topics": [],
+      "top_cosine": 0.7686
+    },
+    {
+      "id": "hld-05",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 18.2644,
+      "retrieved": [
+        {
+          "chunk_id": "4389fc1d-2ed6-5364-ae95-2926de7390a7",
+          "source": "cluster5.pdf",
+          "page": 128,
+          "score": 18.2644
+        },
+        {
+          "chunk_id": "bfda9fb2-8fa8-51ab-8c96-e56c48efb7b4",
+          "source": "cluster5.pdf",
+          "page": 128,
+          "score": 17.3981
+        },
+        {
+          "chunk_id": "52e0417d-ecd4-5090-94d7-45fdb9be61c0",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 17.2497
+        },
+        {
+          "chunk_id": "d1dc7ca4-0483-5ed2-8ff3-685e8b32f38a",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 16.699
+        },
+        {
+          "chunk_id": "df5c8799-172a-504b-838a-2a6d41b8d28b",
+          "source": "cluster5.pdf",
+          "page": 127,
+          "score": 16.1346
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.4,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 8.81,
+      "topics": [],
+      "top_cosine": 0.7062
+    },
+    {
+      "id": "hld-06",
+      "type": "eligibility",
+      "answerable": true,
+      "top_score": 35.8396,
+      "retrieved": [
+        {
+          "chunk_id": "52e0417d-ecd4-5090-94d7-45fdb9be61c0",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 35.8396
+        },
+        {
+          "chunk_id": "d1dc7ca4-0483-5ed2-8ff3-685e8b32f38a",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 33.5031
+        },
+        {
+          "chunk_id": "1b04b271-96e6-565e-86d7-93961a2b6a22",
+          "source": "cluster5.pdf",
+          "page": 129,
+          "score": 29.4946
+        },
+        {
+          "chunk_id": "bec5f07c-9d15-59c6-8491-ef9ed0f174ea",
+          "source": "cluster5.pdf",
+          "page": 128,
+          "score": 28.4457
+        },
+        {
+          "chunk_id": "df5c8799-172a-504b-838a-2a6d41b8d28b",
+          "source": "cluster5.pdf",
+          "page": 127,
+          "score": 26.9954
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 0.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.0,
+      "rr": 0.0,
+      "first_relevant_rank": null,
+      "latency_ms": 10.41,
+      "topics": [],
+      "top_cosine": 0.5918
+    },
+    {
+      "id": "hld-07",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 20.2984,
+      "retrieved": [
+        {
+          "chunk_id": "e8062c40-68ff-535a-9c62-dd89706fe5e5",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 20.2984
+        },
+        {
+          "chunk_id": "3010e5c0-a1f6-561e-9b69-7da1ee520f4f",
+          "source": "cluster5.pdf",
+          "page": 168,
+          "score": 19.8179
+        },
+        {
+          "chunk_id": "78c0a11a-b669-5899-8aaa-b0192baf8276",
+          "source": "cluster5.pdf",
+          "page": 167,
+          "score": 19.7305
+        },
+        {
+          "chunk_id": "37de24a7-c14d-5340-9cb1-1965b31ee7f8",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 18.7767
+        },
+        {
+          "chunk_id": "03f11d32-445b-52c4-a1fc-774b348684dc",
+          "source": "cluster5.pdf",
+          "page": 168,
+          "score": 15.7586
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 8.1,
+      "topics": [],
+      "top_cosine": 0.688
+    },
+    {
+      "id": "hld-08",
+      "type": "dates_budgets",
+      "answerable": true,
+      "top_score": 20.2984,
+      "retrieved": [
+        {
+          "chunk_id": "e8062c40-68ff-535a-9c62-dd89706fe5e5",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 20.2984
+        },
+        {
+          "chunk_id": "37de24a7-c14d-5340-9cb1-1965b31ee7f8",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 18.7767
+        },
+        {
+          "chunk_id": "78c0a11a-b669-5899-8aaa-b0192baf8276",
+          "source": "cluster5.pdf",
+          "page": 167,
+          "score": 18.4434
+        },
+        {
+          "chunk_id": "c04c16f9-c248-576a-b086-1f63a059af2e",
+          "source": "cluster5.pdf",
+          "page": 23,
+          "score": 17.7926
+        },
+        {
+          "chunk_id": "3010e5c0-a1f6-561e-9b69-7da1ee520f4f",
+          "source": "cluster5.pdf",
+          "page": 168,
+          "score": 16.2018
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.2,
+      "first_relevant_rank": 5,
+      "latency_ms": 7.83,
+      "topics": [],
+      "top_cosine": 0.6781
+    },
+    {
+      "id": "hld-09",
+      "type": "general",
+      "answerable": true,
+      "top_score": 32.717,
+      "retrieved": [
+        {
+          "chunk_id": "7b0ae2c4-0c23-53cf-b356-3ff4dff5b894",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 32.717
+        },
+        {
+          "chunk_id": "dcb831c0-9aee-57af-9a60-e2e4fe9a71b9",
+          "source": "cluster5.pdf",
+          "page": 135,
+          "score": 28.818
+        },
+        {
+          "chunk_id": "6e116289-21be-5ad7-9ae4-2adffc7fe77e",
+          "source": "cluster5.pdf",
+          "page": 134,
+          "score": 26.781
+        },
+        {
+          "chunk_id": "9e62f190-f1be-5c88-ae30-ac1df91c7640",
+          "source": "cluster5.pdf",
+          "page": 39,
+          "score": 26.0585
+        },
+        {
+          "chunk_id": "542b411c-40cb-5570-a4fc-036b58d3dc1c",
+          "source": "cluster5.pdf",
+          "page": 135,
+          "score": 25.4869
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 0.0,
+      "page_recall@5": 0.0,
+      "precision@5": 0.0,
+      "rr": 0.0,
+      "first_relevant_rank": null,
+      "latency_ms": 11.51,
+      "topics": [],
+      "top_cosine": 0.6844
+    },
+    {
+      "id": "hld-10",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 28.7408,
+      "retrieved": [
+        {
+          "chunk_id": "f2cddda0-b4ea-5831-bebe-d3ae45087430",
+          "source": "cluster5.pdf",
+          "page": 136,
+          "score": 28.7408
+        },
+        {
+          "chunk_id": "f578d404-a772-58e0-aac4-9977104c4a88",
+          "source": "cluster5.pdf",
+          "page": 137,
+          "score": 24.396
+        },
+        {
+          "chunk_id": "df2d6411-8785-5995-a993-fae8db78f019",
+          "source": "cluster5.pdf",
+          "page": 133,
+          "score": 24.2667
+        },
+        {
+          "chunk_id": "c469bff9-a258-5404-9c65-bcb330e84989",
+          "source": "cluster5.pdf",
+          "page": 137,
+          "score": 22.1927
+        },
+        {
+          "chunk_id": "9483ff0a-eaac-5568-878d-fa3c9e17ad22",
+          "source": "cluster5.pdf",
+          "page": 136,
+          "score": 19.2277
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 10.32,
+      "topics": [],
+      "top_cosine": 0.6845
+    },
+    {
+      "id": "hld-11",
+      "type": "general",
+      "answerable": true,
+      "top_score": 31.0755,
+      "retrieved": [
+        {
+          "chunk_id": "940a8df9-36a0-5fd3-9a14-90dfcef7a91f",
+          "source": "cluster5.pdf",
+          "page": 163,
+          "score": 31.0755
+        },
+        {
+          "chunk_id": "3e249a50-b555-5f5c-9eb8-725300ce040f",
+          "source": "general_annexes.pdf",
+          "page": 34,
+          "score": 29.2993
+        },
+        {
+          "chunk_id": "0b047df0-3c1a-57e4-92e7-929fa38105be",
+          "source": "cluster5.pdf",
+          "page": 153,
+          "score": 28.3016
+        },
+        {
+          "chunk_id": "0d2ce19d-6c65-54be-9f62-858deeed4400",
+          "source": "cluster5.pdf",
+          "page": 151,
+          "score": 27.8276
+        },
+        {
+          "chunk_id": "c8338370-fd28-5abd-bb10-783208f582e4",
+          "source": "cluster5.pdf",
+          "page": 172,
+          "score": 27.483
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 10.32,
+      "topics": [],
+      "top_cosine": 0.7133
+    },
+    {
+      "id": "hld-12",
+      "type": "general",
+      "answerable": true,
+      "top_score": 20.1116,
+      "retrieved": [
+        {
+          "chunk_id": "7bace372-60a9-5e72-b2f1-391138ba0db1",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 20.1116
+        },
+        {
+          "chunk_id": "940a8df9-36a0-5fd3-9a14-90dfcef7a91f",
+          "source": "cluster5.pdf",
+          "page": 163,
+          "score": 19.3832
+        },
+        {
+          "chunk_id": "ec5418d7-6851-5536-b0f1-015f27296daf",
+          "source": "cluster5.pdf",
+          "page": 163,
+          "score": 18.5504
+        },
+        {
+          "chunk_id": "f9f7e8c3-a1f4-54a4-8eaa-4060793f1739",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 18.4699
+        },
+        {
+          "chunk_id": "85858aa1-6d26-5ebf-ba75-82ebfee70e30",
+          "source": "cluster5.pdf",
+          "page": 162,
+          "score": 16.9043
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 9.26,
+      "topics": [],
+      "top_cosine": 0.5894
+    },
+    {
+      "id": "hld-13",
+      "type": "dates_budgets",
+      "answerable": true,
+      "top_score": 27.7755,
+      "retrieved": [
+        {
+          "chunk_id": "180ef0cf-9789-59a3-b3ec-e0bb74b66939",
+          "source": "cluster5.pdf",
+          "page": 207,
+          "score": 27.7755
+        },
+        {
+          "chunk_id": "fc1212d7-b055-5b51-a29e-65b481dafeb6",
+          "source": "cluster5.pdf",
+          "page": 205,
+          "score": 25.9903
+        },
+        {
+          "chunk_id": "e238397c-3b6d-5f4c-8184-d264ea5660bc",
+          "source": "cluster5.pdf",
+          "page": 206,
+          "score": 22.4937
+        },
+        {
+          "chunk_id": "7096b856-1275-5366-8df0-659c6ce14e04",
+          "source": "cluster5.pdf",
+          "page": 6,
+          "score": 21.709
+        },
+        {
+          "chunk_id": "b27fa1ec-fc2a-52f3-b812-b3e450f67442",
+          "source": "cluster5.pdf",
+          "page": 205,
+          "score": 21.5774
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 8.05,
+      "topics": [],
+      "top_cosine": 0.7521
+    },
+    {
+      "id": "hld-14",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 52.7729,
+      "retrieved": [
+        {
+          "chunk_id": "d6d7c3f7-7788-54a4-87ba-ce6ee69c575f",
+          "source": "cluster5.pdf",
+          "page": 7,
+          "score": 52.7729
+        },
+        {
+          "chunk_id": "6cb5ff66-c814-5e75-b155-16955ebf41fd",
+          "source": "cluster5.pdf",
+          "page": 34,
+          "score": 41.1993
+        },
+        {
+          "chunk_id": "0cb73c3b-98e1-5f34-b237-f3f70cbbe94c",
+          "source": "cluster5.pdf",
+          "page": 268,
+          "score": 37.0628
+        },
+        {
+          "chunk_id": "113607a2-5cdd-5210-9dd0-92c70af2b726",
+          "source": "cluster5.pdf",
+          "page": 269,
+          "score": 35.1266
+        },
+        {
+          "chunk_id": "631aae1a-b85f-5549-922a-32ffc7eded39",
+          "source": "cluster5.pdf",
+          "page": 269,
+          "score": 32.8356
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.25,
+      "first_relevant_rank": 4,
+      "latency_ms": 11.41,
+      "topics": [],
+      "top_cosine": 0.5894
+    },
+    {
+      "id": "hld-15",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 30.3707,
+      "retrieved": [
+        {
+          "chunk_id": "113607a2-5cdd-5210-9dd0-92c70af2b726",
+          "source": "cluster5.pdf",
+          "page": 269,
+          "score": 30.3707
+        },
+        {
+          "chunk_id": "d6d7c3f7-7788-54a4-87ba-ce6ee69c575f",
+          "source": "cluster5.pdf",
+          "page": 7,
+          "score": 17.7029
+        },
+        {
+          "chunk_id": "35320db2-cbbe-5578-9a9f-62effdf539df",
+          "source": "cluster5.pdf",
+          "page": 253,
+          "score": 13.9219
+        },
+        {
+          "chunk_id": "6cb5ff66-c814-5e75-b155-16955ebf41fd",
+          "source": "cluster5.pdf",
+          "page": 34,
+          "score": 13.7092
+        },
+        {
+          "chunk_id": "78b4178a-3b39-5704-a462-7daf00406ca8",
+          "source": "cluster5.pdf",
+          "page": 269,
+          "score": 12.0881
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 6.0,
+      "topics": [],
+      "top_cosine": 0.6033
+    },
+    {
+      "id": "hld-16",
+      "type": "general",
+      "answerable": true,
+      "top_score": 23.0142,
+      "retrieved": [
+        {
+          "chunk_id": "b39ec887-4019-5425-8e39-1b659ae1bd95",
+          "source": "cluster5.pdf",
+          "page": 6,
+          "score": 23.0142
+        },
+        {
+          "chunk_id": "8910e67d-6021-5549-82af-2c158ee8cb9c",
+          "source": "cluster5.pdf",
+          "page": 203,
+          "score": 22.5489
+        },
+        {
+          "chunk_id": "600c938d-cfab-5682-a770-a78e358fd05c",
+          "source": "cluster5.pdf",
+          "page": 6,
+          "score": 19.445
+        },
+        {
+          "chunk_id": "3c968652-8f1d-5ae4-b221-501cc7fd1b50",
+          "source": "cluster5.pdf",
+          "page": 45,
+          "score": 19.3169
+        },
+        {
+          "chunk_id": "fc1212d7-b055-5b51-a29e-65b481dafeb6",
+          "source": "cluster5.pdf",
+          "page": 205,
+          "score": 18.1826
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.2,
+      "first_relevant_rank": 5,
+      "latency_ms": 8.96,
+      "topics": [],
+      "top_cosine": 0.7025
+    },
+    {
+      "id": "hld-17",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 31.9013,
+      "retrieved": [
+        {
+          "chunk_id": "f9b0dd13-8310-5453-b574-ef42231db71a",
+          "source": "cluster5.pdf",
+          "page": 204,
+          "score": 31.9013
+        },
+        {
+          "chunk_id": "fc1212d7-b055-5b51-a29e-65b481dafeb6",
+          "source": "cluster5.pdf",
+          "page": 205,
+          "score": 29.6855
+        },
+        {
+          "chunk_id": "4bec5b56-d571-5eac-9103-114aa180fac5",
+          "source": "cluster5.pdf",
+          "page": 204,
+          "score": 26.0468
+        },
+        {
+          "chunk_id": "b39ec887-4019-5425-8e39-1b659ae1bd95",
+          "source": "cluster5.pdf",
+          "page": 6,
+          "score": 24.889
+        },
+        {
+          "chunk_id": "600c938d-cfab-5682-a770-a78e358fd05c",
+          "source": "cluster5.pdf",
+          "page": 6,
+          "score": 23.8407
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 9.3,
+      "topics": [],
+      "top_cosine": 0.6337
+    },
+    {
+      "id": "hld-18",
+      "type": "general",
+      "answerable": true,
+      "top_score": 22.4652,
+      "retrieved": [
+        {
+          "chunk_id": "81a8a316-9f88-5023-98a6-520284de4c5e",
+          "source": "cluster5.pdf",
+          "page": 16,
+          "score": 22.4652
+        },
+        {
+          "chunk_id": "e6d6c944-5e35-5878-aec7-565d501691ac",
+          "source": "cluster5.pdf",
+          "page": 345,
+          "score": 14.69
+        },
+        {
+          "chunk_id": "06bf7efe-42b0-5f38-b2f8-6e260ae91131",
+          "source": "cluster5.pdf",
+          "page": 11,
+          "score": 14.5342
+        },
+        {
+          "chunk_id": "fb419c63-8293-52b8-b43f-c252642ce976",
+          "source": "cluster5.pdf",
+          "page": 8,
+          "score": 14.4806
+        },
+        {
+          "chunk_id": "299310d3-25c8-52aa-98ac-fe45e8482617",
+          "source": "cluster5.pdf",
+          "page": 318,
+          "score": 14.1632
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 7.58,
+      "topics": [],
+      "top_cosine": 0.6225
+    },
+    {
+      "id": "hld-19",
+      "type": "general",
+      "answerable": true,
+      "top_score": 26.6531,
+      "retrieved": [
+        {
+          "chunk_id": "264cc231-860e-54a5-87f5-935470818ce7",
+          "source": "cluster5.pdf",
+          "page": 16,
+          "score": 26.6531
+        },
+        {
+          "chunk_id": "330f43a0-be12-53c8-9a87-e0b7493d2147",
+          "source": "cluster5.pdf",
+          "page": 14,
+          "score": 23.2711
+        },
+        {
+          "chunk_id": "c43b9646-d712-5dd8-a772-71ad1a971035",
+          "source": "cluster5.pdf",
+          "page": 16,
+          "score": 18.4615
+        },
+        {
+          "chunk_id": "f8ee282c-919b-5b43-916e-69c49fae527f",
+          "source": "cluster5.pdf",
+          "page": 17,
+          "score": 16.0608
+        },
+        {
+          "chunk_id": "bb089257-a675-5ad0-89e3-873a7f76f812",
+          "source": "cluster5.pdf",
+          "page": 17,
+          "score": 15.8166
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 5.74,
+      "topics": [],
+      "top_cosine": 0.7828
+    },
+    {
+      "id": "hld-20",
+      "type": "dates_budgets",
+      "answerable": true,
+      "top_score": 22.4883,
+      "retrieved": [
+        {
+          "chunk_id": "c85b62bd-398c-5ba5-8180-928bf39befc3",
+          "source": "cluster5.pdf",
+          "page": 44,
+          "score": 22.4883
+        },
+        {
+          "chunk_id": "00927852-95e9-5025-8e20-3974048b70ce",
+          "source": "cluster5.pdf",
+          "page": 25,
+          "score": 18.8151
+        },
+        {
+          "chunk_id": "05113b06-5902-5a79-9775-0e639b831bbb",
+          "source": "cluster5.pdf",
+          "page": 28,
+          "score": 17.2722
+        },
+        {
+          "chunk_id": "007f36d0-40f0-52e4-a2a4-1ad64b09e761",
+          "source": "cluster5.pdf",
+          "page": 46,
+          "score": 16.6565
+        },
+        {
+          "chunk_id": "36465eca-4e67-5167-b857-a19528d0930c",
+          "source": "cluster5.pdf",
+          "page": 37,
+          "score": 16.6565
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 6.39,
+      "topics": [],
+      "top_cosine": 0.5484
+    },
+    {
+      "id": "hld-21",
+      "type": "general",
+      "answerable": true,
+      "top_score": 23.3749,
+      "retrieved": [
+        {
+          "chunk_id": "bff9d389-0dfa-5d61-a3a2-c82efd33fa77",
+          "source": "cluster5.pdf",
+          "page": 277,
+          "score": 23.3749
+        },
+        {
+          "chunk_id": "80e99fc3-038f-597f-b543-f0d594cd916a",
+          "source": "cluster5.pdf",
+          "page": 298,
+          "score": 19.071
+        },
+        {
+          "chunk_id": "0de04b81-dfe3-5b67-bd33-32540564449b",
+          "source": "cluster5.pdf",
+          "page": 7,
+          "score": 18.6867
+        },
+        {
+          "chunk_id": "ae3f13ba-67a9-57b3-8f81-c9d1181752fa",
+          "source": "cluster5.pdf",
+          "page": 110,
+          "score": 18.3413
+        },
+        {
+          "chunk_id": "0d055530-d33b-54d4-a57e-0c11dfe39b97",
+          "source": "cluster5.pdf",
+          "page": 295,
+          "score": 18.3385
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 9.62,
+      "topics": [],
+      "top_cosine": 0.712
+    },
+    {
+      "id": "hld-22",
+      "type": "eligibility",
+      "answerable": true,
+      "top_score": 38.121,
+      "retrieved": [
+        {
+          "chunk_id": "8c0b456a-fa6b-54b8-a7ef-672501b2629c",
+          "source": "general_annexes.pdf",
+          "page": 18,
+          "score": 38.121
+        },
+        {
+          "chunk_id": "4c9e1617-4845-50ef-9c23-e196b60a8324",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 23.2996
+        },
+        {
+          "chunk_id": "1616a96a-11ac-51fe-aaec-3f33c6cfadf9",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 20.0826
+        },
+        {
+          "chunk_id": "f7e96129-92f0-53c1-9d15-3a5278731c87",
+          "source": "cluster5.pdf",
+          "page": 336,
+          "score": 19.4084
+        },
+        {
+          "chunk_id": "f30dcad8-878d-5b0d-bb2f-0efdb3da30af",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 16.7591
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 6.56,
+      "topics": [],
+      "top_cosine": 0.5927
+    },
+    {
+      "id": "hld-23",
+      "type": "eligibility",
+      "answerable": true,
+      "top_score": 26.6794,
+      "retrieved": [
+        {
+          "chunk_id": "8c0b456a-fa6b-54b8-a7ef-672501b2629c",
+          "source": "general_annexes.pdf",
+          "page": 18,
+          "score": 26.6794
+        },
+        {
+          "chunk_id": "4c9e1617-4845-50ef-9c23-e196b60a8324",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 23.2713
+        },
+        {
+          "chunk_id": "1616a96a-11ac-51fe-aaec-3f33c6cfadf9",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 20.0826
+        },
+        {
+          "chunk_id": "f30dcad8-878d-5b0d-bb2f-0efdb3da30af",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 16.7591
+        },
+        {
+          "chunk_id": "db1f9d99-32a6-525b-af95-cdcb97279778",
+          "source": "cluster5.pdf",
+          "page": 210,
+          "score": 12.0136
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 4.42,
+      "topics": [],
+      "top_cosine": 0.696
+    },
+    {
+      "id": "hld-24",
+      "type": "general",
+      "answerable": true,
+      "top_score": 15.9712,
+      "retrieved": [
+        {
+          "chunk_id": "3ffc4ff3-02b8-5f1e-a76d-f8a8f237746b",
+          "source": "general_annexes.pdf",
+          "page": 29,
+          "score": 15.9712
+        },
+        {
+          "chunk_id": "28871e3e-7a52-52a2-a9df-ae607756b8aa",
+          "source": "general_annexes.pdf",
+          "page": 30,
+          "score": 8.9732
+        },
+        {
+          "chunk_id": "73b1587d-3150-5a2b-ae02-ffa63d840464",
+          "source": "general_annexes.pdf",
+          "page": 20,
+          "score": 8.9463
+        },
+        {
+          "chunk_id": "bd2f922d-814d-566d-b42c-8dbeb6116a61",
+          "source": "cluster5.pdf",
+          "page": 10,
+          "score": 8.5149
+        },
+        {
+          "chunk_id": "41afd869-1ae9-568d-bf82-472da72b2a84",
+          "source": "general_annexes.pdf",
+          "page": 36,
+          "score": 8.0884
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 5.33,
+      "topics": [],
+      "top_cosine": 0.6234
+    },
+    {
+      "id": "hld-25",
+      "type": "general",
+      "answerable": true,
+      "top_score": 12.3456,
+      "retrieved": [
+        {
+          "chunk_id": "3ffc4ff3-02b8-5f1e-a76d-f8a8f237746b",
+          "source": "general_annexes.pdf",
+          "page": 29,
+          "score": 12.3456
+        },
+        {
+          "chunk_id": "de420b0a-8509-5da8-882e-eb79de7bc000",
+          "source": "general_annexes.pdf",
+          "page": 29,
+          "score": 11.2656
+        },
+        {
+          "chunk_id": "650c73d3-ff29-56f4-a557-fa16e68b5c58",
+          "source": "general_annexes.pdf",
+          "page": 29,
+          "score": 9.3492
+        },
+        {
+          "chunk_id": "ff906219-9dcd-5ea4-b364-a8e5c52d5acd",
+          "source": "general_annexes.pdf",
+          "page": 28,
+          "score": 8.2461
+        },
+        {
+          "chunk_id": "7dfb42f1-d04f-518a-8cb4-c80d0e0af571",
+          "source": "general_annexes.pdf",
+          "page": 23,
+          "score": 7.8926
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 3.3,
+      "topics": [],
+      "top_cosine": 0.5717
+    },
+    {
+      "id": "hld-26",
+      "type": "general",
+      "answerable": true,
+      "top_score": 35.836,
+      "retrieved": [
+        {
+          "chunk_id": "ff7f1a06-d461-54ec-a686-e399503afda8",
+          "source": "general_annexes.pdf",
+          "page": 32,
+          "score": 35.836
+        },
+        {
+          "chunk_id": "51ed94ff-2c4a-584c-a5f0-3884fdb14f5d",
+          "source": "general_annexes.pdf",
+          "page": 32,
+          "score": 24.9801
+        },
+        {
+          "chunk_id": "664c1163-9f71-5fc5-8183-75e5a7d4a64b",
+          "source": "general_annexes.pdf",
+          "page": 31,
+          "score": 18.4455
+        },
+        {
+          "chunk_id": "5eec4075-18d9-505e-8fb4-5bd87e2cfcef",
+          "source": "general_annexes.pdf",
+          "page": 31,
+          "score": 17.7857
+        },
+        {
+          "chunk_id": "613cb42a-ca8e-5876-95bf-de17a5c9f172",
+          "source": "general_annexes.pdf",
+          "page": 27,
+          "score": 17.1249
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 5.59,
+      "topics": [],
+      "top_cosine": 0.6376
+    },
+    {
+      "id": "hld-27",
+      "type": "technical",
+      "answerable": true,
+      "top_score": 33.2462,
+      "retrieved": [
+        {
+          "chunk_id": "10689901-e384-5549-8713-3cc8f150ee47",
+          "source": "general_annexes.pdf",
+          "page": 39,
+          "score": 33.2462
+        },
+        {
+          "chunk_id": "8eeb569e-61c2-56b4-9316-432828e7baa4",
+          "source": "general_annexes.pdf",
+          "page": 40,
+          "score": 28.854
+        },
+        {
+          "chunk_id": "7949ef3f-94d9-590b-9377-efc4862adca4",
+          "source": "cluster5.pdf",
+          "page": 122,
+          "score": 27.7834
+        },
+        {
+          "chunk_id": "5e3b7407-dfc7-5849-ab4d-ee7f95aed2ce",
+          "source": "general_annexes.pdf",
+          "page": 37,
+          "score": 26.0648
+        },
+        {
+          "chunk_id": "fdd130af-6553-5fe4-82bf-7175c25b794f",
+          "source": "general_annexes.pdf",
+          "page": 2,
+          "score": 24.4666
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 0.5,
+      "first_relevant_rank": 2,
+      "latency_ms": 5.35,
+      "topics": [],
+      "top_cosine": 0.6943
+    },
+    {
+      "id": "hld-28",
+      "type": "general",
+      "answerable": true,
+      "top_score": 24.8799,
+      "retrieved": [
+        {
+          "chunk_id": "f7701190-812e-5e63-85a3-47577aae96d4",
+          "source": "general_intro.pdf",
+          "page": 13,
+          "score": 24.8799
+        },
+        {
+          "chunk_id": "a6594491-d83e-50e0-bb92-1e84f65f3f69",
+          "source": "cluster5.pdf",
+          "page": 12,
+          "score": 14.1319
+        },
+        {
+          "chunk_id": "ce9f6e33-b1b7-591e-8dee-07f576b99a64",
+          "source": "general_intro.pdf",
+          "page": 14,
+          "score": 10.2135
+        },
+        {
+          "chunk_id": "f70d5f26-bde4-572c-bb3e-5bee2f7d2126",
+          "source": "general_intro.pdf",
+          "page": 12,
+          "score": 9.9277
+        },
+        {
+          "chunk_id": "5090fb94-07f4-5bb3-b6c5-c57a3d152d15",
+          "source": "general_intro.pdf",
+          "page": 5,
+          "score": 9.5105
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 8.2,
+      "topics": [],
+      "top_cosine": 0.8474
+    },
+    {
+      "id": "hld-29",
+      "type": "multi_passage",
+      "answerable": true,
+      "top_score": 30.5399,
+      "retrieved": [
+        {
+          "chunk_id": "f7701190-812e-5e63-85a3-47577aae96d4",
+          "source": "general_intro.pdf",
+          "page": 13,
+          "score": 30.5399
+        },
+        {
+          "chunk_id": "d230e907-f1bf-54e0-89d7-4a7411d86e7c",
+          "source": "cluster5.pdf",
+          "page": 76,
+          "score": 16.2992
+        },
+        {
+          "chunk_id": "397c26bb-913c-50d4-8a32-3134e8717caf",
+          "source": "general_intro.pdf",
+          "page": 11,
+          "score": 15.2593
+        },
+        {
+          "chunk_id": "1d69bf45-d2bc-592c-8a5e-5846475e1e5b",
+          "source": "general_intro.pdf",
+          "page": 8,
+          "score": 11.5691
+        },
+        {
+          "chunk_id": "95736d7f-8767-520a-8a3e-4a1290cb7d9b",
+          "source": "cluster5.pdf",
+          "page": 57,
+          "score": 11.0596
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 6.65,
+      "topics": [],
+      "top_cosine": 0.6111
+    },
+    {
+      "id": "hld-30",
+      "type": "general",
+      "answerable": true,
+      "top_score": 32.8195,
+      "retrieved": [
+        {
+          "chunk_id": "ce9f6e33-b1b7-591e-8dee-07f576b99a64",
+          "source": "general_intro.pdf",
+          "page": 14,
+          "score": 32.8195
+        },
+        {
+          "chunk_id": "d11cbaaa-bead-51c6-b684-c587e4fc78ca",
+          "source": "cluster5.pdf",
+          "page": 50,
+          "score": 18.0875
+        },
+        {
+          "chunk_id": "90a667de-5835-5e4d-a954-1c1e0ed693e7",
+          "source": "cluster5.pdf",
+          "page": 12,
+          "score": 15.209
+        },
+        {
+          "chunk_id": "80d4523a-06d6-502f-8eed-ff525bd71ec8",
+          "source": "cluster5.pdf",
+          "page": 108,
+          "score": 14.1512
+        },
+        {
+          "chunk_id": "650df9c0-25d4-5dd2-b439-4f71b9911743",
+          "source": "cluster5.pdf",
+          "page": 190,
+          "score": 13.8104
+        }
+      ],
+      "recall@1": 1.0,
+      "page_recall@1": 1.0,
+      "recall@3": 1.0,
+      "page_recall@3": 1.0,
+      "recall@5": 1.0,
+      "page_recall@5": 1.0,
+      "precision@5": 0.2,
+      "rr": 1.0,
+      "first_relevant_rank": 1,
+      "latency_ms": 6.11,
+      "topics": [],
+      "top_cosine": 0.6865
+    },
+    {
+      "id": "hld-31",
+      "type": "multi_passage",
+      "answerable": true,
+      "top_score": 20.2984,
+      "retrieved": [
+        {
+          "chunk_id": "e8062c40-68ff-535a-9c62-dd89706fe5e5",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 20.2984
+        },
+        {
+          "chunk_id": "78c0a11a-b669-5899-8aaa-b0192baf8276",
+          "source": "cluster5.pdf",
+          "page": 167,
+          "score": 18.8226
+        },
+        {
+          "chunk_id": "37de24a7-c14d-5340-9cb1-1965b31ee7f8",
+          "source": "cluster5.pdf",
+          "page": 5,
+          "score": 18.7767
+        },
+        {
+          "chunk_id": "52e0417d-ecd4-5090-94d7-45fdb9be61c0",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 18.1528
+        },
+        {
+          "chunk_id": "1bae02b7-10d0-5309-b6b5-e9c649a1cf33",
+          "source": "cluster5.pdf",
+          "page": 16,
+          "score": 16.7242
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 0.0,
+      "page_recall@5": 0.0,
+      "precision@5": 0.0,
+      "rr": 0.0,
+      "first_relevant_rank": null,
+      "latency_ms": 10.37,
+      "topics": [],
+      "top_cosine": 0.6163
+    },
+    {
+      "id": "hld-32",
+      "type": "multi_passage",
+      "answerable": true,
+      "top_score": 21.878,
+      "retrieved": [
+        {
+          "chunk_id": "fbd595b1-d8a2-5d02-af3b-3580800df733",
+          "source": "cluster5.pdf",
+          "page": 122,
+          "score": 21.878
+        },
+        {
+          "chunk_id": "2574ebba-7dcc-5d0f-a09b-d6387ad21aa7",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 19.6422
+        },
+        {
+          "chunk_id": "5d2884bf-d79b-5c34-a3c0-1302bd5075ea",
+          "source": "cluster5.pdf",
+          "page": 120,
+          "score": 19.4057
+        },
+        {
+          "chunk_id": "8a54f028-0317-539d-ab6b-f4ba21ac5861",
+          "source": "cluster5.pdf",
+          "page": 91,
+          "score": 19.0085
+        },
+        {
+          "chunk_id": "96d54c69-7ed3-516a-a8bc-0c79bdde2933",
+          "source": "cluster5.pdf",
+          "page": 3,
+          "score": 18.907
+        }
+      ],
+      "recall@1": 0.0,
+      "page_recall@1": 0.0,
+      "recall@3": 0.0,
+      "page_recall@3": 0.0,
+      "recall@5": 0.5,
+      "page_recall@5": 0.5,
+      "precision@5": 0.2,
+      "rr": 0.25,
+      "first_relevant_rank": 4,
+      "latency_ms": 11.05,
+      "topics": [],
+      "top_cosine": 0.5982
+    },
+    {
+      "id": "hld-33",
+      "type": "unanswerable",
+      "answerable": false,
+      "top_score": 13.4566,
+      "retrieved": [
+        {
+          "chunk_id": "66eff158-3285-576d-9c86-62e00889e348",
+          "source": "general_annexes.pdf",
+          "page": 32,
+          "score": 13.4566
+        },
+        {
+          "chunk_id": "51ed94ff-2c4a-584c-a5f0-3884fdb14f5d",
+          "source": "general_annexes.pdf",
+          "page": 32,
+          "score": 13.0985
+        },
+        {
+          "chunk_id": "56fbc44b-9464-5ad5-adf9-7196e03da262",
+          "source": "cluster5.pdf",
+          "page": 75,
+          "score": 11.7635
+        },
+        {
+          "chunk_id": "4c9e1617-4845-50ef-9c23-e196b60a8324",
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "score": 10.7121
+        },
+        {
+          "chunk_id": "664c1163-9f71-5fc5-8183-75e5a7d4a64b",
+          "source": "general_annexes.pdf",
+          "page": 31,
+          "score": 10.6077
+        }
+      ],
+      "abstains_at_threshold": false,
+      "latency_ms": 6.02,
+      "topics": [],
+      "top_cosine": 0.4282
+    },
+    {
+      "id": "hld-34",
+      "type": "unanswerable",
+      "answerable": false,
+      "top_score": 15.6071,
+      "retrieved": [
+        {
+          "chunk_id": "8dbae9bf-e0ca-5a6f-bba0-e2584aee6218",
+          "source": "general_annexes.pdf",
+          "page": 36,
+          "score": 15.6071
+        },
+        {
+          "chunk_id": "56fbc44b-9464-5ad5-adf9-7196e03da262",
+          "source": "cluster5.pdf",
+          "page": 75,
+          "score": 12.1678
+        },
+        {
+          "chunk_id": "bde22f55-7ae5-536e-a804-cdd598e31dd8",
+          "source": "cluster5.pdf",
+          "page": 261,
+          "score": 12.0393
+        },
+        {
+          "chunk_id": "46f94cb9-329b-5432-8b8b-7e876339a7ff",
+          "source": "general_annexes.pdf",
+          "page": 4,
+          "score": 11.6285
+        },
+        {
+          "chunk_id": "915848c0-2120-51ff-9aec-4c1102fe0ba0",
+          "source": "cluster5.pdf",
+          "page": 101,
+          "score": 11.4475
+        }
+      ],
+      "abstains_at_threshold": false,
+      "latency_ms": 6.94,
+      "topics": [],
+      "top_cosine": 0.5448
+    },
+    {
+      "id": "hld-35",
+      "type": "unanswerable",
+      "answerable": false,
+      "top_score": 10.4099,
+      "retrieved": [
+        {
+          "chunk_id": "cb4d33cd-fbfd-5e1d-98cf-b0bf124a7747",
+          "source": "cluster5.pdf",
+          "page": 20,
+          "score": 10.4099
+        },
+        {
+          "chunk_id": "264cc231-860e-54a5-87f5-935470818ce7",
+          "source": "cluster5.pdf",
+          "page": 16,
+          "score": 9.9301
+        },
+        {
+          "chunk_id": "595153ba-89f1-5164-9189-05ed3f9cd6e4",
+          "source": "general_intro.pdf",
+          "page": 9,
+          "score": 9.6318
+        },
+        {
+          "chunk_id": "1888fe2e-7eff-5b23-a871-b901ed10008d",
+          "source": "general_intro.pdf",
+          "page": 13,
+          "score": 8.9767
+        },
+        {
+          "chunk_id": "e6d6c944-5e35-5878-aec7-565d501691ac",
+          "source": "cluster5.pdf",
+          "page": 345,
+          "score": 8.6285
+        }
+      ],
+      "abstains_at_threshold": false,
+      "latency_ms": 6.5,
+      "topics": [],
+      "top_cosine": 0.4958
+    },
+    {
+      "id": "hld-36",
+      "type": "unanswerable",
+      "answerable": false,
+      "top_score": 12.2756,
+      "retrieved": [
+        {
+          "chunk_id": "3f4fdd34-7199-5eda-8c20-a27048176e6b",
+          "source": "cluster5.pdf",
+          "page": 272,
+          "score": 12.2756
+        },
+        {
+          "chunk_id": "cb222205-a47b-53e3-ab3f-ecfc35fcb3c3",
+          "source": "cluster5.pdf",
+          "page": 276,
+          "score": 12.145
+        },
+        {
+          "chunk_id": "65e86d30-ccbc-5ee1-b9df-4f76f05ae142",
+          "source": "cluster5.pdf",
+          "page": 279,
+          "score": 12.0346
+        },
+        {
+          "chunk_id": "296fca13-c318-5243-8b7b-e76f8a419b80",
+          "source": "cluster5.pdf",
+          "page": 284,
+          "score": 12.0197
+        },
+        {
+          "chunk_id": "06bf7efe-42b0-5f38-b2f8-6e260ae91131",
+          "source": "cluster5.pdf",
+          "page": 11,
+          "score": 11.7041
+        }
+      ],
+      "abstains_at_threshold": false,
+      "latency_ms": 6.08,
+      "topics": [],
+      "top_cosine": 0.6327
+    },
+    {
+      "id": "hld-37",
+      "type": "unanswerable",
+      "answerable": false,
+      "top_score": 17.2497,
+      "retrieved": [
+        {
+          "chunk_id": "52e0417d-ecd4-5090-94d7-45fdb9be61c0",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 17.2497
+        },
+        {
+          "chunk_id": "d1dc7ca4-0483-5ed2-8ff3-685e8b32f38a",
+          "source": "cluster5.pdf",
+          "page": 4,
+          "score": 16.699
+        },
+        {
+          "chunk_id": "df5c8799-172a-504b-838a-2a6d41b8d28b",
+          "source": "cluster5.pdf",
+          "page": 127,
+          "score": 14.8442
+        },
+        {
+          "chunk_id": "0673b7b2-cdac-5bf1-895e-544af04d345a",
+          "source": "cluster5.pdf",
+          "page": 39,
+          "score": 12.5892
+        },
+        {
+          "chunk_id": "5262d571-ab6e-5ecb-a603-84df50e1dbd5",
+          "source": "cluster5.pdf",
+          "page": 127,
+          "score": 12.2041
+        }
+      ],
+      "abstains_at_threshold": false,
+      "latency_ms": 9.23,
+      "topics": [],
+      "top_cosine": 0.5457
+    }
+  ]
+}

@@ -15,30 +15,77 @@ pas le numéro imprimé dans le document. Chaque chunk conserve `filename`, `sou
 Le découpage respecte paragraphes et phrases lorsque possible, avec un budget de
 220 tokens MiniLM et un chevauchement cible de 32 tokens, sous la limite du modèle.
 
-## Exécution sous PowerShell
+## Démonstration locale sans Groq
 
-Depuis la racine du dépôt, avec Docker Desktop démarré en mode conteneurs Linux :
+Sur un poste déjà préparé, démarrer Docker Desktop, puis exécuter depuis la racine dans PowerShell.
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
-Copy-Item .env.example .env
-docker compose up -d
-docker compose ps
-Invoke-RestMethod http://localhost:6333/readyz
+docker compose up -d qdrant
+$env:QDRANT_URL = 'http://127.0.0.1:6333'
+$env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
+$env:HF_HOME = (Resolve-Path .cache/huggingface).Path
+$env:HF_HUB_OFFLINE = '1'
+$env:PYTHON_DOTENV_DISABLED = '1'
+Remove-Item Env:GROQ_API_KEY -ErrorAction SilentlyContinue
+.\.venv\Scripts\python.exe -m grantpilot search "total indicative budget HORIZON-CL5-2026-09-D4-01" -k 3
+.\.venv\Scripts\python.exe -m grantpilot.serve --host 127.0.0.1 --port 8000
 ```
 
-Copier vos vrais PDF dans `data/raw/` (sous-dossiers acceptés), puis :
+Ouvrir http://127.0.0.1:8000/api/health et attendre `mcp=ready`, puis ouvrir
+http://127.0.0.1:8000/explorer. Consulter D4-01, ses preuves et ses documents, vérifier un profil,
+puis comparer avec D4-03. Le catalogue contient quatre topics. Les 1 450 passages du RAG
+couvrent les 406 pages des trois PDF. La recherche est locale. La génération de l'assistant
+requiert une clé et une autorisation distincte. Arrêter le serveur par Ctrl+C et fermer ce terminal. Ces variables temporaires désactivent la lecture de `.env` par le processus principal pendant la démo.
+
+Voir [la validation et les limites mesurées](docs/EVALUATION.md) et le
+[manifeste de référence](eval/final_validation/corpus.json).
+
+## Exécution sous PowerShell
+
+Après récupération de la version comprenant les changements de Phase 2, ouvrir un nouveau PowerShell à la racine. Versions testées avec Docker Desktop en mode Linux, Python 3.12.3, Node 22.12.0 et npm 10.9.0.
 
 ```powershell
-.\.venv\Scripts\python.exe -m grantpilot ingest
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+npm.cmd --prefix frontend ci
+npm.cmd --prefix frontend run build
+docker compose up -d
+docker compose ps
+Invoke-RestMethod http://127.0.0.1:6333/readyz
+```
+
+Pour reproduire les mesures, placer directement dans `data/raw/` les trois originaux
+`general_intro.pdf`, `general_annexes.pdf` et `cluster5.pdf` fournis par l'équipe hors Git.
+Comparer leurs SHA-256 au manifeste avant l'ingestion. Les PDF, le cache MiniLM, le volume
+Qdrant et SQLite ne sont pas inclus dans le clone. Utiliser un nom de collection libre sur
+le serveur local. Si le nom existe, choisir un autre nom dans la commande et dans le fichier
+local `.env`. Ne pas réingérer dans une collection existante pour cette procédure.
+
+```powershell
+Get-FileHash data/raw/*.pdf -Algorithm SHA256
+$env:QDRANT_URL = 'http://127.0.0.1:6333'
+$env:QDRANT_COLLECTION = 'grantpilot_minilm_final_v1'
+if ((Invoke-RestMethod "$env:QDRANT_URL/collections/$env:QDRANT_COLLECTION/exists").result.exists) { throw "Nom déjà utilisé" }
+.\.venv\Scripts\python.exe -m grantpilot ingest --data-dir data/raw
+if ($LASTEXITCODE) { throw "Ingestion interrompue" }
+.\.venv\Scripts\python.exe eval/verify_corpus.py
+if ($LASTEXITCODE) { throw "Corpus non validé" }
+.\.venv\Scripts\python.exe -m grantpilot catalog import
 .\.venv\Scripts\python.exe -m grantpilot search "Quels organismes peuvent déposer un dossier ?" -k 5
 ```
 
-Ces deux commandes fonctionnent **sans clé Groq**. Le premier usage télécharge
+Ces commandes fonctionnent **sans clé Groq**. Le premier usage télécharge
 `sentence-transformers/all-MiniLM-L6-v2` depuis Hugging Face ; les embeddings sont
 ensuite calculés localement. Le cache configuré dans `.env` reste dans `.cache/`.
 
-Pour les réponses, renseigner `GROQ_API_KEY` dans `.env` :
+Vérifier les chiffres et empreintes affichés avant de servir le corpus. Les variables du processus
+priment sur `.env`. En cas de retour arrière sur le poste d'origine, définir
+`$env:QDRANT_COLLECTION = 'grantpilot_minilm_v1'` et redémarrer le serveur pour reconstruire
+le cache BM25. Pour persister ce choix, remplacer uniquement la ligne `QDRANT_COLLECTION`
+dans `.env` et rouvrir PowerShell. L'ancien index ne couvre que l'introduction.
+
+Pour les réponses, après autorisation, renseigner `GROQ_API_KEY` dans `.env` :
 
 ```powershell
 notepad .env
@@ -126,10 +173,11 @@ sur les documents réels (`tests/test_catalog.py`) sont ignorés automatiquement
 
 ## Outils MCP (Model Context Protocol)
 
-`src/grantpilot/mcp_server.py` expose quatre outils en lecture seule via le SDK MCP officiel
+`src/grantpilot/mcp_server.py` expose six outils en lecture seule via le SDK MCP officiel
 (transport stdio) : `search_funding_calls` (mot-clé et filtres facultatifs `programme`, `domain`,
 `action_type`, `deadline_from`, `deadline_to`), `get_funding_call(topic_id)` (fiche complète avec
-exigences et preuves), `compare_funding_calls(topic_ids)` (au moins deux identifiants) et
+exigences et preuves), `compare_funding_calls(topic_ids)` (au moins deux identifiants),
+`check_eligibility` (profil facultatif), `list_required_documents` (pièces et preuves) et
 `search_documents(query, top_k)` : passages verbatim des PDF officiels (document + page) via la
 recherche hybride, chargée au premier appel (Qdrant requis). Un topic inconnu renvoie un résultat
 d'erreur MCP (`is_error`) explicite ; une recherche sans résultat renvoie `[]`. Détails des outils :
@@ -181,12 +229,15 @@ reste celle du LLM : vérifier la réponse avec les sources affichées.
 | GET | `/calls?keyword=&programme=&domain=&action_type=&deadline_from=&deadline_to=` | recherche (`count`, `results`) |
 | GET | `/calls/{topic_id}` | fiche complète avec `evidence_quotes` (page + citation exacte) |
 | POST | `/calls/compare` `{"topic_ids": [...]}` | comparaison (2 à 10 topics) |
+| GET | `/eligibility/countries` | liste des pays et source |
+| POST | `/calls/{topic_id}/eligibility` | précontrôle indicatif avec preuves |
+| GET | `/calls/{topic_id}/documents` | pièces requises et limites documentées |
 | POST | `/ask` `{"question": "..."}` | agent : réponse, outils appelés, sources, avertissements |
 
 Chaque topic renvoie `field_pages` (pages de preuve par champ) et `source_pages`. Codes :
 404 topic inconnu (message indiquant si l'identifiant est un appel), 422 paramètres invalides,
 503 catalogue absent ou `GROQ_API_KEY` manquante pour `/ask`, 502 échec de l'agent (type seul).
-Les routes du catalogue n'utilisent ni Groq ni Qdrant ; `/ask` lance le serveur MCP par question.
+Les routes du catalogue n'utilisent ni Groq ni Qdrant ; l’API partage une session MCP entre les questions.
 CORS : `GRANTPILOT_CORS_ORIGINS` (origines séparées par des virgules, vide = désactivé ;
 par défaut le serveur Vite local `http://localhost:5173`).
 
@@ -195,10 +246,10 @@ par défaut le serveur Vite local `http://localhost:5173`).
 ```powershell
 # Développement (2 terminaux) : API + frontend avec rechargement à chaud
 .\.venv\Scripts\python.exe -m grantpilot.api           # http://127.0.0.1:8000
-cd frontend; npm install; npm run dev                  # http://localhost:5173 (proxy /api -> 8000)
+npm.cmd --prefix frontend run dev                  # http://localhost:5173 (proxy /api -> 8000)
 
 # Processus unique (build de production) : interface sur /, API sur /api, doc sur /api/docs
-cd frontend; npm run build; cd ..
+npm.cmd --prefix frontend run build
 .\.venv\Scripts\python.exe -m grantpilot.serve         # http://127.0.0.1:8000
 ```
 
@@ -214,14 +265,15 @@ qui contiennent cet extrait. Les questions `unanswerable` n'ont aucune référen
 
 ```powershell
 .\.venv\Scripts\python.exe -m grantpilot.benchmark validate    # schéma et répartition, hors ligne
-.\.venv\Scripts\python.exe -m grantpilot.benchmark resolve     # recalcule chunk_ids après réingestion
-.\.venv\Scripts\python.exe -m grantpilot.benchmark retrieval --mode hybrid   # vector | hybrid-rrf | hybrid, sans Groq
+$out = "eval/local_runs/" + [guid]::NewGuid().ToString()
+foreach ($mode in 'vector','bm25','hybrid-rrf','hybrid') {
+    .\.venv\Scripts\python.exe -m grantpilot.benchmark retrieval --mode $mode --out "$out/main"
+    .\.venv\Scripts\python.exe -m grantpilot.benchmark retrieval --mode $mode --dataset eval/heldout_questions.jsonl --out "$out/heldout"
+}
 .\.venv\Scripts\python.exe -m grantpilot.benchmark agent       # affiche le nombre d'appels Groq prévus
-.\.venv\Scripts\python.exe -m grantpilot.benchmark agent --confirm   # exécute (24 questions, ~48-72 appels)
-.\.venv\Scripts\python.exe -m grantpilot.benchmark rescore     # règles actuelles sur les réponses enregistrées, sans Groq
 ```
 
-`rescore` lit `eval/results/agent_results.json` (jamais modifié) et écrit
+Éviter `resolve` sur les jeux figés et travailler avec un `--out` distinct. Sur une copie, `rescore` lit `agent_results.json` et écrit
 `agent_results_rescored.json` / `agent_report_rescored.md`. Règle de réussite : toutes les
 vérifications applicables sont vraies et aucun topic_id non vérifié (un identifiant repris de
 la question n'en est pas un). Les nouvelles exécutions enregistrent aussi les arguments des outils.

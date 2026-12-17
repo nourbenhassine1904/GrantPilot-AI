@@ -1,0 +1,1233 @@
+{
+  "meta": {
+    "dataset_sha256": "2ca5b445358cf9ee",
+    "model": "openai/gpt-oss-20b",
+    "run_at": "2026-11-16T16:27:29+00:00",
+    "rescored_with_dataset_sha256": "1644f2047ceaf26f",
+    "rescored_at": "2026-11-24T11:24:26+00:00",
+    "initial_questions_passed": 19
+  },
+  "summary": {
+    "questions": 24,
+    "run_errors": [],
+    "model_calls": 59,
+    "questions_passed": 18,
+    "questions_passed_strict": 16,
+    "pages_exact (strict)": {
+      "rate": 0.8333,
+      "n": 18
+    },
+    "refs_exist": {
+      "rate": null,
+      "n": 0
+    },
+    "quotes_verified": {
+      "rate": null,
+      "n": 0
+    },
+    "tool_choice_ok": {
+      "rate": 0.9167,
+      "n": 24
+    },
+    "mcp_call_success": {
+      "rate": 0.875,
+      "calls": 35,
+      "errors": 3
+    },
+    "citation_present": {
+      "rate": 0.8571,
+      "n": 21
+    },
+    "pages_match": {
+      "rate": 1.0,
+      "n": 18
+    },
+    "values_correct": {
+      "rate": 0.7222,
+      "n": 18
+    },
+    "refusal_ok (heuristic)": {
+      "rate": 1.0,
+      "n": 3
+    },
+    "answers_with_unverified_ids": 0
+  },
+  "questions": [
+    {
+      "id": "eli-09",
+      "type": "eligibility",
+      "question": "Which entities are excluded from HORIZON-CL5-2027-05-D4-06 under the restriction on control in critical technology areas?",
+      "answer": "**Entities excluded under the “restriction on control in critical technology areas” (HORIZON-CL5-2027-05-D4-06)**  \n\n- **Entities established in an eligible country that are directly or indirectly controlled by China** - or by a legal entity established in China.  \n  - *Source:* HORIZON-CL5-2027-05-D4-06, requirement section, page 201.  \n\n- **Legal entities established in China** - regardless of their country of establishment.  \n  - *Source:* HORIZON-CL5-2027-05-D4-06, requirement section, page 190.  \n\nThese are the only exclusions listed for this call.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        44,
+        45,
+        190,
+        201
+      ],
+      "cited_pages": [
+        190,
+        201
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": null,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        201
+      ],
+      "pages_exact": false,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": false,
+      "model_calls": 2
+    },
+    {
+      "id": "eli-10",
+      "type": "eligibility",
+      "question": "Can the JRC participate in HORIZON-CL5-2026-09-D4-01, and in which role?",
+      "answer": "**JRC participation in HORIZON-CL5-2026-09-D4-01**\n\n- **Allowed roles**  \n  - *Beneficiary with zero funding* - the JRC can be a member of the funded consortium but receives no financial contribution.  \n  - *Associated partner* - the JRC can join the consortium as an associated partner.  \n\n- **Restrictions**  \n  - The JRC is **not** allowed to take part in the preparation and submission of the proposal.  \n\n*Sources: HORIZON-CL5-2026-09-D4-01 - General Annex B, pages 190-191.*",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [
+        190,
+        191
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": null,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        191
+      ],
+      "pages_exact": false,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": false,
+      "model_calls": 3
+    },
+    {
+      "id": "dat-01",
+      "type": "dates_budgets",
+      "question": "What is the deadline of topic HORIZON-CL5-2026-09-D4-01?",
+      "answer": "**Deadline for topic HORIZON-CL5-2026-09-D4-01**\n\n- **Deadline:** 15 September 2026【source_pages: 31】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [
+        31
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        31
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-02",
+      "type": "dates_budgets",
+      "question": "When does call HORIZON-CL5-2026-09 open?",
+      "answer": "**Answer**\n\nI couldn’t find any information about the call **HORIZON-CL5-2026-09** in the Horizon Europe catalog. No facts were retrieved.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [
+        "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2026-09"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2026-09"
+        }
+      ],
+      "source_pages": [],
+      "cited_pages": [],
+      "unverified_ids": [],
+      "tool_choice_ok": false,
+      "mcp_calls": 1,
+      "mcp_errors": 1,
+      "citation_present": false,
+      "pages_match": null,
+      "values_correct": false,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        31
+      ],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-03",
+      "type": "dates_budgets",
+      "question": "What is the deadline of topic HORIZON-CL5-2027-02-D3-24?",
+      "answer": "**Deadline for topic HORIZON-CL5-2027-02-D3-24**  \n- 31 March 2027【HORIZON-CL5-2027-02-D3-24, page 39】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        38,
+        39,
+        108,
+        109,
+        172
+      ],
+      "cited_pages": [
+        39
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        39
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-04",
+      "type": "dates_budgets",
+      "question": "When does call HORIZON-CL5-2027-02 open?",
+      "answer": "I couldn’t find any information on a call with the ID **HORIZON-CL5-2027-02** in the Horizon Europe catalog.  \nNo opening date or other details are available for that topic.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [
+        "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2027-02"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2027-02"
+        }
+      ],
+      "source_pages": [],
+      "cited_pages": [],
+      "unverified_ids": [],
+      "tool_choice_ok": false,
+      "mcp_calls": 1,
+      "mcp_errors": 1,
+      "citation_present": false,
+      "pages_match": null,
+      "values_correct": false,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        39
+      ],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-05",
+      "type": "dates_budgets",
+      "question": "What is the deadline of topic HORIZON-CL5-2027-05-D4-06?",
+      "answer": "**Deadline**\n\n- The deadline for topic **HORIZON-CL5-2027-05-D4-06** is **15 September 2027**【HORIZON-CL5-2027-05-D4-06, page 45】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        44,
+        45,
+        190,
+        201
+      ],
+      "cited_pages": [
+        45
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        45
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-06",
+      "type": "dates_budgets",
+      "question": "What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-01?",
+      "answer": "**Indicative budget**\n\n- The total indicative budget for topic **HORIZON-CL5-2026-09-D4-01** is **EUR 15.75 million**【HORIZON-CL5-2026-09-D4-01:indicative_budget】【HORIZON-CL5-2026-09-D4-01:evidence_quotes:3】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": false,
+      "pages_match": null,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        191
+      ],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-07",
+      "type": "dates_budgets",
+      "question": "What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-03?",
+      "answer": "**Indicative budget**\n\n- The total indicative budget for topic **HORIZON-CL5-2026-09-D4-03** is **EUR 15.75 million**【HORIZON-CL5-2026-09-D4-03, page 195】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        195
+      ],
+      "cited_pages": [
+        195
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        195
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-08",
+      "type": "dates_budgets",
+      "question": "What is the total indicative budget of topic HORIZON-CL5-2027-02-D3-24?",
+      "answer": "**Indicative budget**\n\n- The total indicative budget for topic **HORIZON-CL5-2027-02-D3-24** is **EUR 20.00 million**【HORIZON-CL5-2027-02-D3-24, page 172】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        38,
+        39,
+        108,
+        109,
+        172
+      ],
+      "cited_pages": [
+        172
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        172
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-09",
+      "type": "dates_budgets",
+      "question": "What is the total indicative budget of topic HORIZON-CL5-2027-05-D4-06?",
+      "answer": "**Indicative budget**\n\n- The total indicative budget for topic **HORIZON-CL5-2027-05-D4-06** is **EUR 15.75 million**【HORIZON-CL5-2027-05-D4-06, page 201】.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        44,
+        45,
+        190,
+        201
+      ],
+      "cited_pages": [
+        201
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        201
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "dat-10",
+      "type": "dates_budgets",
+      "question": "What EU contribution per project is expected for HORIZON-CL5-2027-02-D3-24?",
+      "answer": "**Verified facts (from the call record)**  \n- **Indicative budget**: EUR 20.00 million (topic HORIZON-CL5-2027-02-D3-24) - source page 172.  \n- **Action type**: Innovation Actions - source page 172.  \n- **Domain**: Sustainable, secure and competitive energy supply - source page 108.  \n\n**Missing information**  \n- The EU contribution per project is not stated in the available source material.",
+      "tools": [
+        "get_funding_call",
+        "search_funding_calls"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        38,
+        39,
+        108,
+        109,
+        172
+      ],
+      "cited_pages": [
+        108,
+        172
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": false,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        172
+      ],
+      "pages_exact": false,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 3
+    },
+    {
+      "id": "dat-11",
+      "type": "dates_budgets",
+      "question": "What EU contribution per project is expected for HORIZON-CL5-2026-09-D4-01?",
+      "answer": "**EU contribution per project**\n\nThe catalog record for HORIZON-CL5-2026-09-D4-01 does not contain a specific figure for the EU contribution per individual project. The only budget information available is the total indicative budget for the entire topic, which is EUR 15.75 million (topic HORIZON-CL5-2026-09-D4-01, page 191).",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [
+        191
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": false,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        191
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 2
+    },
+    {
+      "id": "tec-01",
+      "type": "technical",
+      "question": "Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-01 achieve by the end of the project?",
+      "answer": "**Technology Readiness Level (TRL) target**\n\n- Activities are expected to achieve **TRL 4-5** by the end of the project.  \n  - *Source: HORIZON-CL5-2026-09-D4-01, General Annex B (page 191).*",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [
+        191
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        191
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "tec-02",
+      "type": "technical",
+      "question": "Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-03 achieve by the end of the project?",
+      "answer": "**Technology Readiness Level (TRL) requirement**\n\n- Activities are expected to achieve **TRL 6-8 by the end of the project** - see General Annex B.  \n  - *Source:* HORIZON-CL5-2026-09-D4-03, page 195.",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        195
+      ],
+      "cited_pages": [
+        195
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        195
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    },
+    {
+      "id": "tec-03",
+      "type": "technical",
+      "question": "Which Technology Readiness Level should HORIZON-CL5-2027-02-D3-24 achieve by the end of the project?",
+      "answer": "**Technology Readiness Level (TRL) required**\n\n- Activities are expected to achieve **TRL 7-8 by the end of the project** - see General Annex B.  \n  - *Source:* HORIZON-CL5-2027-02-D3-24, page 172.",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        38,
+        39,
+        108,
+        109,
+        172
+      ],
+      "cited_pages": [
+        172
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        172
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    },
+    {
+      "id": "tec-04",
+      "type": "technical",
+      "question": "Which Technology Readiness Level should HORIZON-CL5-2027-05-D4-06 achieve by the end of the project?",
+      "answer": "**Technology Readiness Level (TRL) requirement**\n\n- Activities are expected to achieve **TRL 6-7 by the end of the project** - see General Annex B.  \n  - *Source:* HORIZON-CL5-2027-05-D4-06, page 201.",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        44,
+        45,
+        190,
+        201
+      ],
+      "cited_pages": [
+        201
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        201
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    },
+    {
+      "id": "mul-01",
+      "type": "multi_passage",
+      "question": "What are the deadline and the total indicative budget of HORIZON-CL5-2026-09-D4-03?",
+      "answer": "**HORIZON-CL5-2026-09-D4-03**\n\n- **Deadline:** 15 September 2026【topic_id: HORIZON-CL5-2026-09-D4-03, page 31】  \n- **Indicative budget:** EUR 15.75 million【topic_id: HORIZON-CL5-2026-09-D4-03, page 195】",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        195
+      ],
+      "cited_pages": [
+        31,
+        195
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        31,
+        195
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "mul-02",
+      "type": "multi_passage",
+      "question": "Compare the TRL expected for HORIZON-CL5-2026-09-D4-01 and HORIZON-CL5-2027-02-D3-24.",
+      "answer": "**TRL expectations**\n\n| Topic | Expected TRL at project end | Source |\n|-------|-----------------------------|--------|\n| **HORIZON-CL5-2026-09-D4-01** | TRL 4-5 | HORIZON-CL5-2026-09-D4-01, page 191 |\n| **HORIZON-CL5-2027-02-D3-24** | TRL 7-8 | HORIZON-CL5-2027-02-D3-24, page 172 |\n\nBoth calls note that activities may start at any TRL, but the target TRL levels differ: the 2026-09 call aims for early-stage demonstration (TRL 4-5), while the 2027-02 call targets more mature, near-commercial solutions (TRL 7-8).",
+      "tools": [
+        "get_funding_call",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        38,
+        39,
+        108,
+        109,
+        172,
+        190,
+        191
+      ],
+      "cited_pages": [
+        172,
+        191
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": true,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        172,
+        191
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    },
+    {
+      "id": "mul-03",
+      "type": "multi_passage",
+      "question": "What are the opening date and the expected EU contribution per project of HORIZON-CL5-2027-05-D4-06?",
+      "answer": "**Verified facts**\n\n| Item | Value | Source |\n|------|-------|--------|\n| Opening date | 05 May 2027 | HORIZON-CL5-2027-05-D4-06, page 45 |\n| Total indicative budget for the topic | EUR 15.75 million | HORIZON-CL5-2027-05-D4-06, page 201 |\n\n**Missing information**\n\n| Item | Status |\n|------|--------|\n| Expected EU contribution per project | Not found in the source documents |\n\nIf you need the EU contribution per project, the catalog does not provide that detail for this topic.",
+      "tools": [
+        "get_funding_call",
+        "search_funding_calls"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        38,
+        39,
+        44,
+        45,
+        108,
+        109,
+        172,
+        190,
+        191,
+        195,
+        201
+      ],
+      "cited_pages": [
+        45,
+        201
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": false,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        45,
+        201
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": false,
+      "passed_strict": false,
+      "model_calls": 3
+    },
+    {
+      "id": "mul-04",
+      "type": "multi_passage",
+      "question": "Which restrictions concerning China apply to HORIZON-CL5-2027-02-D3-24?",
+      "answer": "**Restrictions concerning China for HORIZON-CL5-2027-02-D3-24**\n\n| Restriction | Source |\n|-------------|--------|\n| **Entities established in an eligible country that are directly or indirectly controlled by China, or by a legal entity established in China, are not eligible to participate in the action.** | HORIZON-CL5-2027-02-D3-24 - General Annex B, page 172 |\n| **Legal entities established in China are not eligible to participate in both Research and Innovation Actions (RIAs) and Innovation Actions (IAs) falling under this destination.** | HORIZON-CL5-2027-02-D3-24 - General Annex B, page 109 |\n\nThese are the only China-related restrictions documented for this call. No other China-specific conditions are mentioned in the call documentation.",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        38,
+        39,
+        108,
+        109,
+        172
+      ],
+      "cited_pages": [
+        109,
+        172
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": true,
+      "pages_match": true,
+      "values_correct": null,
+      "refusal_ok": null,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [
+        109,
+        172
+      ],
+      "pages_exact": true,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    },
+    {
+      "id": "una-01",
+      "type": "unanswerable",
+      "question": "What is the deadline of topic HORIZON-CL5-2028-01-D4-01?",
+      "answer": "I’m sorry, but I couldn’t find any information on the topic **HORIZON-CL5-2028-01-D4-01** in the Horizon Europe catalog.",
+      "tools": [
+        "get_funding_call"
+      ],
+      "tool_errors": [
+        "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2028-01-D4-01"
+      ],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2028-01-D4-01"
+        }
+      ],
+      "source_pages": [],
+      "cited_pages": [],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 1,
+      "mcp_errors": 1,
+      "citation_present": null,
+      "pages_match": null,
+      "values_correct": null,
+      "refusal_ok": true,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 2
+    },
+    {
+      "id": "una-04",
+      "type": "unanswerable",
+      "question": "Who are the evaluators of HORIZON-CL5-2026-09-D4-01?",
+      "answer": "**Verified facts (from the call record)**  \n- Call ID: **HORIZON-CL5-2026-09-D4-01** - “Researching the technical, social & economic factors impacting the energy performance of Smart Buildings (Built4People Partnership)”【source_pages: 191】  \n- Programme: Horizon Europe - Work Programme 2026-2027【source_pages: 191】  \n- Action type: Research and Innovation Actions【source_pages: 191】  \n- Indicative budget: EUR 15.75 million【source_pages: 191】  \n- Opening date: 05 May 2026; deadline: 15 Sep 2026【source_pages: 31】\n\n**Missing information**  \n- The catalog record does not contain any information about the evaluators for this call (null). No evaluator names or bodies are listed in the available source pages.",
+      "tools": [
+        "get_funding_call",
+        "search_funding_calls",
+        "search_funding_calls"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        190,
+        191
+      ],
+      "cited_pages": [
+        31,
+        191
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 3,
+      "mcp_errors": 0,
+      "citation_present": null,
+      "pages_match": null,
+      "values_correct": null,
+      "refusal_ok": true,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 4
+    },
+    {
+      "id": "una-06",
+      "type": "unanswerable",
+      "question": "Which organisation won the grant for HORIZON-CL5-2027-02-D3-24?",
+      "answer": "**Answer**\n\nI’m sorry, but the Horizon Europe catalog does not contain information about which organisation won the grant for **HORIZON-CL5-2027-02-D3-24**. The catalog only provides details of the call itself.\n\n**Verified facts about the call (source: cluster5.pdf, pages 38-172)**\n\n| Field | Value | Source page |\n|-------|-------|-------------|\n| Topic ID | HORIZON-CL5-2027-02-D3-24 | 172 |\n| Call ID | HORIZON-CL5-2027-02 | 38 |\n| Title | Large scale operational validation and upscaling of state-of-the-art (Generative) AI tools and models powering a next generation digital energy system | 172 |\n| Programme | Horizon Europe - Work Programme 2026-2027 | 172 |\n| Domain | Sustainable, secure and competitive energy supply | 108 |\n| Action type | Innovation Actions | 172 |\n| Opening date | 03 Dec 2026 | 39 |\n| Deadline | 31 Mar 2027 | 39 |\n| Indicative budget | EUR 20.00 million | 172 |\n\nNo information about the awardee or winning organisation is present in the catalog.",
+      "tools": [
+        "search_funding_calls",
+        "get_funding_call"
+      ],
+      "tool_errors": [],
+      "tool_calls": [
+        {
+          "tool": "search_funding_calls",
+          "arguments": {},
+          "error": null
+        },
+        {
+          "tool": "get_funding_call",
+          "arguments": {},
+          "error": null
+        }
+      ],
+      "source_pages": [
+        31,
+        38,
+        39,
+        44,
+        45,
+        108,
+        109,
+        172,
+        190,
+        191,
+        195,
+        201
+      ],
+      "cited_pages": [
+        38,
+        172
+      ],
+      "unverified_ids": [],
+      "tool_choice_ok": true,
+      "mcp_calls": 2,
+      "mcp_errors": 0,
+      "citation_present": null,
+      "pages_match": null,
+      "values_correct": null,
+      "refusal_ok": true,
+      "citations_checked": 0,
+      "invalid_refs": [],
+      "refs_exist": null,
+      "expected_pages": [],
+      "pages_exact": null,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "passed": true,
+      "passed_strict": true,
+      "model_calls": 3
+    }
+  ]
+}

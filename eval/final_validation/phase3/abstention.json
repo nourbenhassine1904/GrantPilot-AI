@@ -1,0 +1,1726 @@
+[
+  {
+    "id": "gen-01",
+    "answerable": true,
+    "question": "What do the General Annexes of the Horizon Europe work programme set out?",
+    "all_sections_present": true,
+    "cosines": [
+      0.87383944,
+      0.87383944,
+      0.87383944,
+      0.78919905,
+      0.87383944
+    ],
+    "best": 0.87383944,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.8738,
+    "best_text": null
+  },
+  {
+    "id": "gen-02",
+    "answerable": true,
+    "question": "By how much has the number of topics been reduced compared with the Work Programme 2023-2024?",
+    "all_sections_present": true,
+    "cosines": [
+      0.68762696,
+      0.4517222,
+      0.44214112,
+      0.44610137,
+      0.4357388
+    ],
+    "best": 0.68762696,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6876,
+    "best_text": null
+  },
+  {
+    "id": "gen-03",
+    "answerable": true,
+    "question": "What share of the call budget of the 2026-2027 work programme is implemented through lump sums?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6495627,
+      0.59415233,
+      0.625679,
+      0.5891155,
+      0.5732594
+    ],
+    "best": 0.6495627,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6496,
+    "best_text": null
+  },
+  {
+    "id": "gen-04",
+    "answerable": true,
+    "question": "How many call topics use a two-stage evaluation?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6707983,
+      0.5681598,
+      0.6245972,
+      0.5519246,
+      0.5029572
+    ],
+    "best": 0.6707983,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6708,
+    "best_text": null
+  },
+  {
+    "id": "gen-05",
+    "answerable": true,
+    "question": "What is the indicative budget of the horizontal call R&I in Support of the Clean Industrial Deal?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5426754,
+      0.5333402,
+      0.4817765,
+      0.4732284,
+      0.5409372
+    ],
+    "best": 0.5426754,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5427,
+    "best_text": null
+  },
+  {
+    "id": "gen-06",
+    "answerable": true,
+    "question": "What is the indicative budget of the AI in Science horizontal call?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5213789,
+      0.52785075,
+      0.51846254,
+      0.5168077,
+      0.4975838
+    ],
+    "best": 0.52785075,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5708,
+    "best_text": null
+  },
+  {
+    "id": "gen-07",
+    "answerable": true,
+    "question": "How much are the EU and associated countries investing through this work programme?",
+    "all_sections_present": true,
+    "cosines": [
+      0.62029874,
+      null,
+      0.6092811,
+      null,
+      0.6029673
+    ],
+    "best": 0.62029874,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6203,
+    "best_text": null
+  },
+  {
+    "id": "gen-08",
+    "answerable": true,
+    "question": "Where can applicants find the topics currently open for applications?",
+    "all_sections_present": true,
+    "cosines": [
+      0.40857735,
+      0.42535985,
+      0.31917304,
+      0.33976355,
+      0.28170556
+    ],
+    "best": 0.42535985,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.4254,
+    "best_text": null
+  },
+  {
+    "id": "gen-09",
+    "answerable": true,
+    "question": "What is the indicative budget of the Bridging Actions 2027 call?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6041821,
+      0.58373433,
+      0.5782682,
+      0.63051456,
+      0.6438454
+    ],
+    "best": 0.6438454,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6438,
+    "best_text": null
+  },
+  {
+    "id": "gen-10",
+    "answerable": true,
+    "question": "What is the total funding linked to the Choose Europe for Science initiative?",
+    "all_sections_present": true,
+    "cosines": [
+      0.72675365,
+      0.702551,
+      0.6411135,
+      0.6010861,
+      0.6109039
+    ],
+    "best": 0.72675365,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7268,
+    "best_text": null
+  },
+  {
+    "id": "gen-11",
+    "answerable": true,
+    "question": "How are full applications scored and what are the evaluation thresholds?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4180594,
+      0.44439128,
+      0.4092522,
+      0.53027433,
+      0.40463638
+    ],
+    "best": 0.53027433,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5303,
+    "best_text": null
+  },
+  {
+    "id": "eli-01",
+    "answerable": true,
+    "question": "What is the minimum consortium composition required in Horizon Europe actions?",
+    "all_sections_present": true,
+    "cosines": [
+      0.66853344,
+      0.67895126,
+      0.6658324,
+      0.6363801,
+      0.61131155
+    ],
+    "best": 0.67895126,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.679,
+    "best_text": null
+  },
+  {
+    "id": "eli-02",
+    "answerable": true,
+    "question": "Do affiliated entities count towards the minimum consortium composition?",
+    "all_sections_present": true,
+    "cosines": [
+      0.62320054,
+      0.6166627,
+      0.56952137,
+      0.5227621,
+      0.52145565
+    ],
+    "best": 0.62320054,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6232,
+    "best_text": null
+  },
+  {
+    "id": "eli-03",
+    "answerable": true,
+    "question": "Are legal entities established in China eligible to participate in Horizon Europe Innovation Actions?",
+    "all_sections_present": true,
+    "cosines": [
+      0.83290994,
+      0.691669,
+      0.7091499,
+      0.7235768,
+      0.6668693
+    ],
+    "best": 0.83290994,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.8329,
+    "best_text": null
+  },
+  {
+    "id": "eli-04",
+    "answerable": true,
+    "question": "Can legal entities established in Russia or Belarus participate in Horizon Europe actions?",
+    "all_sections_present": true,
+    "cosines": [
+      0.68611497,
+      0.6817666,
+      0.58610964,
+      0.5228448,
+      0.51456726
+    ],
+    "best": 0.68611497,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6861,
+    "best_text": null
+  },
+  {
+    "id": "eli-05",
+    "answerable": true,
+    "question": "Is a validated PIC required to submit an application?",
+    "all_sections_present": true,
+    "cosines": [
+      0.44023728,
+      0.42538112,
+      0.29613334,
+      0.23357663,
+      0.26705664
+    ],
+    "best": 0.44023728,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.4402,
+    "best_text": null
+  },
+  {
+    "id": "eli-06",
+    "answerable": true,
+    "question": "Can the Joint Research Centre take part in preparing and submitting a proposal?",
+    "all_sections_present": true,
+    "cosines": [
+      0.55913866,
+      0.57623774,
+      0.5633244,
+      0.52081263,
+      0.53339887
+    ],
+    "best": 0.57623774,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5762,
+    "best_text": null
+  },
+  {
+    "id": "eli-07",
+    "answerable": true,
+    "question": "Are entities established in the United Kingdom eligible for Horizon Europe funding?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6767025,
+      0.6621605,
+      0.6134704,
+      0.5895457,
+      0.5965416
+    ],
+    "best": 0.6767025,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.707,
+    "best_text": null
+  },
+  {
+    "id": "eli-08",
+    "answerable": true,
+    "question": "Can an entity that is not eligible for funding still take part in a project?",
+    "all_sections_present": true,
+    "cosines": [
+      0.49819368,
+      0.5785197,
+      0.45841217,
+      0.45356524,
+      0.44119048
+    ],
+    "best": 0.5785197,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5785,
+    "best_text": null
+  },
+  {
+    "id": "eli-09",
+    "answerable": true,
+    "question": "Which entities are excluded from HORIZON-CL5-2027-05-D4-06 under the restriction on control in critical technology areas?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5158867,
+      0.504237,
+      0.51939476,
+      null,
+      null
+    ],
+    "best": 0.51939476,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6769,
+    "best_text": null
+  },
+  {
+    "id": "eli-10",
+    "answerable": true,
+    "question": "Can the JRC participate in HORIZON-CL5-2026-09-D4-01, and in which role?",
+    "all_sections_present": true,
+    "cosines": [
+      0.50116897,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": 0.50116897,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.611,
+    "best_text": null
+  },
+  {
+    "id": "eli-11",
+    "answerable": true,
+    "question": "Are legal entities established in China eligible for actions under the destination Efficient, sustainable and inclusive energy use?",
+    "all_sections_present": true,
+    "cosines": [
+      0.71864724,
+      0.55211127,
+      0.56645197,
+      0.6245532,
+      0.6419672
+    ],
+    "best": 0.71864724,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7186,
+    "best_text": null
+  },
+  {
+    "id": "eli-12",
+    "answerable": true,
+    "question": "Which Chinese universities are excluded from all actions of the work programme?",
+    "all_sections_present": true,
+    "cosines": [
+      0.62974375,
+      0.49577948,
+      0.34727228,
+      0.42245495,
+      null
+    ],
+    "best": 0.62974375,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6297,
+    "best_text": null
+  },
+  {
+    "id": "dat-01",
+    "answerable": true,
+    "question": "What is the deadline of topic HORIZON-CL5-2026-09-D4-01?",
+    "all_sections_present": true,
+    "cosines": [
+      0.43646735,
+      0.47878867,
+      null,
+      null,
+      null
+    ],
+    "best": 0.47878867,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6364,
+    "best_text": null
+  },
+  {
+    "id": "dat-02",
+    "answerable": true,
+    "question": "When does call HORIZON-CL5-2026-09 open?",
+    "all_sections_present": true,
+    "cosines": [
+      0.37677056,
+      0.3933013,
+      0.34053746,
+      null
+    ],
+    "best": 0.3933013,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5828,
+    "best_text": null
+  },
+  {
+    "id": "dat-03",
+    "answerable": true,
+    "question": "What is the deadline of topic HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4404081,
+      0.4877379,
+      0.4587497,
+      0.4360329,
+      null
+    ],
+    "best": 0.4877379,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6518,
+    "best_text": null
+  },
+  {
+    "id": "dat-04",
+    "answerable": true,
+    "question": "When does call HORIZON-CL5-2027-02 open?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3901194,
+      0.34806505,
+      0.3760116,
+      0.365567,
+      null
+    ],
+    "best": 0.3901194,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5833,
+    "best_text": null
+  },
+  {
+    "id": "dat-05",
+    "answerable": true,
+    "question": "What is the deadline of topic HORIZON-CL5-2027-05-D4-06?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4334411,
+      0.42249584,
+      0.4999246,
+      0.43206924,
+      null
+    ],
+    "best": 0.4999246,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6411,
+    "best_text": null
+  },
+  {
+    "id": "dat-06",
+    "answerable": true,
+    "question": "What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-01?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5655329,
+      0.4673502,
+      0.51609886,
+      null,
+      null
+    ],
+    "best": 0.5655329,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7721,
+    "best_text": null
+  },
+  {
+    "id": "dat-07",
+    "answerable": true,
+    "question": "What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5880179,
+      0.5001198,
+      0.568946,
+      0.472441,
+      null
+    ],
+    "best": 0.5880179,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.77,
+    "best_text": null
+  },
+  {
+    "id": "dat-08",
+    "answerable": true,
+    "question": "What is the total indicative budget of topic HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.54624724,
+      0.51173997,
+      0.51787263,
+      0.51197124,
+      0.47927922
+    ],
+    "best": 0.54624724,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7548,
+    "best_text": null
+  },
+  {
+    "id": "dat-09",
+    "answerable": true,
+    "question": "What is the total indicative budget of topic HORIZON-CL5-2027-05-D4-06?",
+    "all_sections_present": true,
+    "cosines": [
+      0.60096365,
+      0.4959312,
+      null,
+      null,
+      null
+    ],
+    "best": 0.60096365,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7639,
+    "best_text": null
+  },
+  {
+    "id": "dat-10",
+    "answerable": true,
+    "question": "What EU contribution per project is expected for HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.64208674,
+      0.6143111,
+      null,
+      null,
+      null
+    ],
+    "best": 0.64208674,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7626,
+    "best_text": null
+  },
+  {
+    "id": "dat-11",
+    "answerable": true,
+    "question": "What EU contribution per project is expected for HORIZON-CL5-2026-09-D4-01?",
+    "all_sections_present": true,
+    "cosines": [
+      0.61002946,
+      0.6414268,
+      null,
+      null,
+      null
+    ],
+    "best": 0.6414268,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7587,
+    "best_text": null
+  },
+  {
+    "id": "dat-12",
+    "answerable": true,
+    "question": "What is the overall indicative budget of call HORIZON-CL5-2026-09?",
+    "all_sections_present": true,
+    "cosines": [
+      0.49704635,
+      null,
+      null,
+      null
+    ],
+    "best": 0.49704635,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.722,
+    "best_text": null
+  },
+  {
+    "id": "dat-13",
+    "answerable": true,
+    "question": "What is the overall indicative budget of call HORIZON-CL5-2027-05?",
+    "all_sections_present": true,
+    "cosines": [
+      0.55585337,
+      0.5506761,
+      null,
+      null
+    ],
+    "best": 0.55585337,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7198,
+    "best_text": null
+  },
+  {
+    "id": "dat-14",
+    "answerable": true,
+    "question": "How many projects are expected to be funded under HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5778608,
+      0.54919803,
+      0.63545513,
+      null,
+      null
+    ],
+    "best": 0.63545513,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.678,
+    "best_text": null
+  },
+  {
+    "id": "dat-15",
+    "answerable": true,
+    "question": "What is the maximum funding rate for an Innovation action?",
+    "all_sections_present": true,
+    "cosines": [
+      0.67140317,
+      0.50723654,
+      0.5305196,
+      0.55004174,
+      0.5127042
+    ],
+    "best": 0.67140317,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6714,
+    "best_text": null
+  },
+  {
+    "id": "dat-16",
+    "answerable": true,
+    "question": "How long after the submission deadline are applicants informed of the evaluation outcome?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6871561,
+      0.40654206,
+      0.5417657,
+      0.5449654,
+      0.36982724
+    ],
+    "best": 0.6871561,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6872,
+    "best_text": null
+  },
+  {
+    "id": "tec-01",
+    "answerable": true,
+    "question": "Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-01 achieve by the end of the project?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5197544,
+      0.5720041,
+      null,
+      null,
+      null
+    ],
+    "best": 0.5720041,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6412,
+    "best_text": null
+  },
+  {
+    "id": "tec-02",
+    "answerable": true,
+    "question": "Which Technology Readiness Level should HORIZON-CL5-2026-09-D4-03 achieve by the end of the project?",
+    "all_sections_present": true,
+    "cosines": [
+      0.51475775,
+      0.5795523,
+      null,
+      null,
+      null
+    ],
+    "best": 0.5795523,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6473,
+    "best_text": null
+  },
+  {
+    "id": "tec-03",
+    "answerable": true,
+    "question": "Which Technology Readiness Level should HORIZON-CL5-2027-02-D3-24 achieve by the end of the project?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5508108,
+      0.50293636,
+      0.56472707,
+      0.5152556,
+      null
+    ],
+    "best": 0.56472707,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6492,
+    "best_text": null
+  },
+  {
+    "id": "tec-04",
+    "answerable": true,
+    "question": "Which Technology Readiness Level should HORIZON-CL5-2027-05-D4-06 achieve by the end of the project?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5488007,
+      0.5510671,
+      0.49557865,
+      null,
+      null
+    ],
+    "best": 0.5510671,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6445,
+    "best_text": null
+  },
+  {
+    "id": "tec-05",
+    "answerable": true,
+    "question": "In how many categories of existing buildings must the findings of HORIZON-CL5-2026-09-D4-01 be validated?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6176646,
+      0.46876895,
+      0.46100113,
+      0.4646898,
+      null
+    ],
+    "best": 0.6176646,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.708,
+    "best_text": null
+  },
+  {
+    "id": "tec-06",
+    "answerable": true,
+    "question": "In how many large scale pilots must the platforms of HORIZON-CL5-2026-09-D4-03 be validated?",
+    "all_sections_present": true,
+    "cosines": [
+      0.40139344,
+      0.37563995,
+      0.37392923,
+      0.3627705,
+      null
+    ],
+    "best": 0.40139344,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6174,
+    "best_text": null
+  },
+  {
+    "id": "tec-07",
+    "answerable": true,
+    "question": "Which size of IT rooms or edge data centres does HORIZON-CL5-2027-05-D4-06 target?",
+    "all_sections_present": true,
+    "cosines": [
+      0.39675057,
+      0.41595966,
+      0.4154086,
+      0.38733813,
+      0.3199805
+    ],
+    "best": 0.41595966,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5058,
+    "best_text": null
+  },
+  {
+    "id": "tec-08",
+    "answerable": true,
+    "question": "Where should the demonstrators of HORIZON-CL5-2027-05-D4-06 be located?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3121694,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": 0.3121694,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5032,
+    "best_text": null
+  },
+  {
+    "id": "tec-09",
+    "answerable": true,
+    "question": "What does TRL 6 mean according to the General Annexes?",
+    "all_sections_present": true,
+    "cosines": [
+      0.57384866,
+      0.55364245,
+      0.5939586,
+      0.62361246,
+      0.5485307
+    ],
+    "best": 0.62361246,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6236,
+    "best_text": null
+  },
+  {
+    "id": "tec-10",
+    "answerable": true,
+    "question": "What is the page limit of a full application for a Research and Innovation action using lump sum funding?",
+    "all_sections_present": true,
+    "cosines": [
+      0.83977664,
+      0.58509564,
+      0.5827098,
+      0.59033144,
+      0.5199814
+    ],
+    "best": 0.83977664,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.8398,
+    "best_text": null
+  },
+  {
+    "id": "tec-11",
+    "answerable": true,
+    "question": "Which disciplines must contribute to HORIZON-CL5-2026-09-D4-01?",
+    "all_sections_present": true,
+    "cosines": [
+      0.52626145,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": 0.52626145,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6541,
+    "best_text": null
+  },
+  {
+    "id": "tec-12",
+    "answerable": true,
+    "question": "What must projects funded under HORIZON-CL5-2027-02-D3-24 validate and scale?",
+    "all_sections_present": true,
+    "cosines": [
+      0.54980755,
+      0.54714155,
+      0.60675937,
+      null,
+      null
+    ],
+    "best": 0.60675937,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6367,
+    "best_text": null
+  },
+  {
+    "id": "mul-01",
+    "answerable": true,
+    "question": "What are the deadline and the total indicative budget of HORIZON-CL5-2026-09-D4-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.58317965,
+      0.61013824,
+      0.5768454,
+      null,
+      null
+    ],
+    "best": 0.61013824,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7488,
+    "best_text": null
+  },
+  {
+    "id": "mul-02",
+    "answerable": true,
+    "question": "Compare the TRL expected for HORIZON-CL5-2026-09-D4-01 and HORIZON-CL5-2027-02-D3-24.",
+    "all_sections_present": true,
+    "cosines": [
+      0.39982337,
+      0.45524064,
+      0.3340222,
+      0.4486357,
+      null
+    ],
+    "best": 0.45524064,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6664,
+    "best_text": null
+  },
+  {
+    "id": "mul-03",
+    "answerable": true,
+    "question": "What are the opening date and the expected EU contribution per project of HORIZON-CL5-2027-05-D4-06?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6571079,
+      0.5633463,
+      0.57509345,
+      null,
+      null
+    ],
+    "best": 0.6571079,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6937,
+    "best_text": null
+  },
+  {
+    "id": "mul-04",
+    "answerable": true,
+    "question": "Which restrictions concerning China apply to HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5073331,
+      0.49277717,
+      0.49473673,
+      0.4815488,
+      null
+    ],
+    "best": 0.5073331,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6551,
+    "best_text": null
+  },
+  {
+    "id": "mul-05",
+    "answerable": true,
+    "question": "For an Innovation action using lump sum funding, what are the maximum funding rate and the page limit?",
+    "all_sections_present": true,
+    "cosines": [
+      0.7707784,
+      0.60899264,
+      0.5524578,
+      0.56757176,
+      0.5560214
+    ],
+    "best": 0.7707784,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7708,
+    "best_text": null
+  },
+  {
+    "id": "mul-06",
+    "answerable": true,
+    "question": "Which TRL must HORIZON-CL5-2027-05-D4-06 reach and what does the upper level mean according to the General Annexes?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5215904,
+      0.47411263,
+      null,
+      null,
+      null
+    ],
+    "best": 0.5215904,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6452,
+    "best_text": null
+  },
+  {
+    "id": "mul-07",
+    "answerable": true,
+    "question": "Which call does HORIZON-CL5-2026-09-D4-01 belong to and what is the overall indicative budget of that call?",
+    "all_sections_present": true,
+    "cosines": [
+      0.46928278,
+      0.47661814,
+      null,
+      null,
+      null
+    ],
+    "best": 0.47661814,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7059,
+    "best_text": null
+  },
+  {
+    "id": "una-01",
+    "answerable": false,
+    "question": "What is the deadline of topic HORIZON-CL5-2028-01-D4-01?",
+    "all_sections_present": false,
+    "cosines": [],
+    "best": null,
+    "abstain": true,
+    "top_cosine_unrestricted": 0.6425,
+    "best_text": null
+  },
+  {
+    "id": "una-02",
+    "answerable": false,
+    "question": "What was the success rate of proposals in the 2025 Cluster 5 calls?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4818815,
+      0.4953482,
+      0.4508534,
+      0.47411758,
+      0.4426081
+    ],
+    "best": 0.4953482,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5205,
+    "best_text": "Horizon Europe - Work programme 2026-2027\n                             General Annexes\n  Agreements                                and impacts specified      brings together the\n  (FPA)                                              in the work               necessary expertise.\n                                             programme.\n                                                                                               - Potential for long-term\n                                                                             cooperation among\n                                                                                           participants.\n\n\n\nScores and weighting\n\nEvaluation scores will be awarded for the criteria, and not for the different aspects listed in the table.\nFor full applications, each criterion will be scored out of 5. The threshold for individual criteria will\nbe 3. The overall threshold, applying to the sum of the three individual scores, will be 10.\nTo determine the ranking for ‘Innovation actions’, the score for ‘Impact’ will be given a weight of\n1.5.\nProposals that pass the individual threshold AND the overall threshold will be considered for\nfunding, within the limits of the available call budget. Other proposals will be rejected.\n\nTwo-stage calls"
+  },
+  {
+    "id": "una-03",
+    "answerable": false,
+    "question": "What hourly rate should be used for researcher personnel costs in Germany?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3907508,
+      0.38395563,
+      0.3583517,
+      0.3449461,
+      0.34481657
+    ],
+    "best": 0.3907508,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.4168,
+    "best_text": "– specific unit costs (if provided for in the specific call/topic conditions; see also Annex\n             2a of the grant agreement);\n    – flat-rate (i.e. costs calculated by applying a percentage fixed in advance to other types of\n         eligible costs) for:\n         – indirect costs (25% flat-rate of the total eligible direct costs, excluding eligible direct\n                costs for subcontracting, financial support to third parties and any unit costs or lump\n            sums which include indirect costs);\n    – lump sum (i.e. a global amount deemed to cover all costs of the action or a specific category\n        of costs, if provided for in the specific call/topic conditions).\nWithin a grant, different forms of costs can be used.\nCosts can also be declared under several EU Synergy grants, if the cumulative funding under the\ngrants does not exceed 100% of the eligible costs and the contributions declared to them."
+  },
+  {
+    "id": "una-04",
+    "answerable": false,
+    "question": "Who are the evaluators of HORIZON-CL5-2026-09-D4-01?",
+    "all_sections_present": true,
+    "cosines": [
+      0.49955875,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": 0.49955875,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6264,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                     Climate, Energy and Mobility\n\nHORIZON-CL5-2026-09-D3-03: Innovative  IA      93.00    Around      1\ntechnologies and solutions to improve wind                    93.00\nenergy  systems  supporting  the  Strategic\nEnergy Technology (SET) Plan on wind\n\nEfficient, sustainable and inclusive energy use\n\nHORIZON-CL5-2026-09-D4-01:          RIA    15.75    Around      3\nResearching the technical, social & economic                    5.25\nfactors impacting the energy performance of\nSmart Buildings (Built4People Partnership)\n\nHORIZON-CL5-2026-09-D4-02:     Low  IA      28.00    Around      4\ndisturbance  prefabrication  approaches  for                    7.00\ndeep renovation  of  multi-storey  buildings\n(Built4People Partnership)\n\nHORIZON-CL5-2026-09-D4-03: Advanced  IA      15.75    Around      3\ndata platforms to integrate whole life carbon                    5.25\nin building information tools, assessments,\nand certification (Built4People Partnership)"
+  },
+  {
+    "id": "una-05",
+    "answerable": false,
+    "question": "What is the Erasmus+ budget for student mobility in 2027?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5355168,
+      0.5099255,
+      0.4650535,
+      0.49010053,
+      0.44804287
+    ],
+    "best": 0.5355168,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5355,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                     Climate, Energy and Mobility\n\nEstimated total budget                                        1136.67      873.82\n\n\n\n\n\n                                           Part 8 - Page 348 of 348"
+  },
+  {
+    "id": "una-06",
+    "answerable": false,
+    "question": "Which organisation won the grant for HORIZON-CL5-2027-02-D3-24?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4977441,
+      0.5414144,
+      0.49500397,
+      null,
+      null
+    ],
+    "best": 0.5414144,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6408,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                      Climate, Energy and Mobility\n\n HORIZON-CL5-2027-02-D3-33:       CSA       0.38     Around      1\n Support to the SET Plan stakeholders’                       0.38\n groups in geothermal energy\n\n HORIZON-CL5-2027-02-D3-24:  Large  IA         20.00    Around      2\n scale operational validation and upscaling                       10.00\n of state-of-the-art (Generative) AI tools\n and models powering a next generation\n digital energy system\n\n HORIZON-CL5-2027-02-D3-30:        IA         16.00    Around      2\n Advancements in Direct Air Capture                            8.00\n\n Overall indicative budget                           222.98\n\n General conditions relating to this call\n\n Admissibility conditions                  The conditions are described  in General\n                                     Annex A.\n\n Eligibility conditions                     The conditions are described  in General\n                                     Annex B.\n\n Financial and operational capacity and      The criteria are described in General Annex\n exclusion                                 C.\n\n Award criteria                          The criteria are described in General Annex\n                                         D.\n\n Documents                            The documents are described in General\n                                     Annex E.\n\n Procedure                             The  procedure  is  described  in  General\n                                     Annex F."
+  },
+  {
+    "id": "una-07",
+    "answerable": false,
+    "question": "What is the email address of the National Contact Point in Tunisia?",
+    "all_sections_present": true,
+    "cosines": [
+      0.24095911,
+      0.22835413,
+      0.22679546,
+      0.2447984,
+      0.3483521
+    ],
+    "best": 0.3483521,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.3484,
+    "best_text": "Getting started\n\n  If you are interested in applying for funding through Horizon Europe, you can find all topics that are\n currently open for applications on the Funding and Tenders Portal, now also accessible via mobile app.\n To help you navigate the application process, the network of National Contact Points is available to\n answer your questions and provide support in your own language.\n\n You can also find out more about the Horizon Europe programme on the Horizon Europe web page.\n\n\n\n\n1 See Council Decision (EU) 2021/764.\n\n\n                                          Page 2 of 14"
+  },
+  {
+    "id": "hld-01",
+    "answerable": true,
+    "question": "What TRL must activities reach by the end of the project in topic HORIZON-CL5-2026-10-D2-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.58554566,
+      0.57165766,
+      0.50272864,
+      null,
+      null
+    ],
+    "best": 0.58554566,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7043,
+    "best_text": null
+  },
+  {
+    "id": "hld-02",
+    "answerable": true,
+    "question": "What is the page limit for proposals in HORIZON-CL5-2026-10-D2-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5223645,
+      0.38324392,
+      null,
+      null,
+      null
+    ],
+    "best": 0.5223645,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6412,
+    "best_text": null
+  },
+  {
+    "id": "hld-03",
+    "answerable": true,
+    "question": "Can the Joint Research Centre take part in HORIZON-CL5-2026-10-D2-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.63416666,
+      0.47812596,
+      null,
+      null,
+      null
+    ],
+    "best": 0.63416666,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6398,
+    "best_text": null
+  },
+  {
+    "id": "hld-04",
+    "answerable": true,
+    "question": "What is the total indicative budget of topic HORIZON-CL5-2027-02-D3-07?",
+    "all_sections_present": true,
+    "cosines": [
+      0.48315445,
+      0.5262408,
+      0.50647753,
+      0.48699918,
+      null
+    ],
+    "best": 0.5262408,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7686,
+    "best_text": null
+  },
+  {
+    "id": "hld-05",
+    "answerable": true,
+    "question": "What TRL is expected at the end of projects under HORIZON-CL5-2027-02-D3-07?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6442267,
+      0.62135243,
+      0.57102406,
+      0.5325934,
+      null
+    ],
+    "best": 0.6442267,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7062,
+    "best_text": null
+  },
+  {
+    "id": "hld-06",
+    "answerable": true,
+    "question": "Are entities controlled from China eligible for the concentrated solar thermal topic HORIZON-CL5-2027-02-D3-07?",
+    "all_sections_present": true,
+    "cosines": [
+      0.55776656,
+      0.5856141,
+      0.5913036,
+      0.4746767,
+      0.4990995
+    ],
+    "best": 0.5913036,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5918,
+    "best_text": null
+  },
+  {
+    "id": "hld-07",
+    "answerable": true,
+    "question": "What TRL must HORIZON-CL5-2026-03-D3-22 projects reach by their end?",
+    "all_sections_present": true,
+    "cosines": [
+      0.659538,
+      0.5763062,
+      0.50945747,
+      null,
+      null
+    ],
+    "best": 0.659538,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.688,
+    "best_text": null
+  },
+  {
+    "id": "hld-08",
+    "answerable": true,
+    "question": "What is the indicative budget of HORIZON-CL5-2026-03-D3-22?",
+    "all_sections_present": true,
+    "cosines": [
+      0.544478,
+      0.65700406,
+      0.49423596,
+      0.5244274,
+      null
+    ],
+    "best": 0.65700406,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6781,
+    "best_text": null
+  },
+  {
+    "id": "hld-09",
+    "answerable": true,
+    "question": "In the wave and tidal energy topic HORIZON-CL5-2027-02-D3-09, what share of EU funding may project management take at most?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6482917,
+      0.66589224,
+      0.645249,
+      0.6347039,
+      0.60479105
+    ],
+    "best": 0.66589224,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6844,
+    "best_text": null
+  },
+  {
+    "id": "hld-10",
+    "answerable": true,
+    "question": "How many demonstration activities must the HORIZON-CL5-2027-02-D3-09 project carry out?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5858503,
+      0.5523337,
+      0.57216704,
+      0.6112476,
+      0.5161133
+    ],
+    "best": 0.6112476,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6845,
+    "best_text": null
+  },
+  {
+    "id": "hld-11",
+    "answerable": true,
+    "question": "For how long after the end of the action can the granting authority object to a transfer of ownership of results in HORIZON-CL5-2026-03-D3-19?",
+    "all_sections_present": true,
+    "cosines": [
+      0.47839737,
+      0.3690915,
+      null,
+      null,
+      null
+    ],
+    "best": 0.47839737,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7133,
+    "best_text": null
+  },
+  {
+    "id": "hld-12",
+    "answerable": true,
+    "question": "What form do eligible costs take in topic HORIZON-CL5-2026-03-D3-19?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4872827,
+      0.46593076,
+      0.55372506,
+      0.43652135,
+      null
+    ],
+    "best": 0.55372506,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5894,
+    "best_text": null
+  },
+  {
+    "id": "hld-13",
+    "answerable": true,
+    "question": "What EU contribution per project is expected for HORIZON-CL5-2026-09-D4-08?",
+    "all_sections_present": true,
+    "cosines": [
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": null,
+    "abstain": true,
+    "top_cosine_unrestricted": 0.7521,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                      Climate, Energy and Mobility\n\n     of the real-life buildings subjected to renovations during their entire life cycle, referencing\n      life cycle stages in EN 15978.\n\nThis topic implements the co-programmed European Partnership on ‘People-centric sustainable\nbuilt environment’ (Built4People). As such, projects resulting from this topic will be expected\nto contribute to the objectives of Built4People, transfer knowledge to its network of innovation\nclusters232 and report on results in support of the monitoring of the Built4People KPIs.\n\nIndustry\n\nProposals are invited against the following topic(s):\n\nHORIZON-CL5-2026-09-D4-08: Full-scale demonstration of heat upgrade solutions in\nindustrial processes\n\n Call: BATTERIES and ENERGY\n\n Specific conditions\n\n Expected EU       The Commission estimates that an EU contribution of around EUR\n contribution per     9.00 million would allow these outcomes to be addressed appropriately.\n project              Nonetheless, this does not preclude submission and selection of a\n                     proposal requesting different amounts."
+  },
+  {
+    "id": "hld-14",
+    "answerable": true,
+    "question": "For how long must the large-scale demonstrations of the CCAM flagship pilot HORIZON-CL5-2026-10-D6-01 run at least?",
+    "all_sections_present": true,
+    "cosines": [
+      0.4661318,
+      0.4928095,
+      0.5141342,
+      0.41115743,
+      0.4550467
+    ],
+    "best": 0.5141342,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5894,
+    "best_text": null
+  },
+  {
+    "id": "hld-15",
+    "answerable": true,
+    "question": "Which SAE automation levels should the CCAM flagship pilot move towards?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6032853,
+      0.59294915,
+      0.5393789,
+      0.51396525,
+      0.47868484
+    ],
+    "best": 0.6032853,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6033,
+    "best_text": null
+  },
+  {
+    "id": "hld-16",
+    "answerable": true,
+    "question": "Which European Partnership does topic HORIZON-CL5-2027-05-D4-07 implement?",
+    "all_sections_present": true,
+    "cosines": [
+      0.62151194,
+      null,
+      null,
+      null,
+      null
+    ],
+    "best": 0.62151194,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7025,
+    "best_text": null
+  },
+  {
+    "id": "hld-17",
+    "answerable": true,
+    "question": "Which standard's life cycle stages are referenced for buildings in HORIZON-CL5-2027-05-D4-07?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6190654,
+      0.59841144,
+      0.58167326,
+      0.5343822,
+      0.40457666
+    ],
+    "best": 0.6190654,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6337,
+    "best_text": null
+  },
+  {
+    "id": "hld-18",
+    "answerable": true,
+    "question": "Where must hydrogen and fuel cell actions funded under Cluster 5 report their progress each year?",
+    "all_sections_present": true,
+    "cosines": [
+      0.62248296,
+      0.60588205,
+      0.60949373,
+      0.5518353,
+      0.5017416
+    ],
+    "best": 0.62248296,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6225,
+    "best_text": null
+  },
+  {
+    "id": "hld-19",
+    "answerable": true,
+    "question": "In how many Cluster 5 topics is the Societal Readiness approach proposed?",
+    "all_sections_present": true,
+    "cosines": [
+      0.78282154,
+      0.63243216,
+      0.6501345,
+      0.6226198,
+      0.6004073
+    ],
+    "best": 0.78282154,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.7828,
+    "best_text": null
+  },
+  {
+    "id": "hld-20",
+    "answerable": true,
+    "question": "Can the opening date of call HORIZON-CL5-2027-05 differ from the envisaged date?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3338614,
+      0.30849537,
+      0.31229457,
+      null
+    ],
+    "best": 0.3338614,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5484,
+    "best_text": null
+  },
+  {
+    "id": "hld-21",
+    "answerable": true,
+    "question": "Which decision defines the lump sum used for eligible costs in HORIZON-CL5-2026-10-D6-03?",
+    "all_sections_present": true,
+    "cosines": [
+      0.43534845,
+      0.45001733,
+      null,
+      null,
+      null
+    ],
+    "best": 0.45001733,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.712,
+    "best_text": null
+  },
+  {
+    "id": "hld-22",
+    "answerable": true,
+    "question": "Does the gender equality plan eligibility criterion apply to private for-profit companies?",
+    "all_sections_present": true,
+    "cosines": [
+      0.59269273,
+      0.50412893,
+      0.54144406,
+      0.5843483,
+      0.32756153
+    ],
+    "best": 0.59269273,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5927,
+    "best_text": null
+  },
+  {
+    "id": "hld-23",
+    "answerable": true,
+    "question": "Can another strategic document replace a gender equality plan?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6960302,
+      0.47076857,
+      0.60546505,
+      0.5843977,
+      0.36643103
+    ],
+    "best": 0.6960302,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.696,
+    "best_text": null
+  },
+  {
+    "id": "hld-24",
+    "answerable": true,
+    "question": "Does an invitation to grant preparation guarantee EU funding?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5953638,
+      0.55963624,
+      0.5717782,
+      0.5172765,
+      0.570611
+    ],
+    "best": 0.5953638,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6234,
+    "best_text": null
+  },
+  {
+    "id": "hld-25",
+    "answerable": true,
+    "question": "Which proposals receive a Seal of Excellence?",
+    "all_sections_present": true,
+    "cosines": [
+      0.571726,
+      0.5026357,
+      0.44294772,
+      0.46307895,
+      0.4144189
+    ],
+    "best": 0.571726,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5717,
+    "best_text": null
+  },
+  {
+    "id": "hld-26",
+    "answerable": true,
+    "question": "Is the funding rate shown in the grant agreement for lump sum grants?",
+    "all_sections_present": true,
+    "cosines": [
+      0.61057436,
+      0.59755933,
+      0.51997054,
+      0.57092774,
+      0.6376404
+    ],
+    "best": 0.6376404,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6376,
+    "best_text": null
+  },
+  {
+    "id": "hld-27",
+    "answerable": true,
+    "question": "Into which phases is the R&D split in a pre-commercial procurement?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6943319,
+      0.6344123,
+      0.63635606,
+      0.6119106,
+      0.5782161
+    ],
+    "best": 0.6943319,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6943,
+    "best_text": null
+  },
+  {
+    "id": "hld-28",
+    "answerable": true,
+    "question": "What share of its 2025-2027 budget does Horizon Europe aim to dedicate to biodiversity?",
+    "all_sections_present": true,
+    "cosines": [
+      0.8474356,
+      0.741911,
+      0.71950006,
+      0.6683693,
+      0.66440284
+    ],
+    "best": 0.8474356,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.8474,
+    "best_text": null
+  },
+  {
+    "id": "hld-29",
+    "answerable": true,
+    "question": "What shares of their budget do the Pillar II and related parts contribute to climate action and to biodiversity?",
+    "all_sections_present": true,
+    "cosines": [
+      0.61110413,
+      0.5309623,
+      0.46147215,
+      0.46919543,
+      0.48307252
+    ],
+    "best": 0.61110413,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6111,
+    "best_text": null
+  },
+  {
+    "id": "hld-30",
+    "answerable": true,
+    "question": "How many expected impacts of the strategic plan do the work programme destinations cover?",
+    "all_sections_present": true,
+    "cosines": [
+      0.6864581,
+      0.5670999,
+      0.5374074,
+      0.49798477,
+      0.4706604
+    ],
+    "best": 0.6864581,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6865,
+    "best_text": null
+  },
+  {
+    "id": "hld-31",
+    "answerable": true,
+    "question": "Compare the TRL targets of HORIZON-CL5-2027-02-D3-07 and HORIZON-CL5-2026-03-D3-22.",
+    "all_sections_present": true,
+    "cosines": [
+      0.43520522,
+      0.44038218,
+      0.36635274,
+      0.44381553,
+      0.41972995
+    ],
+    "best": 0.44381553,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6163,
+    "best_text": null
+  },
+  {
+    "id": "hld-32",
+    "answerable": true,
+    "question": "Do HORIZON-CL5-2026-10-D2-03 and HORIZON-CL5-2026-11-D3-04 both raise the proposal page limit?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5444787,
+      0.4600469,
+      0.46437532,
+      0.5613205,
+      0.44735813
+    ],
+    "best": 0.5613205,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5982,
+    "best_text": null
+  },
+  {
+    "id": "hld-33",
+    "answerable": false,
+    "question": "What hourly rate must be used for personnel costs of researchers based in Germany?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3966118,
+      0.4181156,
+      0.37862733,
+      0.40225673,
+      0.3814988
+    ],
+    "best": 0.4181156,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.4282,
+    "best_text": "– specific unit costs (if provided for in the specific call/topic conditions; see also Annex\n             2a of the grant agreement);\n    – flat-rate (i.e. costs calculated by applying a percentage fixed in advance to other types of\n         eligible costs) for:\n         – indirect costs (25% flat-rate of the total eligible direct costs, excluding eligible direct\n                costs for subcontracting, financial support to third parties and any unit costs or lump\n            sums which include indirect costs);\n    – lump sum (i.e. a global amount deemed to cover all costs of the action or a specific category\n        of costs, if provided for in the specific call/topic conditions).\nWithin a grant, different forms of costs can be used.\nCosts can also be declared under several EU Synergy grants, if the cumulative funding under the\ngrants does not exceed 100% of the eligible costs and the contributions declared to them."
+  },
+  {
+    "id": "hld-34",
+    "answerable": false,
+    "question": "Which EUR/USD exchange rate must applicants use when converting their budget?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3992908,
+      0.42985225,
+      0.4348202,
+      0.40819967,
+      0.43114817
+    ],
+    "best": 0.4348202,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5448,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                      Climate, Energy and Mobility\n\n Expected EU        The Commission estimates that an EU contribution of between EUR\n contribution per       3.50 and 4.00 million would allow these outcomes to be addressed\n project                 appropriately. Nonetheless, this does not preclude submission and\n                         selection of a proposal requesting different amounts.\n\n Indicative budget     The total indicative budget for the topic is EUR 7.50 million.\n\n Type of Action        Research and Innovation Actions\n\n Admissibility        The conditions are described in General Annex A. The following\n conditions             exceptions apply:\n                       Applicants submitting a proposal for a blind evaluation (see General\n                   Annex F) must not disclose their organisation names, acronyms,\n                       logos nor names of personnel in the proposal abstract and Part B of\n                           their first-stage application (see General Annex E)."
+  },
+  {
+    "id": "hld-35",
+    "answerable": false,
+    "question": "When and where is the Cluster 5 info day for the 2027 calls held?",
+    "all_sections_present": true,
+    "cosines": [
+      0.3946864,
+      0.34355122,
+      0.36598182,
+      0.35147095,
+      0.33962125
+    ],
+    "best": 0.3946864,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.4958,
+    "best_text": "from               45.00\n                                            01.020250\n\n HORIZON-CL5-2026-09                                        223.20\n\n                                            from              223.20\n                                            01.020250\n\n\n332     The budget figures given in this table are rounded to two decimal places.\n       The budget amounts are subject to the availability of the appropriations provided for in the general budget\n         of the Union for 2026 and 2027.\n333     The contribution from Cluster 5 for year 2026 is EUR 232.59 million for the Missions work programme\n         part and EUR 42.79 million for the New European Bauhaus Facility work programme part.\n       The contribution from Cluster 5 for year 2027 is EUR 234.97 million for the Missions work programme\n         part and EUR 41.92 million for the New European Bauhaus Facility work programme part.\n\n\n                                            Part 8 - Page 345 of 348"
+  },
+  {
+    "id": "hld-36",
+    "answerable": false,
+    "question": "How many proposals were funded under the CCAM Partnership calls in 2024?",
+    "all_sections_present": true,
+    "cosines": [
+      0.5950371,
+      0.5983882,
+      0.59901726,
+      0.63270605,
+      0.621418
+    ],
+    "best": 0.63270605,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.6327,
+    "best_text": "HORIZON-CL5-2026-10-D6-02: Geopolitical competition and socioeconomic resilience in\n  CCAM: an innovation and policy roadmap for EU leadership (CCAM Partnership) ....... 272\n  HORIZON-CL5-2026-10-D6-03: Generative AI for smarter CCAM: enhancing perception,\n  decision-making, and validation (CCAM Partnership) ...................................................... 276\n  HORIZON-CL5-2027-06-D6-04: Holistic solutions for CCAM integration in critical"
+  },
+  {
+    "id": "hld-37",
+    "answerable": false,
+    "question": "Who chairs the evaluation panel for HORIZON-CL5-2027-02-D3-07?",
+    "all_sections_present": true,
+    "cosines": [
+      0.45441797,
+      0.44649994,
+      null,
+      null,
+      null
+    ],
+    "best": 0.45441797,
+    "abstain": false,
+    "top_cosine_unrestricted": 0.5457,
+    "best_text": "Horizon Europe - Work Programme 2026-2027\n                                      Climate, Energy and Mobility\n\n HORIZON-CL5-2027-02-D3-33:       CSA       0.38     Around      1\n Support to the SET Plan stakeholders’                       0.38\n groups in geothermal energy\n\n HORIZON-CL5-2027-02-D3-24:  Large  IA         20.00    Around      2\n scale operational validation and upscaling                       10.00\n of state-of-the-art (Generative) AI tools\n and models powering a next generation\n digital energy system\n\n HORIZON-CL5-2027-02-D3-30:        IA         16.00    Around      2\n Advancements in Direct Air Capture                            8.00\n\n Overall indicative budget                           222.98\n\n General conditions relating to this call\n\n Admissibility conditions                  The conditions are described  in General\n                                     Annex A.\n\n Eligibility conditions                     The conditions are described  in General\n                                     Annex B.\n\n Financial and operational capacity and      The criteria are described in General Annex\n exclusion                                 C.\n\n Award criteria                          The criteria are described in General Annex\n                                         D.\n\n Documents                            The documents are described in General\n                                     Annex E.\n\n Procedure                             The  procedure  is  described  in  General\n                                     Annex F."
+  }
+]

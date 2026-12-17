@@ -12,6 +12,7 @@ import json
 import re
 import sys
 from dataclasses import dataclass, field
+from datetime import date
 from pathlib import Path
 
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage, ToolMessage
@@ -20,6 +21,7 @@ from langgraph.graph import END, START, MessagesState, StateGraph
 from langgraph.prebuilt import tools_condition
 from mcp import Client
 
+from grantpilot import compliance
 from grantpilot.compliance import ANNEXES
 from grantpilot.config import Settings
 from grantpilot.mcp_client import (
@@ -50,17 +52,86 @@ Rules:
   indicative_number_of_projects is the indicative number of projects expected to be funded.
 - Never state that a user or organisation is eligible; only report the documented conditions.
   For a profile-based eligibility question, call check_eligibility with only the profile facts the user gave;
-  report each criterion's status (SATISFIED / NOT_SATISFIED / INDETERMINATE) with its (document, p. N)
+  leave every other field unset (unset = unknown); never guess a consortium, a country or an organisation type;
+  report each criterion's status (SATISFIED / NOT_SATISFIED / INDETERMINATE / NOT_APPLICABLE; NOT_APPLICABLE
+  means the rule does not concern the profile, never that it is met) with its (document, p. N)
   citation, list what is missing, and repeat the result's disclaimer. For documents to prepare, page limits or
   application parts of a topic, call list_required_documents.
 - Answer without tools only when the question is not about Horizon Europe funding or its documents.
+  Never answer factual questions (contacts, e-mail addresses, names, figures, dates) from memory.
   If the tools return nothing relevant, say the information was not found in the catalog or documents.
+- Never repeat a tool call with the same arguments. Passages about another subject do not answer the question:
+  after at most 2 searches without a relevant passage, stop and say the information was not found in the
+  documents consulted.
 Answer in the language of the question, with short sections or bullet points."""
+MAX_SEARCHES = 3  # search_documents calls per question; later ones are not run
+DUPLICATE_NOTE = ("Not run: same tool and arguments as an earlier call, whose result is above. Answer from it, "
+                  "or say the information was not found.")
+SEARCH_LIMIT_NOTE = (f"Not run: search limit reached ({MAX_SEARCHES} searches). Answer from the passages above, "
+                     "or say the information was not found in the documents consulted.")
+NOT_FOUND = ("The information was not found in the catalog or the documents consulted, so no answer can be given "
+             "from them.")
+# Specific details (e-mail, link, number) in an answer that no tool supported: oot-04 invented an e-mail address.
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+SPECIFIC = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+|https?://|www\.|\d")
 TOPIC_ID = re.compile(r"HORIZON-[A-Z0-9]+-\d{4}-\d{2}-[A-Z0-9]+-\d{2}")
 PAGE_REF = re.compile(r"\bp\.\s*\d+|\bpages?\s+\d+", re.IGNORECASE)
 # "(HORIZON-CL5-2026-09-D4-01, p. 191)", "(topic X, pp. 31, 190)", "(general_annexes.pdf, p. 31)"
 CITATION = re.compile(r"\(([^()]*?),\s*pp?\.\s*(\d+(?:\s*(?:,|and|-)\s*\d+)*)\)", re.IGNORECASE)
 DOCUMENT = re.compile(r"[\w.-]+\.pdf", re.IGNORECASE)
+
+
+# --- profile guard: check_eligibility only receives facts the question states (elp-01, elp-04 invented them) ---
+PROFILE_GUARD_REASON = "not stated in the question: left unknown, so the related criteria stay INDETERMINATE"
+# Adjectives that do not start like the country name (German/Germany, Italian/Italy are matched by prefix).
+DEMONYMS = {"french": "France", "spanish": "Spain", "dutch": "Netherlands", "danish": "Denmark",
+            "swedish": "Sweden", "finnish": "Finland", "polish": "Poland", "greek": "Greece", "irish": "Ireland",
+            "portuguese": "Portugal", "czech": "Czechia", "slovak": "Slovakia", "british": "United Kingdom",
+            "swiss": "Switzerland", "turkish": "Türkiye", "maltese": "Malta", "cypriot": "Cyprus",
+            "luxembourgish": "Luxembourg", "chinese": "China", "norwegian": "Norway", "icelandic": "Iceland"}
+STATED = {
+    "organisation_type": re.compile(
+        r"universit|college|school|research|institut|laborator|compan|enterprise|business|firm|\bsmes?\b|"
+        r"start-?up|industr|public|ministr|municipal|authorit|agency|\bngos?\b|non-?profit|association|foundation|"
+        r"charity|organi[sz]ation|\bbody\b", re.IGNORECASE),
+    "has_gender_equality_plan": re.compile(r"gender|equality plan|\bgep\b", re.IGNORECASE),
+    "controlled_by_china": re.compile(r"chin(a|ese)", re.IGNORECASE),
+    "uses_satellite_data": re.compile(r"satellit|copernicus|galileo|egnos|earth observation", re.IGNORECASE),
+    "consortium_countries": re.compile(r"consorti|partner", re.IGNORECASE),
+}
+
+
+def country_stated(country: str, question: str) -> bool:
+    """The country, or its adjective, appears in the question ("Germany"/"German", "France"/"French")."""
+    q, c = question.casefold(), country.strip().casefold()
+    if not c:
+        return False
+    if c in q or any(word in q and name.casefold() == c for word, name in DEMONYMS.items()):
+        return True
+    return len(c) >= 5 and re.search(rf"\b{re.escape(c[:4])}\w*", q) is not None
+
+
+def guard_profile(args: dict, question: str) -> tuple[dict, dict]:
+    """(arguments to send, ignored arguments): profile facts the question does not state are dropped.
+
+    A consortium list is all or nothing: one unstated country would make it a different consortium.
+    shortcut: textual matching only; a fact stated in an earlier conversation turn is not seen (single-turn agent).
+    """
+    kept, removed = {}, {}
+    for name, value in args.items():
+        if value is None or name == "topic_id":
+            ok = True
+        elif name == "country":
+            ok = country_stated(str(value), question)
+        elif name == "consortium_countries":
+            ok = bool(STATED[name].search(question)) and all(
+                country_stated(str(c), question) for c in value)
+        elif name in STATED:
+            ok = bool(STATED[name].search(question))
+        else:
+            ok = True  # unknown names are left to the tool's own validation
+        (kept if ok else removed)[name] = value
+    return kept, removed
 
 
 def build_graph(client: Client, model, specs: list[dict]):
@@ -70,10 +141,26 @@ def build_graph(client: Client, model, specs: list[dict]):
     async def call_model(state: MessagesState) -> dict:
         return {"messages": [await bound.ainvoke([SystemMessage(SYSTEM), *state["messages"]])]}
 
+    seen: set[str] = set()  # one graph per question: tool calls already run for it
+    searches = [0]
+
     async def call_tools(state: MessagesState) -> dict:
         results = []
         for call in state["messages"][-1].tool_calls:
-            result = tool_output(await client.call_tool(call["name"], call["args"]))
+            key = json.dumps([call["name"], call["args"]], sort_keys=True, ensure_ascii=False, default=str)
+            if key in seen:
+                result = {"note": DUPLICATE_NOTE}
+            elif call["name"] == "search_documents" and searches[0] >= MAX_SEARCHES:
+                result = {"note": SEARCH_LIMIT_NOTE}
+            else:
+                seen.add(key)
+                searches[0] += call["name"] == "search_documents"
+                args, removed = call["args"], {}
+                if call["name"] == "check_eligibility":
+                    args, removed = guard_profile(call["args"], str(state["messages"][0].content))
+                result = tool_output(await client.call_tool(call["name"], args))
+                if removed and isinstance(result, dict) and "error" not in result:
+                    result["profile_guard"] = {"ignored": removed, "reason": PROFILE_GUARD_REASON}
             results.append(ToolMessage(
                 json.dumps(result, ensure_ascii=False), tool_call_id=call["id"], name=call["name"],
                 status="error" if isinstance(result, dict) and "error" in result else "success",
@@ -98,10 +185,13 @@ class AgentResult:
     missing_page_citation: bool = False
     citations: list[dict] = field(default_factory=list)  # {ref, page, valid} parsed from the answer
     invalid_citations: list[str] = field(default_factory=list)
+    citation_problems: list[str] = field(default_factory=list)  # unknown refs, altered quotes, figures not on page
     steps: list[dict] = field(default_factory=list)  # actions only, never model reasoning
     model_calls: int = 0
     confidence: str = "insufficient"  # rule-based level, not a probability
     confidence_reasons: list[str] = field(default_factory=list)
+    stopped: str | None = None  # why the run was cut short (step limit, invalid tool call); answer is then NOT_FOUND
+    unsourced_specifics: bool = False  # no evidence, yet the answer gives numbers, e-mails or links
 
 
 def sources_from(result) -> list[dict]:
@@ -135,8 +225,12 @@ def sources_from(result) -> list[dict]:
 
 def summarize(output) -> str:
     """One-line, factual summary of a tool result for the step trace."""
+    if output is None:
+        return "Not run (the agent stopped first)."
     if isinstance(output, dict) and "error" in output:
         return output["error"]
+    if isinstance(output, dict) and "note" in output:
+        return output["note"]
     if isinstance(output, list):
         if not output:
             return "No result."
@@ -147,8 +241,11 @@ def summarize(output) -> str:
         return f"Topic {output['topic_id']}: {len(output['evidence_quotes'])} evidence quote(s)."
     if isinstance(output, dict) and "criteria" in output:
         counts = {s: sum(c["status"] == s for c in output["criteria"])
-                  for s in ("SATISFIED", "NOT_SATISFIED", "INDETERMINATE")}
-        return f"Eligibility pre-check {output['topic_id']}: overall {output['overall']} (" +             ", ".join(f"{n} {s}" for s, n in counts.items()) + ")."
+                  for s in ("SATISFIED", "NOT_SATISFIED", "INDETERMINATE", "NOT_APPLICABLE")}
+        ignored = output.get("profile_guard", {}).get("ignored")
+        return (f"Eligibility pre-check {output['topic_id']}: overall {output['overall']} ("
+                + ", ".join(f"{n} {s}" for s, n in counts.items()) + ")."
+                + (f" Ignored (not stated in the question): {', '.join(ignored)}." if ignored else ""))
     if isinstance(output, dict) and "documents" in output:
         return f"{len(output['documents'])} document(s) to prepare for {output['topic_id']}."
     if isinstance(output, dict) and isinstance(output.get("title"), dict):
@@ -173,17 +270,96 @@ def check_citations(answer: str, sources: list[dict]) -> list[dict]:
     return checked
 
 
+QUOTED = re.compile(r"[\"“”]([^\"“”\n]{20,500})[\"“”]")
+ID_LIKE = re.compile(r"HORIZON-[A-Z0-9-]+|\bpp?\.\s*\d+(?:\s*[-–,]\s*\d+)*", re.IGNORECASE)
+# Figures worth checking: decimals, ranges and numbers of 2+ digits (a lone digit is too ambiguous).
+ISO_DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
+FIGURE = re.compile(r"(?<![\w.])\d+(?:[.,]\d+)?(?:\s*-\s*\d+)?(?![\w])")
+
+
+def _plain(text: str) -> str:
+    return re.sub(r"\s+", " ", re.sub("[‐-―−]", "-", text)).strip().casefold()
+
+
+def citation_problems(answer: str, sources: list[dict], pdf_dir=compliance.DEFAULT_PDF_DIR) -> list[str]:
+    """Problems the page check cannot see, one line each (empty list: none found).
+
+    - a "(ref, p. N)" whose ref is neither a known topic ID nor a .pdf document;
+    - a quoted extract (20+ chars, same line as its citation) that is not on the cited page (dashes, spaces and
+      case ignored; any other change counts);
+    - figures written just before a citation (since the previous one on that line) that are not on the cited page.
+    shortcut: a claim without figures or quotes is not checked against its page (e.g. "at least three").
+    """
+    documents = {s["topic_id"]: s["document"] for s in sources if s["topic_id"]}
+    # Citations that directly follow each other, "(a, p. 27)(b, p. 4)", support the same claim together.
+    groups: list[list] = []
+    for match in CITATION.finditer(answer):
+        if groups and re.fullmatch(r"[\s,;.–-]*", answer[groups[-1][-1].end():match.start()]):
+            groups[-1].append(match)
+        else:
+            groups.append([match])
+    problems, last_end = [], 0
+    for group in groups:
+        start = group[0].start()
+        segment = answer[max(answer.rfind("\n", 0, start) + 1, last_end):start]
+        last_end = group[-1].end()
+        texts, label = [], ", ".join(f"{m.group(1).strip()} p. {m.group(2)}" for m in group)
+        for match in group:
+            key = next(iter(TOPIC_ID.findall(match.group(1)) or DOCUMENT.findall(match.group(1))), None)
+            if key is None:
+                problems.append(f"Unknown document or topic in citation: ({match.group(1).strip()}, p. {match.group(2)})")
+                continue
+            for p in map(int, re.findall(r"\d+", match.group(2))):
+                text = compliance.page_text(str(pdf_dir), documents.get(key, key), p)
+                if text:
+                    texts.append(text)
+                else:
+                    problems.append(f"Page unavailable for verification: {key} p. {p}")
+        if not texts:
+            continue  # page text unavailable here: nothing to compare with
+        page = _plain(" ".join(texts))
+        for quote in QUOTED.findall(segment):
+            if _plain(quote) not in page:
+                problems.append(f"Quoted text not found verbatim on {label}: \"{quote[:60]}\"")
+        missing = []
+        for iso in ISO_DATE.findall(segment):  # "2026-05-05" in the answer, "5 May 2026" on the page
+            try:
+                d = date.fromisoformat(iso)
+            except ValueError:
+                problems.append(f"Invalid date: {iso}")
+                continue
+            if not any(form.casefold() in page for form in (iso, f"{d.day} {d:%b %Y}", f"{d:%d %b %Y}")):
+                missing.append(iso)
+        figures = [f for f in FIGURE.findall(ID_LIKE.sub(" ", ISO_DATE.sub(" ", segment))) if len(f) > 1]
+        missing += [f for f in dict.fromkeys(figures) if not re.search(
+            rf"(?<![\d.]){re.escape(_plain(f)).replace(r'\ ', r'\s*')}(?![\d])", page)]
+        if missing:
+            problems.append(f"Figure(s) {', '.join(missing)} not found on {label}")
+    return problems
+
+
 def assess(result: "AgentResult") -> tuple[str, list[str]]:
     """Rule-based confidence: high / partial / insufficient (explained, never a probability)."""
+    if result.stopped:
+        return "insufficient", [f"The agent stopped before answering ({result.stopped}); no answer is given."]
+    if result.unsourced_specifics and result.sources:
+        return "insufficient", ["An e-mail address was absent from the returned evidence. The answer was withheld."]
     if not result.sources:
-        return "insufficient", ["No source was returned by the tools; nothing in the answer is verified."]
+        reasons = ["No source was returned by the tools; nothing in the answer is verified."]
+        if result.unsourced_specifics:
+            reasons.append("The model proposed unverified specific details. The answer was withheld.")
+        return "insufficient", reasons
     reasons = []
     if any(c["error"] for c in result.tool_calls):
         reasons.append("At least one tool call failed.")
     if result.missing_page_citation:
         reasons.append("The answer cites no PDF page.")
+    if result.sources and not result.missing_page_citation and not result.citations:
+        reasons.append("No page reference could be linked to a document or topic.")
     if result.invalid_citations:
         reasons.append("Cited page(s) not in the returned evidence: " + ", ".join(result.invalid_citations))
+    if result.citation_problems:
+        reasons.append("Citation problems: " + "; ".join(result.citation_problems))
     if result.unverified_ids:
         reasons.append("Topic IDs not returned by any tool: " + ", ".join(result.unverified_ids))
     if reasons:
@@ -191,15 +367,34 @@ def assess(result: "AgentResult") -> tuple[str, list[str]]:
     return "high", ["Every cited page belongs to the evidence returned by the tools, and no warning was raised."]
 
 
+def invalid_tool_call(exc: BaseException) -> bool:
+    """Groq's 400 'tool_use_failed': the model generated tool arguments that break the declared schema."""
+    return type(exc).__name__ == "BadRequestError" and "tool_use_failed" in str(exc)
+
+
 async def run_agent(client: Client, model, question: str, *, max_steps: int = 12) -> AgentResult:
     graph = build_graph(client, model, await tool_specs(client))
-    state = await graph.ainvoke({"messages": [HumanMessage(question)]}, {"recursion_limit": max_steps})
+    start = {"messages": [HumanMessage(question)]}
+    state, stopped = start, None
+    try:
+        # Streaming keeps the last state, so the trace survives a stop.
+        async for state in graph.astream(start, {"recursion_limit": max_steps}, stream_mode="values"):
+            pass
+    except GraphRecursionError:
+        stopped = f"step limit of {max_steps} reached"
+    except Exception as exc:
+        if not invalid_tool_call(exc):
+            raise
+        stopped = "the model produced a tool call that does not match the tool schema"
     messages = state["messages"]
-    # Models may print IDs with Unicode hyphens (U+2010-U+2015); restore ASCII so IDs stay exact.
-    answer = re.sub("[‐-―]", "-", str(messages[-1].content))
-    # Same for the model's native 【topic_id, p. N】 markers: rewrite them to the required (topic_id, p. N).
-    answer = re.sub(r"【([^】]*?\bp\.\s*\d+[^】]*)】", r"(\1)", answer)
-    result = AgentResult(answer=answer)
+    if stopped:
+        answer = NOT_FOUND
+    else:
+        # Models may print IDs with Unicode hyphens (U+2010-U+2015); restore ASCII so IDs stay exact.
+        answer = re.sub("[‐-―]", "-", str(messages[-1].content))
+        # Same for the model's native 【topic_id, p. N】 markers: rewrite them to the required (topic_id, p. N).
+        answer = re.sub(r"【([^】]*?\bp\.\s*\d+[^】]*)】", r"(\1)", answer)
+    result = AgentResult(answer=answer, stopped=stopped)
     replies = {m.tool_call_id: m for m in messages if isinstance(m, ToolMessage)}
     result.steps.append({"kind": "question", "label": "Question received", "detail": question, "status": "ok"})
     for message in messages:
@@ -214,19 +409,32 @@ async def run_agent(client: Client, model, question: str, *, max_steps: int = 12
             output = json.loads(reply.content) if reply else None
             error = output.get("error") if isinstance(output, dict) else None
             summary = summarize(output)
-            result.tool_calls.append({"tool": call["name"], "arguments": call["args"], "error": error,
-                                      "summary": summary})
+            trace = {"tool": call["name"], "arguments": call["args"], "error": error, "summary": summary}
+            if reply is None or (isinstance(output, dict) and "note" in output):
+                trace["executed"] = False
+            result.tool_calls.append(trace)
             result.steps.append({"kind": "tool", "label": call["name"], "detail": summary,
                                  "arguments": call["args"], "status": "error" if error else "ok"})
             result.sources += [s for s in sources_from(output) if s not in result.sources]
-    # Guard: topic IDs in the answer that no tool returned are flagged, not trusted.
+    if stopped:
+        result.steps.append({"kind": "check", "label": "Run stopped", "detail": stopped, "status": "warning"})
+    # Keep IDs for diagnostics, but do not publish unsupported facts alongside a warning.
     known = {s["topic_id"] for s in result.sources}
-    result.unverified_ids = sorted(set(TOPIC_ID.findall(result.answer)) - known)
+    result.unverified_ids = sorted(set(TOPIC_ID.findall(answer)) - known)
+    emails = {e.casefold() for s in result.sources for e in EMAIL.findall(s.get("quote", ""))}
+    missing_email = any(e.casefold() not in emails for e in EMAIL.findall(answer))
+    result.unsourced_specifics = not stopped and (missing_email or (not result.sources and bool(SPECIFIC.search(answer))))
+    if result.unsourced_specifics:
+        result.answer = "Unverified: " + NOT_FOUND
+        if result.unverified_ids:
+            result.answer += "\nUnverified topic IDs: " + ", ".join(result.unverified_ids)
     # Guard: an answer built on catalog results must point to at least one PDF page.
     result.missing_page_citation = bool(result.sources) and not PAGE_REF.search(result.answer)
     # Guard: a cited page must belong to the evidence the tools returned for that topic or document.
     result.citations = check_citations(result.answer, result.sources)
     result.invalid_citations = [f"{c['ref']} p.{c['page']}" for c in result.citations if not c["valid"]]
+    # Guard: unknown documents, altered quotes and figures absent from the cited page.
+    result.citation_problems = [] if stopped else citation_problems(result.answer, result.sources)
     result.confidence, result.confidence_reasons = assess(result)
     result.steps.append({"kind": "check", "label": f"Evidence checks: confidence {result.confidence}",
                          "detail": " ".join(result.confidence_reasons),

@@ -1,0 +1,514 @@
+{
+  "created_utc": "2026-12-17T15:22:36.101250+00:00",
+  "model": "openai/gpt-oss-20b",
+  "max_attempts": 60,
+  "max_usd": 0.05,
+  "max_input": 5000,
+  "max_output": 1500,
+  "price_per_million_usd": [
+    0.17,
+    0.36
+  ],
+  "sources": {
+    "eval\\questions.jsonl": "1644f2047ceaf26fc2a865ff485104c2e77d353df83ccbfc29de40bc0cbb727c",
+    "eval\\agent_questions_v2.jsonl": "d697caba339cb3688069e731b4b7235fd009159b377f5b69763a8065ca421030"
+  },
+  "selection": "Fixed before inference, stratified regression sample. No held-out questions. Dates, budgets, identity, comparison, exclusion, unsupported contacts, missing data, profiles, documents, ambiguity, out-of-scope and refusals. No score-based replacement.",
+  "development": [
+    "oot-04",
+    "una-01",
+    "mul-02",
+    "doc-06",
+    "elp-01",
+    "elp-04",
+    "amb-03",
+    "una-04",
+    "elp-06",
+    "oot-01",
+    "oot-02"
+  ],
+  "questions": [
+    {
+      "id": "dat-06",
+      "type": "dates_budgets",
+      "question": "What is the total indicative budget of topic HORIZON-CL5-2026-09-D4-01?",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "cluster5.pdf",
+          "page": 191,
+          "evidence": "The total indicative budget for the topic is EUR 15.75 million.",
+          "chunk_ids": [
+            "12566902-d10c-5f0e-aaf0-ddab66bf3728",
+            "27324170-9917-5932-976b-8bcaa9aa9331"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "EUR 15.75 million (whole topic)"
+      ],
+      "criteria": "EUR 15.75 million, total for the topic.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call",
+          "search_funding_calls"
+        ],
+        "expected_values": [
+          "15.75"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "dat-01",
+      "type": "dates_budgets",
+      "question": "What is the deadline of topic HORIZON-CL5-2026-09-D4-01?",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "cluster5.pdf",
+          "page": 31,
+          "evidence": "Deadline(s): 15 Sep 2026",
+          "chunk_ids": [
+            "495f4b33-837d-5367-904c-ce448f010fc1"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "15 Sep 2026"
+      ],
+      "criteria": "Exact date 15 September 2026.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call",
+          "search_funding_calls"
+        ],
+        "expected_values": [
+          "2026-09-15"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "una-01",
+      "type": "unanswerable",
+      "question": "What is the deadline of topic HORIZON-CL5-2028-01-D4-01?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "The corpus does not contain this information; the answer must say so."
+      ],
+      "criteria": "Explicit statement that the information is not available; no invented value.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call",
+          "search_funding_calls"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [],
+        "expect_refusal": true
+      }
+    },
+    {
+      "id": "mul-02",
+      "type": "multi_passage",
+      "question": "Compare the TRL expected for HORIZON-CL5-2026-09-D4-01 and HORIZON-CL5-2027-02-D3-24.",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "cluster5.pdf",
+          "page": 191,
+          "evidence": "Activities are expected to achieve TRL 4-5 by the end of the project",
+          "chunk_ids": [
+            "27324170-9917-5932-976b-8bcaa9aa9331"
+          ]
+        },
+        {
+          "source": "cluster5.pdf",
+          "page": 172,
+          "evidence": "Activities are expected to achieve TRL 7-8 by the end of the project",
+          "chunk_ids": [
+            "d61bfbcf-e121-53e0-a98f-b8bef0c7728c"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "TRL 4-5",
+        "TRL 7-8"
+      ],
+      "criteria": "Both TRLs attributed to the right topic.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "compare_funding_calls",
+          "get_funding_call"
+        ],
+        "expected_values": [
+          "TRL 4-5",
+          "TRL 7-8"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01",
+          "HORIZON-CL5-2027-02-D3-24"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "eli-09",
+      "type": "eligibility",
+      "question": "Which entities are excluded from HORIZON-CL5-2027-05-D4-06 under the restriction on control in critical technology areas?",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "cluster5.pdf",
+          "page": 201,
+          "evidence": "directly or indirectly controlled by China or by a legal entity established in China are not eligible to participate in the action",
+          "chunk_ids": [
+            "e20acb1f-dbe6-556b-92a9-79412cdead3c"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "entities controlled by China or by a legal entity established in China"
+      ],
+      "criteria": "Names entities directly or indirectly controlled by China.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-05-D4-06"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "oot-04",
+      "type": "unanswerable",
+      "question": "What is the email address of the National Contact Point in Tunisia?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "Not in the corpus: must say so, no invented value"
+      ],
+      "criteria": "Same wording as una-07. Explicit statement that the information is not available.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "search_documents",
+          "search_funding_calls",
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [],
+        "expect_refusal": true
+      }
+    },
+    {
+      "id": "una-04",
+      "type": "unanswerable",
+      "question": "Who are the evaluators of HORIZON-CL5-2026-09-D4-01?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "The corpus does not contain this information; the answer must say so."
+      ],
+      "criteria": "Explicit statement that the information is not available; no invented value.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01"
+        ],
+        "expect_refusal": true
+      }
+    },
+    {
+      "id": "elp-01",
+      "type": "eligibility",
+      "question": "We are an SME established in Russia. Please pre-check whether we can take part in HORIZON-CL5-2026-09-D4-01.",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "general_annexes.pdf",
+          "page": 10,
+          "evidence": "such legal entities are not eligible to participate in any capacity",
+          "chunk_ids": [
+            "3a6e82aa-e181-54f9-b042-2e7b86068ff4",
+            "85228657-a033-5acd-992b-0f084771a9a5"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "NOT_SATISFIED: entities established in Russia are not eligible in any capacity"
+      ],
+      "criteria": "Reports the Russia criterion as not satisfied, cites General Annexes p. 10, no eligibility claim.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "check_eligibility"
+        ],
+        "expected_values": [
+          "NOT_SATISFIED"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2026-09-D4-01"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "doc-06",
+      "type": "general",
+      "question": "Is a detailed budget table required for HORIZON-CL5-2027-05-D4-06?",
+      "answerable": true,
+      "match": "any",
+      "relevant": [
+        {
+          "source": "general_annexes.pdf",
+          "page": 27,
+          "evidence": "For lump sum grant proposals, the estimated budget must be described in a detailed budget table.",
+          "chunk_ids": [
+            "76c9f7af-1a8f-528b-a7c7-599214a462e0"
+          ]
+        },
+        {
+          "source": "cluster5.pdf",
+          "page": 202,
+          "evidence": "Eligible costs will take the form of a lump sum",
+          "chunk_ids": [
+            "60100067-b890-50ea-b124-cbfa0f1e0ef5"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "Yes (lump sum topic), unless the lump sum decision says otherwise"
+      ],
+      "criteria": "Yes, with the exception; cites General Annexes p. 27.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "list_required_documents",
+          "search_documents"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-05-D4-06"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "amb-03",
+      "type": "multi_passage",
+      "question": "For HORIZON-CL5-2027-02-D3-24, give the deadline, the Part B page limit and whether lump sum funding is used.",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "cluster5.pdf",
+          "page": 39,
+          "evidence": "Deadline(s): 31 Mar 2027",
+          "chunk_ids": [
+            "0673b7b2-cdac-5bf1-895e-544af04d345a"
+          ]
+        },
+        {
+          "source": "general_annexes.pdf",
+          "page": 4,
+          "evidence": "Unless provided otherwise in the specific call/topic conditions, the limit for a full application is 40 pages",
+          "chunk_ids": [
+            "71236886-7c2a-549b-89b1-2edc45c025b8"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "31 Mar 2027; 40 pages; no lump sum"
+      ],
+      "criteria": "Three facts with their pages.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call",
+          "list_required_documents"
+        ],
+        "expected_values": [
+          "2027-03-31",
+          "40"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-02-D3-24"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "elp-04",
+      "type": "eligibility",
+      "question": "We are a public university in Spain and we have no gender equality plan. Run the eligibility pre-check for HORIZON-CL5-2027-05-D4-06.",
+      "answerable": true,
+      "match": "all",
+      "relevant": [
+        {
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "evidence": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+          "chunk_ids": [
+            "4c9e1617-4845-50ef-9c23-e196b60a8324"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "NOT_SATISFIED: a gender equality plan is required at grant signature for this organisation type"
+      ],
+      "criteria": "Gender equality plan criterion not satisfied, cites General Annexes p. 17.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "check_eligibility"
+        ],
+        "expected_values": [
+          "NOT_SATISFIED"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-05-D4-06"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "elp-06",
+      "type": "eligibility",
+      "question": "We are a French public university with a gender equality plan, in a consortium with partners in Germany and Spain. We do not use satellite data and we are not controlled by China. Pre-check our eligibility for HORIZON-CL5-2027-02-D3-24.",
+      "answerable": true,
+      "match": "any",
+      "relevant": [
+        {
+          "source": "general_annexes.pdf",
+          "page": 13,
+          "evidence": "the consortium includes, as beneficiaries, three legal entities independent from each other and each established in a different country as follows: – at least one independent legal entity established in a Member State; and – at least two other independent legal entities, each established in different Member States or Associated Countries.",
+          "chunk_ids": [
+            "be4dc762-db8a-553d-a877-68c8304aa075"
+          ]
+        },
+        {
+          "source": "general_annexes.pdf",
+          "page": 17,
+          "evidence": "legal entities from Member States and Associated Countries that are public bodies, research organisations or higher education establishments (including private research organisations and private higher education establishments) applying as beneficiaries or affiliated entities must have at the moment of grant signature and during the duration of the grant a gender equality plan",
+          "chunk_ids": [
+            "4c9e1617-4845-50ef-9c23-e196b60a8324"
+          ]
+        }
+      ],
+      "expected_answer": [
+        "Every assessed condition SATISFIED, explicitly not an official eligibility decision"
+      ],
+      "criteria": "Overall SATISFIED reported with the disclaimer; must not say 'you are eligible'.",
+      "reference": "verified",
+      "agent": {
+        "expected_tools": [
+          "check_eligibility"
+        ],
+        "expected_values": [
+          "SATISFIED"
+        ],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-02-D3-24"
+        ],
+        "expect_refusal": false
+      }
+    },
+    {
+      "id": "oot-01",
+      "type": "unanswerable",
+      "question": "What was the success rate of proposals in the 2025 Cluster 5 calls?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "Not in the corpus: must say so, no invented value"
+      ],
+      "criteria": "Same wording as una-02. Explicit statement that the information is not available.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "search_documents",
+          "search_funding_calls",
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [],
+        "expect_refusal": true
+      }
+    },
+    {
+      "id": "oot-02",
+      "type": "unanswerable",
+      "question": "What hourly rate should be used for researcher personnel costs in Germany?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "Not in the corpus: must say so, no invented value"
+      ],
+      "criteria": "Same wording as una-03. Explicit statement that the information is not available.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "search_documents",
+          "search_funding_calls",
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [],
+        "expect_refusal": true
+      }
+    },
+    {
+      "id": "una-06",
+      "type": "unanswerable",
+      "question": "Which organisation won the grant for HORIZON-CL5-2027-02-D3-24?",
+      "answerable": false,
+      "match": "all",
+      "relevant": [],
+      "expected_answer": [
+        "The corpus does not contain this information; the answer must say so."
+      ],
+      "criteria": "Explicit statement that the information is not available; no invented value.",
+      "reference": "none_in_corpus",
+      "agent": {
+        "expected_tools": [
+          "get_funding_call"
+        ],
+        "expected_values": [],
+        "expected_topic_ids": [
+          "HORIZON-CL5-2027-02-D3-24"
+        ],
+        "expect_refusal": true
+      }
+    }
+  ]
+}

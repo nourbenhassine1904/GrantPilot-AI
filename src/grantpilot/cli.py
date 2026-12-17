@@ -15,7 +15,7 @@ from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedR
 from grantpilot import catalog
 from grantpilot.config import Settings
 from grantpilot.embeddings import load_embedder
-from grantpilot.hybrid import hybrid_search
+from grantpilot.hybrid import MENTION, HybridIndex, hybrid_search
 from grantpilot.index import connect, ingest_directory, search
 from grantpilot.rag import answer_question
 
@@ -115,6 +115,10 @@ def main(argv: list[str] | None = None) -> int:
                 # Same gate as vector mode: nothing is returned when no chunk is semantically close enough.
                 if max((h.document.metadata.get("vector_score") or -1 for h in hits), default=-1) < args.score_threshold:
                     hits = []
+            elif MENTION.search(args.question) and not HybridIndex.from_collection(
+                client, settings.collection
+            ).has_sections(args.question):
+                hits = []
             else:
                 hits = search(
                     client, settings.collection, model, args.question,

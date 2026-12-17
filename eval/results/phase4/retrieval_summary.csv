@@ -1,0 +1,33 @@
+dataset,mode,scope,answerable,recall@1,recall@3,recall@5,precision@5,mrr,latency_first_ms,latency_p50_ms,latency_p95_ms,unanswerable_filtered_at_0.25
+main,vector,overall,58,0.1466,0.2672,0.3534,0.0759,0.2316,152.54,21.59,41.29,0.0
+main,vector,(no catalog topic),29,0.2931,0.5345,0.6724,0.1448,0.4563,,,,
+main,vector,HORIZON-CL5-2026-09-D4-01,10,0.0,0.0,0.1,0.02,0.02,,,,
+main,vector,HORIZON-CL5-2026-09-D4-03,4,0.0,0.0,0.0,0.0,0.0,,,,
+main,vector,HORIZON-CL5-2027-02-D3-24,8,0.0,0.0,0.0,0.0,0.0,,,,
+main,vector,HORIZON-CL5-2027-05-D4-06,8,0.0,0.0,0.0,0.0,0.0,,,,
+main,bm25,overall,58,0.5776,0.7414,0.7759,0.1828,0.6888,5.48,5.97,9.38,0.0
+main,bm25,(no catalog topic),29,0.6379,0.8621,0.8621,0.1862,0.7586,,,,
+main,bm25,HORIZON-CL5-2026-09-D4-01,10,0.5,0.55,0.55,0.14,0.55,,,,
+main,bm25,HORIZON-CL5-2026-09-D4-03,4,0.875,0.875,0.875,0.3,1.0,,,,
+main,bm25,HORIZON-CL5-2027-02-D3-24,8,0.375,0.5625,0.5625,0.15,0.4583,,,,
+main,bm25,HORIZON-CL5-2027-05-D4-06,8,0.4375,0.5625,0.8125,0.175,0.5979,,,,
+main,hybrid-rrf,overall,58,0.25,0.3966,0.4655,0.1,0.3411,41.06,29.41,42.54,0.0
+main,hybrid-rrf,(no catalog topic),29,0.4655,0.7241,0.7586,0.1655,0.6063,,,,
+main,hybrid-rrf,HORIZON-CL5-2026-09-D4-01,10,0.1,0.1,0.1,0.02,0.1,,,,
+main,hybrid-rrf,HORIZON-CL5-2026-09-D4-03,4,0.0,0.0,0.5,0.1,0.125,,,,
+main,hybrid-rrf,HORIZON-CL5-2027-02-D3-24,8,0.0,0.0,0.0,0.0,0.0,,,,
+main,hybrid-rrf,HORIZON-CL5-2027-05-D4-06,8,0.0,0.125,0.25,0.05,0.0875,,,,
+main,hybrid,overall,58,0.4397,0.6552,0.7672,0.1828,0.6072,37.38,37.73,61.18,0.0
+main,hybrid,(no catalog topic),29,0.4655,0.7586,0.8621,0.1862,0.6391,,,,
+main,hybrid,HORIZON-CL5-2026-09-D4-01,10,0.45,0.45,0.6,0.16,0.545,,,,
+main,hybrid,HORIZON-CL5-2026-09-D4-03,4,0.625,0.625,0.875,0.3,0.8,,,,
+main,hybrid,HORIZON-CL5-2027-02-D3-24,8,0.1875,0.4375,0.5,0.15,0.4062,,,,
+main,hybrid,HORIZON-CL5-2027-05-D4-06,8,0.4375,0.6875,0.8125,0.175,0.6292,,,,
+heldout,vector,overall,32,0.2188,0.3125,0.4375,0.0875,0.2969,42.02,21.72,42.82,0.0
+heldout,vector,(no catalog topic),32,0.2188,0.3125,0.4375,0.0875,0.2969,,,,
+heldout,bm25,overall,32,0.5312,0.75,0.8906,0.1938,0.6714,6.31,6.32,11.03,0.0
+heldout,bm25,(no catalog topic),32,0.5312,0.75,0.8906,0.1938,0.6714,,,,
+heldout,hybrid-rrf,overall,32,0.4219,0.5781,0.6406,0.1438,0.5245,56.33,38.07,55.39,0.0
+heldout,hybrid-rrf,(no catalog topic),32,0.4219,0.5781,0.6406,0.1438,0.5245,,,,
+heldout,hybrid,overall,32,0.5312,0.875,0.9062,0.2125,0.7146,48.15,35.44,54.87,0.0
+heldout,hybrid,(no catalog topic),32,0.5312,0.875,0.9062,0.2125,0.7146,,,,

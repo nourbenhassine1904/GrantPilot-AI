@@ -1,0 +1,13 @@
+{
+  "timestamp": 1797520989.1870975,
+  "method": "GET",
+  "endpoint": "models/openai/gpt-oss-20b",
+  "generation": false,
+  "status": 200,
+  "limits": {},
+  "model": {
+    "id": "openai/gpt-oss-20b",
+    "active": true,
+    "context_window": 131072
+  }
+}

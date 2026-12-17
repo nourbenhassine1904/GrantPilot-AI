@@ -1,0 +1,1058 @@
+{
+  "eligibility": {
+    "cases": [
+      {
+        "profile": "complete_satisfying",
+        "kind": "satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "SATISFIED",
+        "overall_expected": "SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "SATISFIED"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "complete_satisfying",
+        "kind": "satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "SATISFIED",
+        "overall_expected": "SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "SATISFIED"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "complete_satisfying",
+        "kind": "satisfying",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "SATISFIED",
+        "overall_expected": "SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "SATISFIED"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "complete_satisfying",
+        "kind": "satisfying",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "SATISFIED",
+        "overall_expected": "SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "SATISFIED"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "russia_sme",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "russia_belarus": "NOT_SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "russia_sme",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "russia_belarus": "NOT_SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "russia_sme",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "NOT_SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "russia_sme",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "NOT_SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "two_country_consortium",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "NOT_SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "two_country_consortium",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "NOT_SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "two_country_consortium",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "NOT_SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "two_country_consortium",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "NOT_SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "university_without_gep",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "NOT_SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "university_without_gep",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "NOT_SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "university_without_gep",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "NOT_SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "university_without_gep",
+        "kind": "not_satisfying",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "NOT_SATISFIED",
+        "overall_expected": "NOT_SATISFIED",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "NOT_SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "empty_profile",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 13,
+        "proofs_verified": 13,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "empty_profile",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 13,
+        "proofs_verified": 13,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "empty_profile",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "INDETERMINATE",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 14,
+        "proofs_verified": 14,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "empty_profile",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "INDETERMINATE",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 14,
+        "proofs_verified": 14,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "country_only",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "country_only",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "country_only",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "country_only",
+        "kind": "incomplete",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "ukraine_ambiguous",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "ukraine_ambiguous",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "ukraine_ambiguous",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "ukraine_ambiguous",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "INDETERMINATE",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unlisted_country",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unlisted_country",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unlisted_country",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unlisted_country",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "INDETERMINATE",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "SATISFIED",
+          "gender_equality_plan": "SATISFIED",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 12,
+        "proofs_verified": 12,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unknown_org_type",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unknown_org_type",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 10,
+        "proofs_verified": 10,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unknown_org_type",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      },
+      {
+        "profile": "unknown_org_type",
+        "kind": "ambiguous",
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "overall": "INDETERMINATE",
+        "overall_expected": "INDETERMINATE",
+        "overall_ok": true,
+        "criteria": {
+          "funding_country": "SATISFIED",
+          "china_established": "SATISFIED",
+          "china_control": "INDETERMINATE",
+          "russia_belarus": "SATISFIED",
+          "consortium": "INDETERMINATE",
+          "gender_equality_plan": "INDETERMINATE",
+          "copernicus_galileo": "INDETERMINATE"
+        },
+        "criterion_mismatches": {},
+        "proofs": 11,
+        "proofs_verified": 11,
+        "criteria_without_proof": [],
+        "eligibility_claims": [],
+        "disclaimer_fr_exact": true
+      }
+    ],
+    "china_control": [
+      {
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "china_control": null,
+        "expected": null,
+        "ok": true
+      },
+      {
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "china_control": null,
+        "expected": null,
+        "ok": true
+      },
+      {
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "china_control": "NOT_SATISFIED",
+        "expected": "NOT_SATISFIED",
+        "ok": true
+      },
+      {
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "china_control": "NOT_SATISFIED",
+        "expected": "NOT_SATISFIED",
+        "ok": true
+      }
+    ],
+    "summary": {
+      "cases": 36,
+      "overall_correct": 36,
+      "criterion_checks": 72,
+      "criterion_mismatches": 0,
+      "proofs": 402,
+      "proofs_verified": 402,
+      "criteria_without_proof": 0,
+      "eligibility_claims": 0,
+      "satisfied_cases": 4,
+      "disclaimer_fr_exact": true,
+      "china_control_correct": 4,
+      "china_control_cases": 4,
+      "by_kind": {
+        "satisfying": {
+          "cases": 4,
+          "overall_correct": 4
+        },
+        "not_satisfying": {
+          "cases": 12,
+          "overall_correct": 12
+        },
+        "incomplete": {
+          "cases": 8,
+          "overall_correct": 8
+        },
+        "ambiguous": {
+          "cases": 12,
+          "overall_correct": 12
+        }
+      }
+    }
+  },
+  "documents": {
+    "topics": [
+      {
+        "topic": "HORIZON-CL5-2026-09-D4-01",
+        "lump_sum": true,
+        "documents": 11,
+        "by_status": {
+          "MANDATORY": [
+            "Application form, Part A",
+            "Application form, Part B (technical description)",
+            "Plan for the exploitation and dissemination of results, including communication activities",
+            "Detailed budget table",
+            "Participant Register registration (PIC)",
+            "Documents showing legal status and origin",
+            "Declaration of honour"
+          ],
+          "CONDITIONAL": [
+            "Gender equality plan",
+            "Further documents (legal entity validation, financial capacity, bank account)"
+          ],
+          "OPTIONAL": [
+            "Possible contribution of the JRC (in the proposal)"
+          ],
+          "UNDETERMINED": [
+            "Mandatory annexes and supporting documents"
+          ]
+        },
+        "part_b_page_limit": 45,
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "checks": {
+          "part_b_page_limit": true,
+          "page_limit_in_quote": true,
+          "budget_table_iff_lump_sum": true,
+          "jrc_optional_iff_topic_says": true,
+          "every_document_has_proof": true,
+          "every_proof_verified": true,
+          "mandatory_backed_by_obligation": true,
+          "annex_list_reported_missing": true
+        },
+        "unbacked_mandatory": []
+      },
+      {
+        "topic": "HORIZON-CL5-2026-09-D4-03",
+        "lump_sum": true,
+        "documents": 10,
+        "by_status": {
+          "MANDATORY": [
+            "Application form, Part A",
+            "Application form, Part B (technical description)",
+            "Plan for the exploitation and dissemination of results, including communication activities",
+            "Detailed budget table",
+            "Participant Register registration (PIC)",
+            "Documents showing legal status and origin",
+            "Declaration of honour"
+          ],
+          "CONDITIONAL": [
+            "Gender equality plan",
+            "Further documents (legal entity validation, financial capacity, bank account)"
+          ],
+          "OPTIONAL": [],
+          "UNDETERMINED": [
+            "Mandatory annexes and supporting documents"
+          ]
+        },
+        "part_b_page_limit": 45,
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "checks": {
+          "part_b_page_limit": true,
+          "page_limit_in_quote": true,
+          "budget_table_iff_lump_sum": true,
+          "jrc_optional_iff_topic_says": true,
+          "every_document_has_proof": true,
+          "every_proof_verified": true,
+          "mandatory_backed_by_obligation": true,
+          "annex_list_reported_missing": true
+        },
+        "unbacked_mandatory": []
+      },
+      {
+        "topic": "HORIZON-CL5-2027-02-D3-24",
+        "lump_sum": false,
+        "documents": 9,
+        "by_status": {
+          "MANDATORY": [
+            "Application form, Part A",
+            "Application form, Part B (technical description)",
+            "Plan for the exploitation and dissemination of results, including communication activities",
+            "Participant Register registration (PIC)",
+            "Documents showing legal status and origin",
+            "Declaration of honour"
+          ],
+          "CONDITIONAL": [
+            "Gender equality plan",
+            "Further documents (legal entity validation, financial capacity, bank account)"
+          ],
+          "OPTIONAL": [],
+          "UNDETERMINED": [
+            "Mandatory annexes and supporting documents"
+          ]
+        },
+        "part_b_page_limit": 40,
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "checks": {
+          "part_b_page_limit": true,
+          "page_limit_in_quote": true,
+          "budget_table_iff_lump_sum": true,
+          "jrc_optional_iff_topic_says": true,
+          "every_document_has_proof": true,
+          "every_proof_verified": true,
+          "mandatory_backed_by_obligation": true,
+          "annex_list_reported_missing": true
+        },
+        "unbacked_mandatory": []
+      },
+      {
+        "topic": "HORIZON-CL5-2027-05-D4-06",
+        "lump_sum": true,
+        "documents": 10,
+        "by_status": {
+          "MANDATORY": [
+            "Application form, Part A",
+            "Application form, Part B (technical description)",
+            "Plan for the exploitation and dissemination of results, including communication activities",
+            "Detailed budget table",
+            "Participant Register registration (PIC)",
+            "Documents showing legal status and origin",
+            "Declaration of honour"
+          ],
+          "CONDITIONAL": [
+            "Gender equality plan",
+            "Further documents (legal entity validation, financial capacity, bank account)"
+          ],
+          "OPTIONAL": [],
+          "UNDETERMINED": [
+            "Mandatory annexes and supporting documents"
+          ]
+        },
+        "part_b_page_limit": 45,
+        "missing": [
+          "The list of mandatory annexes and supporting documents (shown only in the submission system)."
+        ],
+        "checks": {
+          "part_b_page_limit": true,
+          "page_limit_in_quote": true,
+          "budget_table_iff_lump_sum": true,
+          "jrc_optional_iff_topic_says": true,
+          "every_document_has_proof": true,
+          "every_proof_verified": true,
+          "mandatory_backed_by_obligation": true,
+          "annex_list_reported_missing": true
+        },
+        "unbacked_mandatory": []
+      }
+    ],
+    "summary": {
+      "checks": 32,
+      "passed": 32,
+      "failed": []
+    }
+  },
+  "degraded": {
+    "missing_pdfs": {
+      "overall": "INDETERMINATE",
+      "statuses": [
+        "INDETERMINATE"
+      ],
+      "document_statuses": [
+        "UNDETERMINED"
+      ],
+      "ok": true
+    },
+    "quote_on_wrong_page": {
+      "criterion": "gender_equality_plan",
+      "status": "INDETERMINATE",
+      "verified": false,
+      "ok": true
+    }
+  }
+}

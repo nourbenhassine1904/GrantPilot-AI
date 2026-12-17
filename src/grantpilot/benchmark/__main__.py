@@ -2,7 +2,7 @@
 
 python -m grantpilot.benchmark validate     # dataset schema + distribution (offline)
 python -m grantpilot.benchmark resolve      # fill/refresh evidence chunk IDs from Qdrant
-python -m grantpilot.benchmark retrieval [--mode vector|hybrid-rrf|hybrid]  # Recall@1/3/5, MRR (no Groq)
+python -m grantpilot.benchmark retrieval [--mode vector|bm25|hybrid-rrf|hybrid]  # Recall, P@5, MRR, latency (no Groq)
 python -m grantpilot.benchmark agent        # prints the planned Groq calls; add --confirm to run
 python -m grantpilot.benchmark rescore      # re-apply current scoring rules to saved agent answers (no Groq)
 """
@@ -47,6 +47,16 @@ def check_resolution(questions, chunks) -> None:
                          "re-ingest the PDFs or run: python -m grantpilot.benchmark resolve")
 
 
+def catalog_topics(db: Path) -> list[str]:
+    """Topic IDs of the catalog (for per-topic metrics); empty if the catalog is absent."""
+    if not db.is_file():
+        return []
+    from grantpilot import catalog
+
+    with closing(catalog.open_catalog(db)) as connection:
+        return [r.topic_id for r in catalog.search_calls(connection)]
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="grantpilot.benchmark", description=__doc__.splitlines()[0])
     parser.add_argument("command", choices=["validate", "resolve", "retrieval", "agent", "rescore"])
@@ -54,8 +64,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=RESULTS)
     parser.add_argument("--db", type=Path, default=Path("data/processed/catalog.db"))
     parser.add_argument("--confirm", action="store_true", help="agent: actually call Groq")
-    parser.add_argument("--mode", choices=["vector", "hybrid-rrf", "hybrid"], default="vector",
-                        help="vector; hybrid-rrf (BM25 + vectors, RRF); hybrid (+ entity filter on named IDs)")
+    parser.add_argument("--mode", choices=list(retrieval.MODES), default="vector",
+                        help="vector; bm25 (BM25 alone); hybrid-rrf (BM25 + vectors, RRF); hybrid (+ entity filter on named IDs)")
     args = parser.parse_args(argv)
     try:
         questions = load_dataset(args.dataset)
@@ -81,8 +91,10 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"chunk IDs resolved for {len(questions)} questions -> {args.dataset}")
                 return 0
             check_resolution(questions, chunks)
-            rows = retrieval.run_retrieval(questions, client, settings.collection, load_embedder(), args.mode)
+            rows = retrieval.run_retrieval(questions, client, settings.collection, load_embedder(), args.mode,
+                                           topics=catalog_topics(args.db))
         summary = retrieval.summarise(rows)
+        summary["extended"] = retrieval.extended_summary(rows)
         meta = {"dataset": str(args.dataset), "dataset_sha256": dataset_hash(args.dataset),
                 "collection": settings.collection, "indexed_chunks": len(chunks),
                 "embedding_model": EMBEDDING_MODEL, "top_k": max(retrieval.KS), "mode": args.mode,

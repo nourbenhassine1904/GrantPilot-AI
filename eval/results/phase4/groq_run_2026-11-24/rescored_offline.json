@@ -1,0 +1,636 @@
+{
+  "summary": {
+    "values_correct (original)": {
+      "rate": 0.8621,
+      "n": 29
+    },
+    "values_correct_normalised": {
+      "rate": 0.9655,
+      "n": 29
+    },
+    "quotes": {
+      "checked_original": 0,
+      "checked_fixed": 4,
+      "verified_fixed": 2,
+      "unverified_fixed": [
+        "tec-04",
+        "doc-06"
+      ]
+    },
+    "citation_present_failures_citing_document_instead_of_topic": [
+      "eli-10",
+      "dat-10",
+      "dat-11"
+    ]
+  },
+  "questions": [
+    {
+      "id": "eli-09",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "eli-10",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 1,
+      "quotes_verified": 1,
+      "cites_document_instead_of_topic": true
+    },
+    {
+      "id": "dat-01",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-02",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-03",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-04",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-05",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-06",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-07",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-08",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-09",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "dat-10",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": true
+    },
+    {
+      "id": "dat-11",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": true
+    },
+    {
+      "id": "tec-01",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "tec-02",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "tec-03",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "tec-04",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 1,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "mul-01",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools",
+        "multi_information"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "mul-02",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools",
+        "multi_information"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "mul-03",
+      "tags": [
+        "calls",
+        "mcp_catalog_tools",
+        "multi_information"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "mul-04",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools",
+        "multi_information"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "una-01",
+      "tags": [
+        "mcp_catalog_tools",
+        "out_of_documents"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "una-04",
+      "run_error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2014, Requested 6036. Please try again in 375ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+    },
+    {
+      "id": "una-06",
+      "tags": [
+        "mcp_catalog_tools",
+        "out_of_documents"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-01",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": false,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-02",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": false,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-03",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": false,
+      "values_correct_normalised": false,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-04",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": false,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-05",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools",
+        "ambiguous"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-06",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "elp-07",
+      "tags": [
+        "eligibility",
+        "mcp_catalog_tools",
+        "ambiguous"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-01",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-02",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-03",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-04",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools",
+        "multi_information"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-05",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": false,
+      "values_correct": true,
+      "values_correct_normalised": true,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 0,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-06",
+      "tags": [
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": true,
+      "passed_strict": true,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 1,
+      "quotes_verified": 0,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "doc-07",
+      "tags": [
+        "eligibility",
+        "documents",
+        "mcp_catalog_tools"
+      ],
+      "passed": false,
+      "passed_strict": false,
+      "values_correct": null,
+      "values_correct_normalised": null,
+      "quotes_checked_original": 0,
+      "quotes_verified_original": 0,
+      "quotes_checked": 1,
+      "quotes_verified": 1,
+      "cites_document_instead_of_topic": false
+    },
+    {
+      "id": "amb-01",
+      "run_error": "stopped before completion: call cap reached (160)"
+    }
+  ]
+}

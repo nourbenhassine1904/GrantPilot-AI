@@ -55,6 +55,14 @@ def run(server, model, question="question"):
     return asyncio.run(go())
 
 
+def test_unrelated_evidence_cannot_validate_a_contact(db_path):
+    model = ScriptedModel(call("get_funding_call", topic_id=TOPIC),
+                          AIMessage(content=f"Contact invented@example.org ({TOPIC}, p. 191)."))
+    result = run(mcp_server.create_server(db_path), model)
+    assert result.sources and result.confidence == "insufficient"
+    assert "@" not in result.answer and agent.NOT_FOUND in result.answer
+
+
 def test_direct_answer_without_tools(db_path):
     model = ScriptedModel(AIMessage(content="TRL measures technology maturity."))
     result = run(mcp_server.create_server(db_path), model, "What is a TRL?")
@@ -284,3 +292,251 @@ def test_document_search_errors_reach_the_model(db_path):
 def test_prompt_routes_rule_questions_to_documents():
     assert "call search_documents" in agent.SYSTEM and "(document, p. N)" in agent.SYSTEM
     assert "Questions unrelated to the catalog may be answered directly" not in agent.SYSTEM
+
+
+# --- P1 stabilisation: MCP arguments, loops, controlled stops (benchmark 2026-11-24) -----------------
+
+def counting_server(db_path):
+    """Document search double that records each top_k it receives and returns one off-topic passage."""
+    seen = []
+
+    def search(query, top_k):
+        seen.append(top_k)
+        return [PASSAGE]
+    return mcp_server.create_server(db_path, document_search=search), seen
+
+
+def tool_call(name, call_id, **args):
+    return AIMessage(content="", tool_calls=[{"name": name, "args": args, "id": call_id}])
+
+
+def test_top_k_above_the_cap_is_accepted_and_reduced_instead_of_rejected(db_path):
+    """una-04/oot-0x: the model asked top_k=10 while the schema said le=8, and Groq rejected the whole call."""
+    server, seen = counting_server(db_path)
+    model = ScriptedModel(tool_call("search_documents", "1", query="evaluators", top_k=10),
+                          AIMessage(content="Not found in the documents consulted."))
+    result = run(server, model)
+    assert seen == [8] and result.tool_calls[0]["error"] is None
+    schema = next(t for t in model.tools if t["function"]["name"] == "search_documents")["function"]["parameters"]
+    assert schema["properties"]["top_k"]["maximum"] == 50
+
+
+def test_identical_tool_call_is_not_run_twice(db_path):
+    server, seen = counting_server(db_path)
+    model = ScriptedModel(tool_call("search_documents", "1", query="page limit"),
+                          tool_call("search_documents", "2", query="page limit"),
+                          AIMessage(content="Not found."))
+    result = run(server, model)
+    assert len(seen) == 1
+    assert result.tool_calls[1]["summary"] == agent.DUPLICATE_NOTE and result.tool_calls[1]["error"] is None
+
+
+def test_searches_beyond_the_limit_are_not_run(db_path):
+    server, seen = counting_server(db_path)
+    model = ScriptedModel(*[tool_call("search_documents", str(i), query=f"query {i}") for i in range(4)],
+                          AIMessage(content="Not found."))
+    result = run(server, model)
+    assert len(seen) == agent.MAX_SEARCHES == 3
+    assert result.tool_calls[3]["summary"] == agent.SEARCH_LIMIT_NOTE
+
+
+class LoopingModel(ScriptedModel):
+    """Never stops calling tools (amb-03 pattern)."""
+
+    async def ainvoke(self, messages):
+        self.prompts.append(messages)
+        return tool_call("get_funding_call", f"c{len(self.prompts)}", topic_id=TOPIC + "x" * len(self.prompts))
+
+
+def test_step_limit_gives_a_controlled_not_found_answer_and_keeps_the_trace(db_path):
+    result = asyncio.run(_run_with(mcp_server.create_server(db_path), LoopingModel(), max_steps=6))
+    assert result.answer == agent.NOT_FOUND and result.stopped == "step limit of 6 reached"
+    assert result.confidence == "insufficient" and "stopped before answering" in result.confidence_reasons[0]
+    assert result.tool_calls and result.steps[-2]["label"] == "Run stopped"
+
+
+async def _run_with(server, model, **kwargs):
+    async with Client(server) as client:
+        return await agent.run_agent(client, model, "question", **kwargs)
+
+
+class BadRequestError(Exception):  # same class name as groq.BadRequestError (matched by name, like the API's)
+    pass
+
+
+class FailingModel(ScriptedModel):
+    def __init__(self, error, *replies):
+        super().__init__(*replies)
+        self.error = error
+
+    async def ainvoke(self, messages):
+        if self.replies:
+            return await super().ainvoke(messages)
+        raise self.error
+
+
+def test_invalid_tool_call_rejected_by_groq_gives_a_controlled_answer(db_path):
+    error = BadRequestError("Error code: 400 - {'code': 'tool_use_failed', 'failed_generation': '...top_k: 10'}")
+    server, _ = counting_server(db_path)
+    result = run(server, FailingModel(error, tool_call("search_documents", "1", query="success rate")))
+    assert result.answer == agent.NOT_FOUND and "tool schema" in result.stopped
+    assert [c["tool"] for c in result.tool_calls] == ["search_documents"] and result.confidence == "insufficient"
+
+
+def test_other_model_errors_still_propagate(db_path):
+    with pytest.raises(Exception) as info:  # the MCP client's task group may wrap it in an ExceptionGroup
+        run(mcp_server.create_server(db_path), FailingModel(BadRequestError("Error code: 400 - context too long")))
+    error = info.value
+    while isinstance(error, BaseExceptionGroup):
+        error = error.exceptions[0]
+    assert isinstance(error, BadRequestError)
+
+
+def test_specific_details_without_any_tool_are_marked_unverified(db_path):
+    """oot-04: an invented e-mail address, answered from memory without a tool."""
+    result = run(mcp_server.create_server(db_path),
+                 ScriptedModel(AIMessage(content="The NCP e-mail is contact.tunisia@ec.europa.eu")))
+    assert result.unsourced_specifics and result.answer.startswith("Unverified:")
+    assert "@" not in result.answer and agent.NOT_FOUND in result.answer
+    assert result.confidence == "insufficient" and any("unverified" in r for r in result.confidence_reasons)
+    plain = run(mcp_server.create_server(db_path), ScriptedModel(AIMessage(content="TRL measures maturity.")))
+    assert not plain.unsourced_specifics and plain.answer == "TRL measures maturity."
+
+
+# --- P1 stabilisation: no invented profile facts in check_eligibility ------------------------------------
+# Question texts are the benchmark's own (eval/agent_questions_v2.jsonl); arguments are what Groq sent on 2026-11-24.
+ELP01 = "We are an SME established in Russia. Please pre-check whether we can take part in HORIZON-CL5-2026-09-D4-01."
+ELP04 = ("We are a public university in Spain and we have no gender equality plan. Run the eligibility pre-check "
+         "for HORIZON-CL5-2027-05-D4-06.")
+ELP06 = ("We are a French public university with a gender equality plan, in a consortium with partners in Germany and "
+         "Spain. We do not use satellite data and we are not controlled by China. Pre-check our eligibility for "
+         "HORIZON-CL5-2027-02-D3-24.")
+
+
+def test_invented_consortium_and_unstated_facts_are_dropped():
+    kept, removed = agent.guard_profile({"topic_id": TOPIC, "country": "Russia", "organisation_type": "other",
+                                         "consortium_countries": ["Russia"], "has_gender_equality_plan": None}, ELP01)
+    assert removed == {"consortium_countries": ["Russia"]}
+    assert kept == {"topic_id": TOPIC, "country": "Russia", "organisation_type": "other",
+                    "has_gender_equality_plan": None}
+    _, removed = agent.guard_profile({"topic_id": TOPIC, "country": "Spain", "organisation_type": "higher_education",
+                                      "has_gender_equality_plan": False, "consortium_countries": ["Spain"]}, ELP04)
+    assert removed == {"consortium_countries": ["Spain"]}  # elp-04: the invented consortium made a false NOT_SATISFIED
+
+
+def test_stated_facts_are_kept_including_country_adjectives():
+    args = {"topic_id": TOPIC, "country": "France", "organisation_type": "public_body",
+            "has_gender_equality_plan": True, "controlled_by_china": False, "uses_satellite_data": False,
+            "consortium_countries": ["France", "Germany", "Spain"]}
+    assert agent.guard_profile(args, ELP06) == (args, {})
+    assert agent.guard_profile({"organisation_type": "private_for_profit"},
+                               "We are a private SME. Do we need a gender equality plan?")[1] == {}
+
+
+def test_facts_absent_from_the_question_are_never_sent():
+    _, removed = agent.guard_profile({"country": "France", "organisation_type": "higher_education",
+                                      "uses_satellite_data": False, "controlled_by_china": False,
+                                      "consortium_countries": ["France", "Italy", "Spain"]},
+                                     f"Am I eligible for {TOPIC}?")
+    assert set(removed) == {"country", "organisation_type", "uses_satellite_data", "controlled_by_china",
+                            "consortium_countries"}
+    # a partner list with one unstated country is dropped whole
+    _, removed = agent.guard_profile({"consortium_countries": ["Germany", "Austria", "Poland"]},
+                                     "Our partners are in Germany and Austria.")
+    assert removed == {"consortium_countries": ["Germany", "Austria", "Poland"]}
+
+
+def test_guard_is_applied_through_mcp_and_reported_to_model_and_trace(db_path):
+    model = ScriptedModel(tool_call("check_eligibility", "1", topic_id=TOPIC, country="Spain",
+                                    consortium_countries=["Spain"]),
+                          AIMessage(content="Pre-check done."))
+    result = run(mcp_server.create_server(db_path), model, ELP04)
+    assert "Ignored (not stated in the question): consortium_countries" in result.tool_calls[0]["summary"]
+    sent = json.loads(model.prompts[1][-1].content)
+    assert sent["profile_guard"]["ignored"] == {"consortium_countries": ["Spain"]}
+    consortium = next(c for c in sent["criteria"] if c["id"] == "consortium")
+    assert consortium["status"] == "INDETERMINATE"  # unknown, not the invented NOT_SATISFIED
+
+
+# --- P1 stabilisation: citations — unknown documents, altered quotes, figures absent from the page --------------
+
+PAGES = {
+    ("general_annexes.pdf", 27): "For lump sum grant proposals, the estimated budget must be described in a detailed "
+                                 "budget table.",
+    ("cluster5.pdf", 201): "Activities are expected to achieve TRL 6–7 by the end of the project – see General Annex B.",
+    ("cluster5.pdf", 109): "Legal entities established in China are not eligible to participate.",
+    ("cluster5.pdf", 172): "Activities are expected to achieve TRL 7-8 by the end of the project.",
+    ("cluster5.pdf", 31): "Deadline(s): 15 Sep 2026",
+}
+
+
+@pytest.fixture
+def fake_pages(monkeypatch):
+    monkeypatch.setattr(agent.compliance, "page_text", lambda pdf_dir, doc, page: PAGES.get((doc, page)))
+
+
+def test_unknown_document_in_a_citation_is_flagged(fake_pages):
+    """elp-03 cited '(General Annex 13, p. 13)', a document that does not exist."""
+    problems = agent.citation_problems("At least three entities (General Annex 13, p. 13).", [])
+    assert problems == ["Unknown document or topic in citation: (General Annex 13, p. 13)"]
+
+
+def test_altered_quote_is_flagged_but_typographic_variants_are_not(fake_pages):
+    """doc-06 wrote 'lump-sum' for 'lump sum'; tec-04's only change was a dash rewritten by the agent itself."""
+    altered = agent.citation_problems("“for lump-sum grant proposals, the estimated budget must be described in a "
+                                      "detailed budget table” (general_annexes.pdf, p. 27).", [])
+    assert len(altered) == 1 and altered[0].startswith("Quoted text not found verbatim on general_annexes.pdf p. 27")
+    dash = agent.citation_problems("“Activities are expected to achieve TRL 6-7 by the end of the project - see "
+                                   "General Annex B.” (cluster5.pdf, p. 201)", [])
+    assert dash == []
+
+
+def test_figure_absent_from_the_cited_page_is_flagged(fake_pages):
+    """mul-02 gave D3-24's TRL 7-8 with p. 109 (the China page) instead of p. 172."""
+    wrong = "| **HORIZON-CL5-2027-02-D3-24** | TRL 7-8 | (cluster5.pdf, p. 109) |"
+    assert agent.citation_problems(wrong, []) == ["Figure(s) 7-8 not found on cluster5.pdf p. 109"]
+    assert agent.citation_problems(wrong.replace("p. 109", "p. 172"), []) == []
+    topic = [{"topic_id": TOPIC, "document": "cluster5.pdf", "pages": [31]}]
+    assert agent.citation_problems(f"Deadline: 15 Sep 2026 ({TOPIC}, p. 31).", topic) == []  # ID digits ignored
+
+
+def test_unavailable_page_is_explicitly_unverified(monkeypatch):
+    monkeypatch.setattr(agent.compliance, "page_text", lambda *a: None)
+    assert agent.citation_problems("TRL 7-8 (cluster5.pdf, p. 109)", []) == [
+        "Page unavailable for verification: cluster5.pdf p. 109"]
+
+
+def test_empty_search_cannot_validate_specifics(db_path):
+    model = ScriptedModel(call("search_documents", query="no evidence"), AIMessage(content="Budget EUR 123."))
+    result = run(documents_server(db_path, passages=()), model)
+    assert result.unsourced_specifics and result.confidence == "insufficient"
+
+
+def test_bad_calendar_date_is_flagged(fake_pages):
+    assert "Invalid date: 2026-02-31" in agent.citation_problems("2026-02-31 (cluster5.pdf, p. 31)", [])
+
+
+def test_citation_problems_lower_confidence_through_the_agent(db_path, fake_pages):
+    PAGES[("cluster5.pdf", 191)] = "The total indicative budget for the topic is EUR 15.75 million. Deadline 15 Sep 2026"
+    try:
+        result = run(mcp_server.create_server(db_path), ScriptedModel(
+            call("get_funding_call", topic_id=TOPIC), AIMessage(content=f"Deadline 15 Sep 2027 ({TOPIC}, p. 191).")))
+    finally:
+        PAGES.pop(("cluster5.pdf", 191))
+    assert result.citation_problems == [f"Figure(s) 2027 not found on {TOPIC} p. 191"]
+    assert result.confidence == "partial" and any(r.startswith("Citation problems") for r in result.confidence_reasons)
+
+
+def test_iso_dates_and_consecutive_citations_are_not_false_alarms(fake_pages):
+    """Found by replaying the saved answers: dat-02 wrote '2026-05-05', doc-02 '(…, p. 27)(…, p. 4)'."""
+    PAGES[("general_annexes.pdf", 4)] = "For topics using lump sum funding, the limit ... is 45 pages"
+    PAGES[("cluster5.pdf", 30)] = "Opening: 05 May 2026"
+    try:
+        assert agent.citation_problems("Opens on 5 May 2026 (opening_date: 2026-05-05) (cluster5.pdf, p. 30).", []) == []
+        assert agent.citation_problems("Opens 2026-06-01 (cluster5.pdf, p. 30).", []) == [
+            "Figure(s) 2026-06-01 not found on cluster5.pdf p. 30"]
+        assert agent.citation_problems("**45 pages** (lump sum)(general_annexes.pdf, p. 27)(general_annexes.pdf, p. 4).",
+                                       []) == []
+    finally:
+        PAGES.pop(("general_annexes.pdf", 4))
+        PAGES.pop(("cluster5.pdf", 30))

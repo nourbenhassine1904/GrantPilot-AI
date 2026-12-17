@@ -258,6 +258,42 @@ class FailingModel(ScriptedModel):
         raise RuntimeError("Groq unavailable")
 
 
+def test_mcp_success_weights_calls_and_questions_separately():
+    rows = [{"tool_trace": [{"is_error": False}] * 3}, {"tool_trace": [{"is_error": True}]},
+            {"tool_trace": []}, {"run_error": "no trace"}]
+    result = agent_eval.mcp_metrics(rows)
+    assert result["global_per_call"] == 0.75 and result["mean_per_question"] == 0.5
+    assert result["questions_with_calls"] == 2 and result["missing_traces"] == 1
+    assert agent_eval.mcp_metrics([])["global_per_call"] is None
+
+
+def test_failed_question_calls_remain_in_recorded_scope():
+    summary = agent_eval.summarise_recordings([{"id": "failed", "run_error": "limit", "model_calls": 2,
+                                                "tool_trace": [{"is_error": True}]}])
+    assert summary["mcp_call_success"]["calls"] == 0
+    assert summary["mcp_including_failures"]["errors"] == 1
+    assert summary["model_calls"] == 2
+
+
+def test_model_failure_after_an_mcp_exchange(tmp_path):
+    db = tmp_path / "catalog.db"
+    with closing(catalog.open_catalog(db)):
+        pass
+
+    class FailSecondTurn(ScriptedModel):
+        async def ainvoke(self, messages):
+            if not self.replies:
+                raise RuntimeError("simulated failure")
+            return await super().ainvoke(messages)
+
+    q = question(agent={"expected_tools": ["search_funding_calls"]})
+    model = FailSecondTurn(AIMessage(content="", tool_calls=[
+        {"name": "search_funding_calls", "id": "1", "args": {}}]))
+    rows = asyncio.run(agent_eval.run_agent_benchmark([q], mcp_server.create_server(db), model))
+    assert "run_error" in rows[0]
+    assert agent_eval.summarise(rows)["mcp_including_failures"]["successes"] == 1
+
+
 def test_a_failing_question_is_recorded_without_losing_the_others(tmp_path):
     db = tmp_path / "catalog.db"
     with closing(catalog.open_catalog(db)):
@@ -265,7 +301,7 @@ def test_a_failing_question_is_recorded_without_losing_the_others(tmp_path):
     q = question(agent={"expected_tools": ["get_funding_call"]})
     rows = asyncio.run(agent_eval.run_agent_benchmark([q], mcp_server.create_server(db), FailingModel()))
     assert rows == [{"id": "dat-01", "type": "dates_budgets", "question": q.question,
-                     "run_error": "RuntimeError: Groq unavailable", "model_calls": 1}]
+                     "run_error": "RuntimeError: Groq unavailable", "model_calls": 1, "mcp_calls": 0, "mcp_errors": 0}]
     summary = agent_eval.summarise(rows)
     assert summary["run_errors"] == ["dat-01: RuntimeError: Groq unavailable"]
     agent_eval.write_review_csv(rows, tmp_path / "review.csv")
@@ -335,3 +371,65 @@ def test_rescoring_the_saved_run_with_current_expectations(tmp_path):
     assert rescored["summary"]["questions_passed"] == 18
     assert {r["id"] for r in rescored["questions"] if not r["passed"]} == {
         "dat-02", "dat-04", "dat-06", "dat-10", "dat-11", "mul-03"}
+
+
+# --- Precision@5, percentiles, BM25 mode and per-topic labels (phase 4) -------------------------
+
+def test_precision_at_k_divides_by_k_and_percentile_is_nearest_rank():
+    from grantpilot.benchmark.metrics import percentile, precision_at_k
+
+    assert precision_at_k(["a", "x", "b", "y", "z"], [{"a"}, {"b"}], 5) == 0.4
+    assert precision_at_k(["a"], [{"a"}], 5) == 0.2  # fewer hits than k still count against k
+    with pytest.raises(ValueError, match="undefined"):
+        precision_at_k(["a"], [], 5)
+    assert percentile([5, 1, 3, 2, 4], 50) == 3 and percentile([1, 2, 3, 4, 100], 95) == 100
+    assert percentile([], 50) is None
+
+
+def test_bm25_mode_times_ranking_and_labels_catalog_topics(monkeypatch):
+    payloads = [
+        {"source": "cluster5.pdf", "filename": "cluster5.pdf", "page": 190, "chunk_id": "h", "start_index": 0,
+         "text": "HORIZON-CL5-2026-09-D4-01: Wind blades Call: Clean energy"},
+        {"source": "cluster5.pdf", "filename": "cluster5.pdf", "page": 191, "chunk_id": "b", "start_index": 0,
+         "text": "The total indicative budget for the topic is EUR 15.75 million."},
+        {"source": "general_annexes.pdf", "filename": "general_annexes.pdf", "page": 4, "chunk_id": "g",
+         "start_index": 0, "text": "the limit for a full application is 40 pages"},
+    ]
+    client = SimpleNamespace(scroll=lambda *a, **k: ([SimpleNamespace(payload=p) for p in payloads], None))
+    monkeypatch.setattr(retrieval, "search", lambda *a, **k: [hit("g", "general_annexes.pdf", 4, 0.5)])
+    q = question(question="What is the total indicative budget of HORIZON-CL5-2026-09-D4-01?",
+                 relevant=[{"source": "cluster5.pdf", "page": 191, "evidence": "EUR 15.75 million",
+                            "chunk_ids": ["b"]}])
+    [row] = retrieval.run_retrieval([q], client, "c", object(), "bm25", topics=["HORIZON-CL5-2026-09-D4-01"])
+    assert row["retrieved"][0]["chunk_id"] == "b" and row["recall@1"] == 1.0 and row["precision@5"] == 0.2
+    assert row["topics"] == ["HORIZON-CL5-2026-09-D4-01"] and row["latency_ms"] >= 0
+    ext = retrieval.extended_summary([row])
+    assert ext["by_topic"]["HORIZON-CL5-2026-09-D4-01"]["recall@5"] == 1.0 and ext["latency_ms"]["n"] == 1
+    with pytest.raises(ValueError, match="Unknown mode"):
+        retrieval.run_retrieval([q], client, "c", object(), "dense")
+
+
+@pytest.mark.skipif(not (Path("data/raw/cluster5.pdf").is_file() and Path("data/processed/catalog.db").is_file()),
+                    reason="real PDFs and catalog required")
+def test_strict_citations_reject_another_page_of_the_same_topic_and_unknown_pages():
+    q = question(question="What is the deadline of topic HORIZON-CL5-2026-09-D4-01?",
+                 relevant=[{"source": "cluster5.pdf", "page": 31, "evidence": "Deadline(s): 15 Sep 2026"}])
+    right = agent_eval.citation_checks(q, "15 Sep 2026 (HORIZON-CL5-2026-09-D4-01, p. 31).")
+    assert right["pages_exact"] is True and right["refs_exist"] is True
+    # p. 191 is a real page of the same topic (its budget), but not the evidence of the deadline.
+    other = agent_eval.citation_checks(q, "15 Sep 2026 (HORIZON-CL5-2026-09-D4-01, p. 191).")
+    assert other["pages_exact"] is False and other["refs_exist"] is True
+    beyond = agent_eval.citation_checks(q, "15 Sep 2026 (cluster5.pdf, p. 99999).")
+    assert beyond["refs_exist"] is False and beyond["invalid_refs"] == ["cluster5.pdf p.99999"]
+    quoted = agent_eval.citation_checks(q, '"The total indicative budget for the topic is EUR 15.75 million" '
+                                           "(HORIZON-CL5-2026-09-D4-01, p. 191)\n"
+                                           '"an invented sentence that is on no page at all" (cluster5.pdf, p. 31)')
+    assert (quoted["quotes_checked"], quoted["quotes_verified"]) == (2, 1)
+
+
+@pytest.mark.skipif(not (Path("data/raw/cluster5.pdf").is_file() and Path("data/processed/catalog.db").is_file()),
+                    reason="real PDFs and catalog required")
+def test_quote_check_accepts_the_narrow_no_break_space_models_write_after_p():
+    q = question(relevant=[{"source": "cluster5.pdf", "page": 191, "evidence": "EUR 15.75 million"}])
+    answer = '> *“The total indicative budget for the topic is EUR 15.75 million”* (cluster5.pdf, p. 191).'
+    assert agent_eval.citation_checks(q, answer)["quotes_verified"] == 1

@@ -1,0 +1,159 @@
+[11/24/26 13:43:16] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+[11/24/26 13:43:17] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333 "HTTP/1.1                   
+                             200 OK"                                           
+[11/24/26 13:43:29] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             sentence-transformers/all-MiniLM-L6-              
+                             v2.                                               
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 2120.38it/s]
+[11/24/26 13:43:30] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:44:33] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:45:35] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:46:36] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+una-04 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 5 | 0.00122 USD | quota wait 241.85s
+amb-01 PASS | attempts 8 | 0.00169 USD | quota wait 117.47s
+amb-02 PASS | attempts 10 | 0.00205 USD | quota wait 120.97s
+[11/24/26 13:54:42] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:55:44] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:56:45] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:57:47] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+amb-03 ERR GraphRecursionError: Recursion limit of 12 reached without hitting a s | attempts 16 | 0.00404 USD | quota wait 362.77s
+[11/24/26 13:59:49] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+oot-01 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 19 | 0.00437 USD | quota wait 181.37s
+[11/24/26 14:00:52] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 14:01:54] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+oot-02 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 22 | 0.00481 USD | quota wait 120.9s
+oot-03 fail | attempts 23 | 0.00500 USD | quota wait 0s
+oot-04 fail | attempts 24 | 0.00520 USD | quota wait 60.48s
+[11/24/26 14:04:58] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+oot-05 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 26 | 0.00541 USD | quota wait 120.94s
+[11/24/26 14:06:00] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+oot-06 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 28 | 0.00555 USD | quota wait 60.45s
+[11/24/26 14:07:02] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+oot-07 ERR BadRequestError: Error code: 400 - {'error': {'message': 'Tool call va | attempts 30 | 0.00572 USD | quota wait 60.45s
+[11/24/26 14:22:21] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 14:34:09] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 

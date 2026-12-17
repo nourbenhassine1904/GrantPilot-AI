@@ -18,8 +18,12 @@ export function AgentAnswer({ response }: { response: AskResponse }) {
         <Markdown remarkPlugins={[remarkGfm]}>{response.answer}</Markdown>
       </div>
 
-      {(warnings.missing_page_citation || warnings.unverified_topic_ids.length > 0 || warnings.invalid_citations.length > 0) && (
+      {(warnings.missing_page_citation || warnings.unverified_topic_ids.length > 0 || warnings.invalid_citations.length > 0 ||
+        warnings.stopped || warnings.unsourced_specifics || warnings.citation_problems.length > 0) && (
         <div className="space-y-1 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900" role="note">
+          {warnings.stopped && <Warning>Agent stopped because {warnings.stopped}.</Warning>}
+          {warnings.unsourced_specifics && <Warning>No evidence supports the specific details in this answer.</Warning>}
+          {warnings.citation_problems.map((problem, i) => <Warning key={i}>{problem}</Warning>)}
           {warnings.missing_page_citation && <Warning>The answer cites no PDF page: check each fact against the evidence below.</Warning>}
           {warnings.invalid_citations.length > 0 && <Warning>Cited page(s) not in the returned evidence: {warnings.invalid_citations.join(', ')}</Warning>}
           {warnings.unverified_topic_ids.length > 0 && <Warning>Topic IDs not returned by any tool: {warnings.unverified_topic_ids.join(', ')}</Warning>}

@@ -1,0 +1,119 @@
+[11/24/26 13:03:19] INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/scroll                
+                              "HTTP/1.1 200 OK"                                
+[11/24/26 13:03:20] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333 "HTTP/1.1                   
+                             200 OK"                                           
+[11/24/26 13:03:27] INFO     Loading SentenceTransformer model    model.py:1022
+                             from                                              
+                             sentence-transformers/all-MiniLM-L6-              
+                             v2.                                               
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|##########| 103/103 [00:00<00:00, 1705.20it/s]
+                    INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+eli-09 PASS | calls 2 | 0.0005 USD
+eli-10 fail | calls 6 | 0.0011 USD
+dat-01 PASS | calls 10 | 0.0015 USD
+dat-02 PASS | calls 13 | 0.0018 USD
+dat-03 PASS | calls 17 | 0.0021 USD
+dat-04 PASS | calls 21 | 0.0024 USD
+dat-05 PASS | calls 26 | 0.0027 USD
+dat-06 PASS | calls 30 | 0.0031 USD
+dat-07 PASS | calls 33 | 0.0035 USD
+dat-08 PASS | calls 37 | 0.0038 USD
+dat-09 PASS | calls 42 | 0.0042 USD
+dat-10 fail | calls 44 | 0.0045 USD
+dat-11 fail | calls 48 | 0.0049 USD
+tec-01 PASS | calls 52 | 0.0053 USD
+tec-02 PASS | calls 56 | 0.0057 USD
+tec-03 PASS | calls 64 | 0.0064 USD
+tec-04 fail | calls 68 | 0.0068 USD
+mul-01 fail | calls 70 | 0.0071 USD
+mul-02 PASS | calls 75 | 0.0077 USD
+mul-03 fail | calls 79 | 0.0081 USD
+mul-04 PASS | calls 83 | 0.0085 USD
+[11/24/26 13:13:01] INFO     Tool 'get_funding_call' failed:      server.py:453
+                             'Error executing tool                             
+                             get_funding_call: Unknown topic in                
+                             catalog: HORIZON-CL5-2028-01-D4-01'               
+una-01 PASS | calls 91 | 0.0092 USD
+[11/24/26 13:13:13] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+[11/24/26 13:13:44] INFO     HTTP Request: GET                  _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/exists                       
+                             "HTTP/1.1 200 OK"                                 
+                    INFO     HTTP Request: POST                 _client.py:1025
+                             http://127.0.0.1:6333/collections/                
+                             grantpilot_minilm_v1/points/query                 
+                             "HTTP/1.1 200 OK"                                 
+una-04 ERR RateLimitError: Error code: 429 - {'error': {'message': 'Rat | calls 100 | 0.0099 USD
+una-06 fail | calls 102 | 0.0104 USD
+elp-01 fail | calls 106 | 0.0110 USD
+elp-02 fail | calls 110 | 0.0115 USD
+elp-03 fail | calls 115 | 0.0120 USD
+elp-04 fail | calls 118 | 0.0126 USD
+elp-05 PASS | calls 123 | 0.0133 USD
+elp-06 PASS | calls 127 | 0.0138 USD
+elp-07 PASS | calls 131 | 0.0144 USD
+doc-01 fail | calls 136 | 0.0149 USD
+doc-02 fail | calls 140 | 0.0153 USD
+doc-03 PASS | calls 142 | 0.0157 USD
+doc-04 PASS | calls 146 | 0.0163 USD
+doc-05 PASS | calls 150 | 0.0168 USD
+doc-06 PASS | calls 154 | 0.0172 USD
+doc-07 fail | calls 158 | 0.0178 USD
+amb-01 ERR stopped before completion: call cap reached (160) | calls 160 | 0.0179 USD
+{
+  "meta": {
+    "model": "openai/gpt-oss-20b",
+    "price_usd_per_token": {
+      "input": 7.5e-08,
+      "output": 3e-07,
+      "source": "console.groq.com/docs/models, read 2026-11-24"
+    },
+    "datasets": {
+      "eval\\questions.jsonl": "1644f2047ceaf26f",
+      "eval\\agent_questions_v2.jsonl": "d697caba339cb368"
+    },
+    "started_at": "2026-11-24T12:03:17+00:00",
+    "finished_at": "2026-11-24T12:21:14+00:00",
+    "warmup_s": 9.2,
+    "max_calls": 160,
+    "budget_usd": 0.2,
+    "stopped": "call cap reached (160)",
+    "questions_planned": 50,
+    "questions_finished": 37
+  },
+  "summary": {
+    "model_calls": 160,
+    "failed_attempts": 78,
+    "prompt_tokens": 176216,
+    "completion_tokens": 15696,
+    "cached_tokens": 46848,
+    "cost_usd": 0.01793,
+    "latency_s_p50": 31.42,
+    "latency_s_p95": 52.38
+  }
+}

@@ -27,12 +27,14 @@ TOKEN = re.compile(r"[a-z0-9]+(?:[-.][a-z0-9]+)*")
 STOPWORDS = frozenset(
     ["a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does", "for", "from", "has", "have", "how", "in", "is", "it", "its", "of", "on", "or", "that", "the", "this", "to", "under", "was", "what", "when", "where", "which", "who", "will", "with"]
 )
-TOPIC_HEADER = re.compile(r"(HORIZON-[A-Z0-9]+-\d{4}-\d{2}-[A-Z0-9]+-\d{2}): (?:(?!HORIZON-).){5,400}? Call: ")
-CALL_HEADER = re.compile(r"(HORIZON-[A-Z0-9]+-\d{4}-\d{2}) Overview of this call")
+CALL_ID = r"HORIZON-[A-Z0-9]+-\d{4}-\d{2}(?:-Two-Stage)?"
+TOPIC_HEADER = re.compile(rf"({CALL_ID}-[A-Z0-9]+-\d{{2}}): (?:(?!HORIZON-).){{5,400}}? Call:", re.I)
+# Some overviews start on the next physical page, after the printed footer.
+CALL_HEADER = re.compile(rf"({CALL_ID}) (?=Overview of this call|Part \d+ - Page \d+ of \d+)", re.I)
 RRF_K = 60  # standard constant from Cormack et al. (2009); not tuned on the evaluation set
 CANDIDATES = 50
 FILTERED_CANDIDATES = 200  # wider vector pool when an entity filter keeps only one section
-MENTION = re.compile(r"HORIZON-[A-Z0-9]+-\d{4}-\d{2}(?:-[A-Z0-9]+-\d{2})?", re.IGNORECASE)
+MENTION = re.compile(r"\bHORIZON-[A-Z0-9]+-\d{4}-\d{2}(?:-[A-Z0-9]+)*\b", re.IGNORECASE)
 
 
 def mentioned_sections(question: str) -> set[str]:
@@ -41,7 +43,7 @@ def mentioned_sections(question: str) -> set[str]:
     for mention in MENTION.findall(question):
         mention = mention.upper()
         sections.add(mention)
-        sections.add("-".join(mention.split("-")[:4]))
+        sections.add(re.match(CALL_ID, mention, re.I).group())
     return sections
 
 
@@ -86,7 +88,7 @@ def section_ids(payloads: list[dict]) -> list[list[str]]:
         if payloads[i]["source"] != source:
             source, current = payloads[i]["source"], []
         text = re.sub(r"\s+", " ", payloads[i]["text"])
-        headers = [(m.start(), m.group(1)) for p in (CALL_HEADER, TOPIC_HEADER) for m in p.finditer(text)]
+        headers = [(m.start(), m.group(1).upper()) for p in (CALL_HEADER, TOPIC_HEADER) for m in p.finditer(text)]
         before = current
         for _, section in sorted(headers):
             current = [section]
@@ -107,8 +109,16 @@ class HybridIndex:
         documents = [tokenize(" ".join(ctx) + " " + p["text"]) for p, ctx in zip(payloads, contexts, strict=True)]
         return cls(payloads, BM25(documents), contexts)
 
+    def has_sections(self, question: str) -> bool:
+        # Check explicit IDs before adding a topic's parent. A real call can have a fictitious topic.
+        requested = {m.upper() for m in MENTION.findall(question)}
+        return requested <= {section for context in self.contexts for section in context}
+
     def section_chunks(self, sections: set[str]) -> set[str]:
-        return {p["chunk_id"] for p, ctx in zip(self.payloads, self.contexts, strict=True) if sections & set(ctx)}
+        # A boundary chunk may carry the previous section's boilerplate followed by
+        # the next call's deadline. Only its opening header can identify the new call.
+        return {p["chunk_id"] for p, ctx in zip(self.payloads, self.contexts, strict=True)
+                if ctx and ctx[-1] in sections}
 
     @classmethod
     def from_collection(cls, client, collection: str) -> "HybridIndex":
@@ -134,8 +144,11 @@ def hybrid_search(
     if top_k < 1:
         raise ValueError("Require top_k >= 1.")
     index = index or HybridIndex.from_collection(client, collection)
-    allowed = index.section_chunks(mentioned_sections(question)) if entity_filter else set()
-    # An unknown ID selects nothing: fall back to the whole corpus rather than returning nothing.
+    allowed = set()
+    if entity_filter and MENTION.search(question):
+        if not index.has_sections(question):
+            return []
+        allowed = index.section_chunks(mentioned_sections(question))
     pool = FILTERED_CANDIDATES if allowed else CANDIDATES
     vector = search(client, collection, model, question, top_k=pool, score_threshold=-1)
     vector_ids = [h.document.metadata["chunk_id"] for h in vector]

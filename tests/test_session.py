@@ -64,6 +64,31 @@ def app_with(db_path, counting, topic_id=TOPIC, warmup=None):
 
 
 
+def test_ready_requires_successful_document_warmup(db_path):
+    from types import SimpleNamespace
+
+    async def scenario():
+        release = asyncio.Event()
+
+        async def warmup(client):
+            await release.wait()
+            return SimpleNamespace(is_error=True)
+
+        session = PersistentSession(Counting(db_path).connect, warmup=warmup)
+        try:
+            client = await session.get()
+            assert session.status() == "starting"
+            release.set()
+            await asyncio.sleep(0)
+            assert session.status() == "degraded (document search)"
+            assert await session.get() is client
+        finally:
+            release.set()
+            await session.close()
+
+    asyncio.run(scenario())
+
+
 def test_one_session_for_many_requests_and_clean_shutdown(db_path):
     counting, warmups = Counting(db_path), []
 

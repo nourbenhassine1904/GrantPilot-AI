@@ -1,4 +1,5 @@
 .venv/
+.venv-nouha-backup/
 .env
 .env.*
 !.env.example
@@ -19,3 +20,5 @@ dist/
 # Local model caches and secrets
 .cache/
 .env
+
+.campaign.lock

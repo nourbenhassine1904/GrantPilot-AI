@@ -1,0 +1,423 @@
+{
+  "run_errors": {
+    "una-04": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 2014, Requested 6036. Please try again in 375ms. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}",
+    "amb-01": "stopped before completion: call cap reached (160)"
+  },
+  "not_started": [
+    "amb-02",
+    "amb-03",
+    "oot-01",
+    "oot-02",
+    "oot-03",
+    "oot-04",
+    "oot-05",
+    "oot-06",
+    "oot-07",
+    "oot-08",
+    "oot-09"
+  ],
+  "rate_limited_attempts": [
+    {
+      "question": "eli-10",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "eli-10",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-01",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-05",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-05",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-05",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-06",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-06",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-07",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-08",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-08",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-09",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-09",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-09",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-11",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "dat-11",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-02",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-03",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-03",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "tec-04",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-02",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "mul-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-01",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "una-04",
+      "attempt": 2,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-01",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-03",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-03",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-05",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-05",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-05",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-06",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-06",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-07",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "elp-07",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-01",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-02",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-02",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-04",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-04",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-05",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-05",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-06",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-06",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-07",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "doc-07",
+      "attempt": 1,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    },
+    {
+      "question": "amb-01",
+      "attempt": 0,
+      "error": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01krkfrmsafgxshmt04ax38002` serv"
+    }
+  ],
+  "mcp_tool_errors": [
+    {
+      "question": "una-01",
+      "tool": "get_funding_call",
+      "arguments": {
+        "topic_id": "HORIZON-CL5-2028-01-D4-01"
+      },
+      "output": {
+        "error": "Error executing tool get_funding_call: Unknown topic in catalog: HORIZON-CL5-2028-01-D4-01"
+      }
+    }
+  ]
+}

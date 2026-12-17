@@ -6,6 +6,10 @@ import type {
   AskResponse,
   CallRecord,
   CompareResponse,
+  CountryLists,
+  DocumentsResult,
+  EligibilityProfile,
+  EligibilityResult,
   HealthResponse,
   SearchFilters,
   SearchResponse,
@@ -26,6 +30,11 @@ export const api = {
     http.get<CallRecord>(`/calls/${encodeURIComponent(topicId)}`).then((r) => r.data),
   compareCalls: (topicIds: string[]) =>
     http.post<CompareResponse>('/calls/compare', { topic_ids: topicIds }).then((r) => r.data),
+  requiredDocuments: (topicId: string) =>
+    http.get<DocumentsResult>(`/calls/${encodeURIComponent(topicId)}/documents`).then((r) => r.data),
+  checkEligibility: (topicId: string, profile: EligibilityProfile) =>
+    http.post<EligibilityResult>(`/calls/${encodeURIComponent(topicId)}/eligibility`, profile).then((r) => r.data),
+  eligibilityCountries: () => http.get<CountryLists>('/eligibility/countries').then((r) => r.data),
   ask: (question: string) => http.post<AskResponse>('/ask', { question }).then((r) => r.data),
 }
 

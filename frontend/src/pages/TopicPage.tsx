@@ -2,6 +2,7 @@ import { ArrowLeft, GitCompareArrows, Quote } from 'lucide-react'
 import { Link, useParams } from 'react-router'
 
 import { ActionTypeBadge } from '../components/ActionTypeBadge'
+import { DocumentsSection, EligibilitySection } from '../components/Compliance'
 import { PageBadge } from '../components/PageBadge'
 import { ErrorState, LoadingState } from '../components/States'
 import { TopicStatus } from '../components/TopicStatus'
@@ -85,6 +86,10 @@ export function TopicPage() {
               ))}
             </ul>
           </section>
+
+          <EligibilitySection key={topic.topic_id} topic={topic} />
+
+          <DocumentsSection topicId={topic.topic_id} />
 
           <section aria-labelledby="evidence" className="rounded-2xl border border-slate-200 bg-white p-6">
             <h2 id="evidence" className="flex items-center gap-2 text-sm font-semibold text-slate-900">

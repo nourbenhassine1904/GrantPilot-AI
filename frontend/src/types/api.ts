@@ -97,6 +97,9 @@ export interface AskResponse {
     unverified_topic_ids: string[]
     missing_page_citation: boolean
     invalid_citations: string[]
+    citation_problems: string[]
+    stopped: string | null
+    unsourced_specifics: boolean
   }
   citations: Citation[]
   steps: AgentStep[]
@@ -113,3 +116,70 @@ export interface HealthResponse {
 export interface ApiErrorBody {
   detail: string | { msg: string }[]
 }
+
+/** A verbatim quote re-checked on its PDF page by the backend (src/grantpilot/compliance.py). */
+export interface Proof {
+  document: string
+  page: number
+  quote: string
+  verified: boolean
+}
+
+/** NOT_APPLICABLE: the rule does not concern the profile; never a satisfied condition. */
+export type CriterionStatus = 'SATISFIED' | 'NOT_SATISFIED' | 'INDETERMINATE' | 'NOT_APPLICABLE'
+export type OverallStatus = Exclude<CriterionStatus, 'NOT_APPLICABLE'>
+
+export interface Criterion {
+  id: string
+  criterion: string
+  status: CriterionStatus
+  justification: string
+  evidence: Proof[]
+}
+
+export type OrgType =
+  | 'public_body' | 'research_organisation' | 'higher_education' | 'private_for_profit' | 'ngo'
+  | 'international_organisation' | 'other'
+
+/** POST /calls/{topic_id}/eligibility body: every field optional (omitted -> INDETERMINATE). */
+export interface EligibilityProfile {
+  country?: string
+  organisation_type?: OrgType
+  has_gender_equality_plan?: boolean
+  controlled_by_china?: boolean
+  uses_satellite_data?: boolean
+  consortium_countries?: string[]
+}
+
+export interface EligibilityResult {
+  topic_id: string
+  overall: OverallStatus
+  summary: string
+  criteria: Criterion[]
+  not_assessed: Criterion[]
+  disclaimer: string
+  disclaimer_fr: string
+}
+
+export interface RequiredDocument {
+  name: string
+  status: 'MANDATORY' | 'CONDITIONAL' | 'OPTIONAL' | 'UNDETERMINED'
+  stage: 'submission' | 'grant_preparation'
+  requirement: string
+  page_limit: number | null
+  format: string | null
+  condition: string | null
+  evidence: Proof[]
+}
+
+/** GET /calls/{topic_id}/documents */
+export interface DocumentsResult {
+  topic_id: string
+  documents: RequiredDocument[]
+  /** What the documents do not say. */
+  missing: string[]
+  disclaimer: string
+}
+
+/** GET /eligibility/countries: list name -> countries, with the verified General Annexes quote. */
+export type CountryLists = Record<string, { countries: string[]; evidence: Proof }>

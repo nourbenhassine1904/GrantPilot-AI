@@ -1,0 +1,551 @@
+{
+  "summary": {
+    "answers_replayed": 41,
+    "answers_with_citation_problems": {
+      "mul-02": [
+        "Figure(s) 7-8 not found on cluster5.pdf p. 109"
+      ],
+      "elp-03": [
+        "Unknown document or topic in citation: (General Annex 13, p. 13)"
+      ],
+      "doc-06": [
+        "Quoted text not found verbatim on general_annexes.pdf p. 27: \"for lump-sum grant proposals, the estimated budget must be d\""
+      ],
+      "amb-01": [
+        "Quoted text not found verbatim on general_annexes.pdf p. 27-4: \"Research and Innovation / Innovation\""
+      ]
+    },
+    "profile_arguments_dropped": {
+      "eli-10": [
+        {
+          "organisation_type": "public_body"
+        }
+      ],
+      "elp-01": [
+        {
+          "consortium_countries": [
+            "Russia"
+          ]
+        }
+      ],
+      "elp-04": [
+        {
+          "consortium_countries": [
+            "Spain"
+          ]
+        }
+      ]
+    },
+    "eligibility_changes": {
+      "elp-01": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {
+          "gender_equality_plan": [
+            "SATISFIED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "elp-04": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {
+          "consortium": [
+            "NOT_SATISFIED",
+            "INDETERMINATE"
+          ]
+        }
+      },
+      "elp-06": {
+        "old_overall": "SATISFIED",
+        "new_overall": "SATISFIED",
+        "changed_criteria": {
+          "copernicus_galileo": [
+            "SATISFIED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      }
+    },
+    "unsourced_answers": [
+      "oot-04"
+    ],
+    "not_replayable": "model behaviour after the new schema/notes/prompt (the 9 unanswered questions) needs Groq"
+  },
+  "questions": [
+    {
+      "id": "eli-09",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "eli-10",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": null,
+            "controlled_by_china": null,
+            "country": null,
+            "has_gender_equality_plan": null,
+            "organisation_type": "public_body",
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "uses_satellite_data": null
+          },
+          "would_drop": {
+            "organisation_type": "public_body"
+          }
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "INDETERMINATE",
+        "new_overall": "INDETERMINATE",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-01",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-02",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-03",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-04",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-05",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-06",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-07",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-08",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-09",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-10",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "dat-11",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "tec-01",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "tec-02",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "tec-03",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "tec-04",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "mul-01",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "mul-02",
+      "citation_problems": [
+        "Figure(s) 7-8 not found on cluster5.pdf p. 109"
+      ],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "mul-03",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "mul-04",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "una-01",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "una-06",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-01",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": [
+              "Russia"
+            ],
+            "controlled_by_china": null,
+            "country": "Russia",
+            "has_gender_equality_plan": null,
+            "organisation_type": "other",
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "uses_satellite_data": null
+          },
+          "would_drop": {
+            "consortium_countries": [
+              "Russia"
+            ]
+          }
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {
+          "gender_equality_plan": [
+            "SATISFIED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-02",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": null,
+            "controlled_by_china": true,
+            "country": "Italy",
+            "has_gender_equality_plan": null,
+            "organisation_type": null,
+            "topic_id": "HORIZON-CL5-2027-02-D3-24",
+            "uses_satellite_data": null
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-03",
+      "citation_problems": [
+        "Unknown document or topic in citation: (General Annex 13, p. 13)"
+      ],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": [
+              "Germany",
+              "Austria"
+            ],
+            "topic_id": "HORIZON-CL5-2026-09-D4-03"
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-04",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": [
+              "Spain"
+            ],
+            "controlled_by_china": null,
+            "country": "Spain",
+            "has_gender_equality_plan": false,
+            "organisation_type": "higher_education",
+            "topic_id": "HORIZON-CL5-2027-05-D4-06",
+            "uses_satellite_data": null
+          },
+          "would_drop": {
+            "consortium_countries": [
+              "Spain"
+            ]
+          }
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "NOT_SATISFIED",
+        "new_overall": "NOT_SATISFIED",
+        "changed_criteria": {
+          "consortium": [
+            "NOT_SATISFIED",
+            "INDETERMINATE"
+          ]
+        }
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-05",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "topic_id": "HORIZON-CL5-2026-09-D4-01"
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "INDETERMINATE",
+        "new_overall": "INDETERMINATE",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-06",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": [
+              "France",
+              "Germany",
+              "Spain"
+            ],
+            "controlled_by_china": false,
+            "country": "France",
+            "has_gender_equality_plan": true,
+            "organisation_type": "public_body",
+            "topic_id": "HORIZON-CL5-2027-02-D3-24",
+            "uses_satellite_data": false
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "SATISFIED",
+        "new_overall": "SATISFIED",
+        "changed_criteria": {
+          "copernicus_galileo": [
+            "SATISFIED",
+            "NOT_APPLICABLE"
+          ]
+        }
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "elp-07",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": null,
+            "controlled_by_china": null,
+            "country": "Ukraine",
+            "has_gender_equality_plan": null,
+            "organisation_type": "research_organisation",
+            "topic_id": "HORIZON-CL5-2027-05-D4-06",
+            "uses_satellite_data": null
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "INDETERMINATE",
+        "new_overall": "INDETERMINATE",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-01",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-02",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-03",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-04",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-05",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-06",
+      "citation_problems": [
+        "Quoted text not found verbatim on general_annexes.pdf p. 27: \"for lump-sum grant proposals, the estimated budget must be d\""
+      ],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "doc-07",
+      "citation_problems": [],
+      "profile_guard": [
+        {
+          "sent": {
+            "consortium_countries": null,
+            "controlled_by_china": null,
+            "country": null,
+            "has_gender_equality_plan": null,
+            "organisation_type": "private_for_profit",
+            "topic_id": "HORIZON-CL5-2026-09-D4-01",
+            "uses_satellite_data": null
+          },
+          "would_drop": {}
+        }
+      ],
+      "eligibility_with_guard_and_not_applicable": {
+        "old_overall": "INDETERMINATE",
+        "new_overall": "INDETERMINATE",
+        "changed_criteria": {}
+      },
+      "unsourced_specifics": false
+    },
+    {
+      "id": "amb-01",
+      "citation_problems": [
+        "Quoted text not found verbatim on general_annexes.pdf p. 27-4: \"Research and Innovation / Innovation\""
+      ],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "amb-02",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "oot-03",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": false
+    },
+    {
+      "id": "oot-04",
+      "citation_problems": [],
+      "profile_guard": [],
+      "eligibility_with_guard_and_not_applicable": null,
+      "unsourced_specifics": true
+    }
+  ]
+}

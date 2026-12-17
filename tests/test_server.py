@@ -8,7 +8,7 @@ from contextlib import closing
 from uuid import uuid4
 
 import pytest
-from qdrant_client import QdrantClient
+from qdrant_client import QdrantClient, models
 
 from grantpilot.config import Settings
 
@@ -22,6 +22,10 @@ def test_real_cli_with_docker_qdrant_without_groq(tmp_path, make_pdf):
     }
     make_pdf(tmp_path / "science.pdf", ["Research grants fund scientific laboratory equipment."])
     with closing(QdrantClient(url=settings.qdrant_url, api_key=settings.qdrant_api_key)) as client:
+        assert not client.collection_exists(collection)
+        created = client.create_collection(collection, vectors_config=models.VectorParams(
+            size=384, distance=models.Distance.COSINE))
+        assert created
         try:
             def run(*args):
                 return subprocess.run(
@@ -43,5 +47,6 @@ def test_real_cli_with_docker_qdrant_without_groq(tmp_path, make_pdf):
             assert missing_key.returncode == 1
             assert "GROQ_API_KEY" in missing_key.stderr
         finally:
-            if client.collection_exists(collection):
+            if created and collection.startswith('grantpilot_test_') and client.collection_exists(collection):
                 client.delete_collection(collection)
+                assert not client.collection_exists(collection)

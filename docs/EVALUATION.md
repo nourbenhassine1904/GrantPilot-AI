@@ -1,7 +1,133 @@
 # GrantPilot AI — Evaluation methodology and results
 
-All figures below come from files in `eval/results/` produced by `python -m grantpilot.benchmark`.
-No result was edited by hand. Retrieval runs use no LLM; the agent run used Groq once (2026-11-16).
+## Phase 2 du 17 décembre 2026
+
+Aucun appel Groq. Les [mesures de cette phase](../eval/final_validation/) sont séparées des
+archives de novembre. Le [manifeste](../eval/final_validation/corpus.json) donne les empreintes,
+versions et sections détectées. La collection `grantpilot_minilm_final_v1` contient 1 450 passages
+sur 406 pages, avec MiniLM L6 v2, 384 dimensions et distance cosinus. Reproduction par les
+commandes du [README](../README.md#benchmark). Le benchmark rejette une divergence des identifiants
+d'extraits. Aucun attendu ni identifiant annoté n'a été modifié.
+
+### Classement avant le seuil d'abstention
+
+Les 65 questions principales comprennent 58 questions avec preuve. Le jeu réservé en comprend
+32 sur 37. Les 7 et 5 autres sont évaluées séparément. Les deux jeux ont déjà été consultés
+pendant le développement. Ces mesures sont des comparaisons de régression et ne constituent
+pas une évaluation en aveugle sur un nouveau corpus.
+
+| Jeu | Mode | R@1 | R@3 | R@5 | MRR@5 | P@5 | Au moins une preuve à 5 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Principal | Vecteurs | 0,1466 | 0,2672 | 0,3534 | 0,2316 | 0,0759 | 21/58 |
+| Principal | BM25 | 0,5948 | 0,7414 | 0,7759 | 0,6974 | 0,1828 | 47/58 |
+| Principal | RRF sans filtre | 0,2500 | 0,3793 | 0,4655 | 0,3397 | 0,1000 | 27/58 |
+| Principal | Hybride filtré | 0,4741 | 0,6810 | 0,8103 | 0,6440 | 0,1931 | 50/58 |
+| Réservé | Vecteurs | 0,2188 | 0,3125 | 0,4375 | 0,2969 | 0,0875 | 14/32 |
+| Réservé | BM25 | 0,5000 | 0,7500 | 0,8906 | 0,6557 | 0,1938 | 29/32 |
+| Réservé | RRF sans filtre | 0,4219 | 0,5781 | 0,6406 | 0,5245 | 0,1438 | 21/32 |
+| Réservé | Hybride filtré | 0,5625 | 0,8438 | 0,9062 | 0,7276 | 0,2125 | 29/32 |
+
+R@K est la moyenne par question de la fraction de preuves retrouvées, avec succès binaire
+si `match=any`. Le premier extrait pertinent contribue 1/rang au MRR, ou zéro s'il manque
+dans les cinq premiers. P@5 divise le nombre de passages pertinents par cinq, même pour
+une liste plus courte. La dernière colonne compte les lignes avec `rr > 0`.
+BM25 bénéficie aussi des identifiants de section. Il obtient le meilleur MRR principal.
+Les scores bruts des trois méthodes n'ont pas la même échelle.
+
+| R@5 hybride par catégorie | Principal (n) | Réservé (n) |
+|---|---:|---:|
+| Général | 0,9091 (11) | 0,9167 (12) |
+| Éligibilité | 0,8333 (12) | 0,7500 (4) |
+| Dates et budgets | 0,8125 (16) | 1,0000 (4) |
+| Technique | 0,8333 (12) | 0,8889 (9) |
+| Plusieurs passages | 0,5714 (7) | 1,0000 (3) |
+
+Les rapports [principal](../eval/final_validation/main/retrieval_report_hybrid.md) et
+[réservé](../eval/final_validation/heldout/retrieval_report_hybrid.md) listent les échecs.
+Le rappel par page vaut respectivement 0,8707 et 0,9375. La bonne page peut contenir plusieurs
+passages, dont un seul porte la preuve. Les cas multi-passages mul-01 à mul-04, mul-06 et
+mul-07 ne sont que partiellement couverts.
+
+Le contexte lexical suit les titres dans l'ordre physique. Le filtre exige la présence de
+chaque identifiant explicite reconnu, puis autorise le topic et son appel. Les titres sur
+deux pages et les appels Two-Stage sont pris en compte. Le passage ouvrant une nouvelle
+section n'est plus candidat pour la précédente lors du filtrage. Cette règle retire la
+date de l'appel 10 (p. 33) des résultats de l'appel 09 (p. 31–32). Elle peut perdre une
+preuve de fin de section. Comparé au [premier passage d'évaluation](../eval/final_validation/before_boundary_fix/),
+R@5 passe de 0,7845 à 0,8103 et de 0,9375 à 0,9062. Sur le jeu réservé, hld-12 est récupéré
+mais hld-16 et hld-17 sont perdus. Les variantes vectorielle, BM25 et RRF sans filtre sont
+inchangées. Elles servent de comparateurs, sans protection contre un identifiant absent.
+
+**Abstention.** Le diagnostic historique calcule le meilleur cosinus global, sans filtre.
+Il ne rejette aucune des 12 questions sans réponse à 0,25. Le champ `hybrid_abstains`
+reproduit la règle appliquée aux cinq candidats hybrides, y compris les résultats vides.
+Seul una-01 est retenu comme sans preuve (1/7 et 0/5). Une question avec preuve, hld-13,
+est également écartée (0/58 et 1/32). Un passage lexical sans cosinus dans le pool vectoriel
+ne peut pas franchir seul le seuil. Les [sondes](../eval/final_validation/probes.json)
+illustrent aussi le retour de passages non pertinents pour un numéro de série. Un score de
+similarité et une référence de page ne prouvent pas la véracité d'une réponse.
+
+### Génération historique et MCP
+
+Sur les deux exécutions du 24 novembre, 37 puis 4 réponses, soit 41/50. Les 9 absences
+comprennent 6 rejets du schéma avant MCP, une limite du graphe, une interruption et un cas
+non lancé. Les scores automatiques historiques sont 25/41 et 17/41 en strict. Rapportés au
+plan, 25/50 et 17/50 sont des fractions de réussites observées. Aucune note humaine n'est
+disponible dans la grille consolidée. Le rejeu P1 et les modèles simulés vérifient les
+contrôles et ne permettent pas d'estimer la qualité actuelle du modèle.
+
+[Recomptage hors ligne](../eval/final_validation/historical_mcp_recount.json) des champs
+`tool_trace[].is_error` des deux raw.jsonl, via `agent_eval.mcp_metrics`.
+Le taux global divise les succès par les appels observés. La moyenne donne le même poids
+à chaque question ayant au moins un appel. Une trace absente est signalée séparément.
+
+| Périmètre | Succès/appels | Taux global | Moyenne par ligne avec appels |
+|---|---:|---:|---:|
+| Run 1, terminé | 40/41 | 97,56 % | 99,10 % sur 37 |
+| Réponses terminées | 42/43 | 97,67 % | 99,15 % sur 39 |
+| Dernière ligne par identifiant, erreurs incluses | 59/60 | 98,33 % | 99,28 % sur 46 |
+| Toutes les 50 lignes, reprises incluses | 63/64 | 98,44 % | 99,31 % sur 48 |
+
+Il y a 48 identifiants enregistrés, deux repris et deux sans ligne. Pour le premier run,
+le rapport mentionnait 41/42. Le numérateur et le dénominateur des traces sont 40/41.
+Le 0,9915 du résumé consolidé était la moyenne par question. Les agrégations futures
+exposent les deux définitions et séparent les exécutions terminées des erreurs. Une réponse
+MCP vide sans erreur reste une réussite de protocole. Aucun des 43 appels associés aux
+réponses terminées n'était une recherche documentaire. Cette série ne valide donc pas la
+génération sur le nouveau RAG.
+
+### Protocole proposé pour la Phase 3, non exécuté
+
+Après autorisation explicite seulement, figer versions, manifeste, prompt, jeux et configuration.
+Sélectionner 15 identifiants uniques dans les deux jeux agent. Commencer par una-04, amb-03,
+oot-01, oot-02 et oot-05 à oot-09, puis elp-01, elp-04, mul-02, doc-06, oot-04 et elp-06.
+Inclure un contrôle de fuite de profil, des citations et du statut NOT_APPLICABLE.
+Ce sous-ensemble ciblé ne permet pas d'annoncer une amélioration globale.
+
+Utiliser `openai/gpt-oss-20b`, température 0, sans réessai implicite, 12 étapes par question,
+5 000 tokens d'entrée et 1 500 de sortie maximum par tentative. Si le contexte excède la
+limite, enregistrer une erreur de contexte sans tronquer les preuves. Plafonner à 60 tentatives
+au total et 0,05 USD, en réservant le coût maximal avant chaque envoi. Aux seuls tarifs archivés
+du 24 novembre (0,075 et 0,30 USD par million), 60 × (5 000 × 0,075 + 1 500 × 0,30) / 10⁶
+donne 0,0495 USD au maximum théorique. Avec la consommation moyenne des 190 tentatives
+historiques enregistrées, 45 à 60 tentatives représenteraient environ 0,0056 à 0,0075 USD.
+Revalider prix, disponibilité et quotas avant autorisation d'exécution.
+
+Adapter le limiteur de `eval/groq_benchmark_resume.py` au sous-ensemble avant tout lancement.
+Sérialiser les requêtes, réserver 6 500 tokens au plus par fenêtre glissante de 60 s ou moins
+selon le quota effectif. Pour un 429, respecter le plus long délai de Retry-After (secondes ou
+date HTTP) et des en-têtes de réinitialisation, ajouter 5 s, attendre au moins 60 s si inconnu.
+Arrêter après trois 429 consécutifs. Compter chaque essai. Ne pas répéter automatiquement
+une erreur 400 ou un timeout à facturation incertaine. Enregistrer chaque tentative dans un
+nouveau dossier, sans clé ni en-têtes sensibles. Séparer refus contrôlés, erreurs, absences
+et réponses. Faire noter chaque réponse indépendamment par deux des quatre membres, puis
+arbitrer les désaccords sur fidélité, complétude, pages, profil et refus. Conserver les notes
+initiales et publier les dénominateurs.
+
+## Archive du 16 novembre 2026
+
+The following sections describe the earlier runs in `eval/results/`, including the original
+Groq run of 2026-11-16. They do not describe the current system.
 
 ## 1. Dataset
 

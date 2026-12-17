@@ -25,7 +25,9 @@ DISCLAIMER_FR = ("Cette analyse est une pré-vérification indicative fondée su
                  "constitue pas une décision officielle d'éligibilité. Vérifiez les conditions auprès de l'organisme "
                  "financeur.")
 
-Status = Literal["SATISFIED", "NOT_SATISFIED", "INDETERMINATE"]
+# NOT_APPLICABLE: the rule does not concern this profile; it is never counted as a satisfied condition.
+Status = Literal["SATISFIED", "NOT_SATISFIED", "INDETERMINATE", "NOT_APPLICABLE"]
+Overall = Literal["SATISFIED", "NOT_SATISFIED", "INDETERMINATE"]
 DocStatus = Literal["MANDATORY", "CONDITIONAL", "OPTIONAL", "UNDETERMINED"]
 OrgType = Literal["public_body", "research_organisation", "higher_education", "private_for_profit", "ngo",
                   "international_organisation", "other"]
@@ -136,7 +138,7 @@ class EligibilityProfile(BaseModel):
 
 class EligibilityResult(BaseModel):
     topic_id: str
-    overall: Status
+    overall: Overall
     summary: str
     criteria: list[Criterion]
     not_assessed: list[Criterion]
@@ -312,11 +314,11 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
             "education establishments)", "INDETERMINATE", "Organisation type or country not provided.", gep)
     elif not in_ms_ac:
         add("gender_equality_plan", "Gender equality plan (public bodies, research organisations, higher "
-            "education establishments)", "SATISFIED", "Not applicable: the requirement concerns legal entities "
+            "education establishments)", "NOT_APPLICABLE", "Not applicable: the requirement concerns legal entities "
             "from Member States and Associated Countries.", gep)
     elif kind in GEP_EXEMPT:
         add("gender_equality_plan", "Gender equality plan (public bodies, research organisations, higher "
-            "education establishments)", "SATISFIED", "Not applicable to this organisation type.",
+            "education establishments)", "NOT_APPLICABLE", "Not applicable to this organisation type.",
             [*gep, annex("gep_exempt", pdf_dir)])
     elif kind in GEP_TYPES:
         value = profile.has_gender_equality_plan
@@ -336,23 +338,28 @@ def check_eligibility(record: CallRecord, profile: EligibilityProfile,
     if satellite:
         value = profile.uses_satellite_data
         add("copernicus_galileo", "If satellite data are used: use Copernicus and/or Galileo/EGNOS",
-            "INDETERMINATE" if value is not False else "SATISFIED",
+            "INDETERMINATE" if value is not False else "NOT_APPLICABLE",
             "Use of satellite data not declared." if value is None else
             ("Not applicable: the project does not use satellite data." if value is False else
              "The project must use Copernicus and/or Galileo/EGNOS: a commitment to describe in the proposal, "
              "not verifiable here."),
             [proof(record.source_document, p, q, pdf_dir) for p, q in satellite])
 
-    statuses = [c.status for c in criteria]
-    if "NOT_SATISFIED" in statuses:
+    statuses = [c.status for c in criteria if c.status != "NOT_APPLICABLE"]
+    na = len(criteria) - len(statuses)
+    if not statuses:
+        overall, summary = "INDETERMINATE", "No applicable condition could be assessed."
+    elif "NOT_SATISFIED" in statuses:
         overall, summary = "NOT_SATISFIED", (f"{statuses.count('NOT_SATISFIED')} documented condition(s) are not met "
                                              "by this profile.")
     elif "INDETERMINATE" in statuses:
         overall, summary = "INDETERMINATE", (f"Incomplete assessment: {statuses.count('INDETERMINATE')} condition(s) "
                                              "could not be assessed.")
     else:
-        overall, summary = "SATISFIED", ("Every assessed condition is satisfied by the declared profile. This does "
-                                         "not establish eligibility: see the conditions not assessed.")
+        overall, summary = "SATISFIED", ("Every applicable assessed condition is satisfied by the declared profile. "
+                                         "This does not establish eligibility: see the conditions not assessed.")
+    if na:
+        summary += f" {na} condition(s) do not apply to this profile (NOT_APPLICABLE, not counted as satisfied)."
     not_assessed = [
         Criterion(id="eligible_activities", criterion="Proposal content corresponds to the topic description",
                   status="INDETERMINATE", justification="Assessed by the granting authority on the proposal.",
