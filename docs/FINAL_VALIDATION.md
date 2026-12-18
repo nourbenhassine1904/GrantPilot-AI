@@ -323,3 +323,17 @@ d’abstention et de citation, la couverture réelle de 9/15 et l’absence de n
 du modèle excluent toute annonce de gain de qualité après correction.
 
 </details>
+
+## Mise à jour `final-polish` (18/12/2026)
+
+Les constats ci-dessus restent ceux de `final-validation` (`e6a9668`) et ne sont pas réécrits. Après finalisation :
+
+- **Tests** — même commande : 274 réussites, 1 test Docker facultatif ignoré. Vitest 12/12 (trois fichiers), TypeScript, oxlint et build Vite réussis.
+- **Citations** — alias de documents acceptés seulement s'ils désignent un seul PDF et une page présente dans les preuves ; cas D3-24 analysé et couvert par des tests ; avertissements nombreux regroupés par plages sans être masqués.
+- **Dates** — « Which topics close before 2027? » : filtre `deadline_to` au lieu d'un mot-clé ; vérifié avec Ollama (D4-01, D4-03).
+- **Modes** — Replay dans le navigateur (9 scénarios, étiquetés), Ollama Local validé en inférence réelle (5 outils sur 6), Groq Live codé et testé hors réseau, non rappelé.
+- **Ollama** — `qwen3:4b-instruct`, GTX 1650 4 Go : get_funding_call, search_funding_calls, compare_funding_calls, check_eligibility, list_required_documents réussis avec citations valides (30 s à 4 min) ; search_documents fonctionnel via le client MCP mais non choisi par le modèle. Ces mesures ne sont pas agrégées avec les résultats Groq.
+- **Navigateur** — pages servies (HTTP 200) et rejeux vérifiés par l'API ; parcours visuel automatisé impossible (extension Chrome en erreur), captures non régénérées.
+- **Livrables** — addendum ajouté au rapport (DOCX et PDF, section 12) et à la soutenance (PPTX et PDF, diapositives 14–15).
+
+Détails : [FINAL_POLISH.md](FINAL_POLISH.md).

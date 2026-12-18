@@ -18,6 +18,6 @@ Les liens vers docs et eval dans les guides supposent le dépôt complet. L’ar
 
 ## Mise à jour de clôture
 
-Le rapport et la figure des tests décrivent la vérification initiale. Les quatre tests supplémentaires portent le total à **243 réussites Python et un test ignoré**. Les neuf tests frontend passent. Utiliser le [guide actualisé](04_DEMONSTRATION_PAS_A_PAS.md) sur le port 18210. Le mode par défaut reste hors ligne.
+Le rapport et la figure des tests décrivent la vérification initiale. Version finale (`final-polish`, 18/12/2026) : **274 réussites Python et un test ignoré**, 12 tests frontend. Le rapport et les diapositives comportent un addendum (section 12, diapositives 14–15) sur les modes Replay, Ollama et Groq et les essais Ollama réels. Utiliser le [guide actualisé](04_DEMONSTRATION_PAS_A_PAS.md) sur le port 18210. Le mode par défaut reste Replay, sans génération live.
 
 L’essai Live unique sur D4-01 a confirmé 15,75 M€ et la page 191 via le formulaire React testé sous Vitest. Il est distinct des neuf réponses historiques de décembre. Aucun autre appel n’est nécessaire pour la soutenance. Vérifier le rendu dans Chrome et sur le projecteur avant l’oral.
