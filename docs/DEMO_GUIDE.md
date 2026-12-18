@@ -2,35 +2,35 @@
 
 ## Lancement sur le poste préparé
 
-Le port 18210 évite les anciennes instances observées sur 8000 et 8010. Après le démarrage de Docker Desktop, exécuter depuis PowerShell à la racine du dépôt.
+Trois modes, choisis explicitement au lancement. Aucun mode ne bascule seul vers un autre fournisseur.
+
+| Mode | Commande | Génération | Coût |
+|---|---|---|---|
+| **Replay** (défaut) | `-Mode Replay` | réponses du modèle enregistrées (Groq `openai/gpt-oss-20b`, 17/12/2026) ; outils MCP, LangGraph et vérifications exécutés à chaque fois | 0 |
+| **Ollama Local** | `-Mode Ollama` | `qwen3:4b-instruct` sur ce poste, mêmes outils MCP et même graphe | 0 (local) |
+| **Groq Live** | `-Mode Groq` | `openai/gpt-oss-20b` via Groq, clé lue dans `.env` | offre gratuite uniquement ; un 429 est affiché, jamais contourné |
 
 ```powershell
 Set-Location C:\GrantPilot-AI
 docker compose up -d --no-recreate --pull never qdrant
-powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Port 18210
+powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Mode Replay -Port 18210
+# ou : -Mode Ollama   (Ollama démarré, modèle installé : ollama pull qwen3:4b-instruct)
+# ou : -Mode Groq     (GROQ_API_KEY renseignée dans .env, offre gratuite confirmée)
 ```
 
-Dans une deuxième fenêtre, attendre `catalog=True`, `generation=offline` et `mcp=ready` avant le rejeu.
+Le lanceur vérifie les fichiers, la collection Qdrant (`grantpilot_minilm_final_v1` ou `grantpilot_minilm_v1`, 1 450 × 384, Cosine), et pour Ollama la présence du modèle. Attendre `catalog=True` et `mcp=ready` (environ 40–70 s) :
 
 ```powershell
-Set-Location C:\GrantPilot-AI
 Invoke-RestMethod http://127.0.0.1:18210/api/health
-powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Replay -Port 18210
 ```
+
+Ouvrir [AI Assistant](http://127.0.0.1:18210/assistant). Le bandeau indique le mode actif. Les **scénarios Replay** (9 questions enregistrées) sont disponibles dans tous les modes : chaque réponse rejouée est étiquetée « recorded model answer · MCP tools and checks run now · not a live generation ». En mode Replay, la zone de saisie est remplacée par les commandes d'activation d'un mode live.
+
+Vérification terminal optionnelle (serveur déjà démarré) : `powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Replay -Port 18210`. `-Live` reste accepté et équivaut à `-Mode Ollama`.
+
+Ollama sur le poste de test (i5-10300H, 16 Go, GTX 1650 4 Go) : 60–90 s par question, modèle réparti 78 % GPU / 22 % CPU. Fermer les applications lourdes avant la démonstration. Ctrl+C arrête le serveur ; laisser Qdrant actif. Si le port est occupé, choisir un port libre.
 
 Vérifier le filtre **Innovation Actions** dans Funding Explorer. Trois fiches doivent apparaître, puis D4-03 seule avec le mot-clé HORIZON-CL5-2026-09. Réinitialiser les filtres.
-
-Ouvrir [Funding Explorer](http://127.0.0.1:18210/explorer). Le catalogue, les documents, les règles et la comparaison fonctionnent localement. L’assistant indique que la génération est désactivée. Le rejeu exécute les six outils et LangGraph avec deux messages enregistrés du modèle. Annoncer ce choix au jury.
-
-**Live, uniquement si l’usage de Groq est autorisé.** Arrêter le serveur précédent avec Ctrl+C. Relancer depuis la racine dans un processus neuf.
-
-```powershell
-powershell.exe -NoProfile -File .\deliverables\Start-GrantPilot.ps1 -Live -Port 18210
-```
-
-Attendre `generation=live` et `mcp=ready` avant d’ouvrir [AI Assistant](http://127.0.0.1:18210/assistant). Le lanceur recharge la configuration Groq de `.env`, fixe `openai/gpt-oss-20b` et conserve MiniLM et Qdrant locaux. Le démarrage vérifie la construction du client. Seule une réponse distante confirme l’accès au fournisseur. Chaque envoi peut entraîner des frais. Les plafonds de l’essai de clôture concernent uniquement cet essai. Ne pas associer `-Live` à `-Replay`.
-
-Dans les deux modes, Ctrl+C dans le terminal serveur arrête le site. Le rejeu se termine seul. Laisser Qdrant actif s’il était déjà démarré. Si le port est occupé, choisir un port libre et remplacer le numéro dans les commandes et les liens.
 
 ### Une minute pendant la diapositive 13
 
