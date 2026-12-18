@@ -179,3 +179,23 @@ $body = @{topic_ids=@($t,'HORIZON-CL5-2026-09-D4-03')} | ConvertTo-Json
   limiter la présentation aux archives et annoncer la panne.
 - Si Groq est indisponible ou refuse une requête, ne pas réessayer. Le parcours local fonctionne
   indépendamment du fournisseur. Un 503 sur `/api/ask` est attendu sans clé.
+
+## Graphe LangGraph réel (hors ligne)
+
+Le graphe affiché est celui que `agent.build_graph()` compile pour chaque question : `START → model`, puis
+`model → tools` si le modèle demande des outils (arête conditionnelle `tools_condition`), `tools → model`, et
+`model → END` sinon. Les six outils MCP sont liés au nœud `model`.
+
+```powershell
+$env:LANGSMITH_TRACING = 'false'; $env:PYTHONPATH = 'src'
+.\.venv\Scripts\python.exe eval\export_graph.py      # régénère docs\graph\ (aucun appel modèle ni réseau)
+Start-Process .\docs\graph\agent_graph.html          # page locale, sans script ni ressource externe
+```
+
+Fichiers : `docs/graph/agent_graph.html` (SVG hors ligne), `docs/graph/agent_graph.mmd` (Mermaid issu de
+`get_graph().draw_mermaid()`), `docs/graph/agent_graph.md` (rendu Mermaid par GitHub).
+
+LangGraph Studio n'est pas intégré : son interface est servie par `smith.langchain.com` et la documentation
+officielle demande une clé LangSmith (compte gratuit) ; l'installation de `langgraph-cli[inmem]` mettrait aussi à
+jour `langsmith`, `protobuf` et OpenTelemetry dans l'environnement validé. À n'envisager qu'avec l'accord de
+l'équipe, dans un environnement séparé, avec `LANGSMITH_TRACING=false`.
