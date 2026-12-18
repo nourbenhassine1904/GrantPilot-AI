@@ -663,3 +663,26 @@ def test_iso_dates_and_consecutive_citations_are_not_false_alarms(fake_pages):
     finally:
         PAGES.pop(("general_annexes.pdf", 4))
         PAGES.pop(("cluster5.pdf", 30))
+
+
+def test_date_question_recovers_from_a_filter_written_as_keyword(db_path):
+    """Ollama run of 'Which topics close before 2027?': keyword='deadline_to:2027' silently matched nothing."""
+    misplaced = AIMessage(content="", tool_calls=[{"name": "search_funding_calls", "id": "c1",
+                                                    "args": {"keyword": "deadline_to:2027"}}])
+    fixed = AIMessage(content="", tool_calls=[{"name": "search_funding_calls", "id": "c2",
+                                                "args": {"deadline_to": "2026-12-31"}}])
+    answer = AIMessage(content=f"{TOPIC} closes on 15 Sep 2026 ({TOPIC}, p. 31).")
+    model = ScriptedModel(misplaced, fixed, answer)
+    result = run(mcp_server.create_server(db_path), model, "Which topics close before 2027?")
+    first, second = result.tool_calls
+    assert first["error"] and "deadline_to" in first["error"] and "is a parameter, not a keyword" in first["error"]
+    assert not second["error"] and TOPIC in second["summary"]
+    assert any(s["topic_id"] == TOPIC for s in result.sources)
+    assert "deadline_to='2026-12-31'" in agent.SYSTEM  # the prompt states the date mapping, not the answer
+
+
+def test_plain_keywords_with_colons_are_still_searched(db_path):
+    """Only a known filter name followed by ':' or '=' is rejected; normal text is searched as before."""
+    model = ScriptedModel(call("search_funding_calls", keyword="Smart buildings: energy"), AIMessage(content="None."))
+    result = run(mcp_server.create_server(db_path), model)
+    assert not result.tool_calls[0]["error"]

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 
 import type { AgentSource, AgentStep, AskResponse, Citation, ConfidenceLevel } from '../types/api'
 import { FIELD_LABELS } from '../utils/format'
+import { groupInvalid, pagesLabel } from '../utils/citations'
 import { PageBadge } from './PageBadge'
 
 /** Answer, confidence, evidence table and step trace for one agent response. */
@@ -25,7 +26,14 @@ export function AgentAnswer({ response }: { response: AskResponse }) {
           {warnings.unsourced_specifics && <Warning>No evidence supports the specific details in this answer.</Warning>}
           {warnings.citation_problems.map((problem, i) => <Warning key={i}>{problem}</Warning>)}
           {warnings.missing_page_citation && <Warning>The answer cites no PDF page: check each fact against the evidence below.</Warning>}
-          {warnings.invalid_citations.length > 0 && <Warning>Cited page(s) not in the returned evidence: {warnings.invalid_citations.join(', ')}</Warning>}
+          {warnings.invalid_citations.length > 0 && (
+            <Warning>
+              {warnings.invalid_citations.length} cited page(s) not in the returned evidence: {groupInvalid(response.citations).map((g) => `${g.label} ${pagesLabel(g.pages)}`).join('; ')}
+              {warnings.invalid_citations.length > 6 && (
+                <details className="mt-1"><summary className="cursor-pointer underline">Full list</summary>{warnings.invalid_citations.join(', ')}</details>
+              )}
+            </Warning>
+          )}
           {warnings.unverified_topic_ids.length > 0 && <Warning>Topic IDs not returned by any tool: {warnings.unverified_topic_ids.join(', ')}</Warning>}
         </div>
       )}
@@ -97,13 +105,13 @@ function EvidenceTable({ sources, citations }: { sources: AgentSource[]; citatio
                 <td className="px-3 py-2"><StatusLabel status={status(s)} /></td>
               </tr>
             ))}
-            {invalid.map((c) => (
-              <tr key={`${c.ref}-${c.page}`} className="bg-rose-50/60">
+            {groupInvalid(invalid).map((g) => (
+              <tr key={g.label} className="bg-rose-50/60">
                 <td className="px-3 py-2 font-medium text-rose-800">Citation in the answer</td>
                 <td className="px-3 py-2 text-rose-800">—</td>
-                <td className="px-3 py-2 font-mono text-rose-800">{c.cited_as ? `“${c.cited_as}” → ${c.ref}` : c.ref}</td>
-                <td className="px-3 py-2 text-rose-800">p. {c.page}</td>
-                <td className="px-3 py-2"><span className="inline-flex items-center gap-1 text-rose-700"><CircleX className="h-3.5 w-3.5" /> Page not in evidence</span></td>
+                <td className="px-3 py-2 font-mono text-rose-800">{g.label}</td>
+                <td className="px-3 py-2 text-rose-800">{pagesLabel(g.pages)}</td>
+                <td className="px-3 py-2"><span className="inline-flex items-center gap-1 text-rose-700"><CircleX className="h-3.5 w-3.5" /> {g.pages.length > 1 ? `${g.pages.length} pages not in evidence` : 'Page not in evidence'}</span></td>
               </tr>
             ))}
           </tbody>

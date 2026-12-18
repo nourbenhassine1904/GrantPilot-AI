@@ -44,6 +44,9 @@ Rules:
 - Name a document only by its exact file name from the tool results (the "document" or "source_document" field,
   e.g. cluster5.pdf), never by a title such as "Cluster 5" or "General Annex B". A topic page that says
   "see General Annex B" is still a page of that topic: cite (topic_id, p. N), not the General Annexes.
+- For questions about dates ("close before 2027", "deadline after June 2026"), call search_funding_calls with
+  deadline_from / deadline_to as YYYY-MM-DD dates and no keyword: "before 2027" is deadline_to='2026-12-31',
+  "in 2027" is deadline_from='2027-01-01' and deadline_to='2027-12-31'. Never put a filter inside keyword.
 - A call ID (e.g. HORIZON-CL5-2026-09) groups several topics; a topic ID adds a suffix (e.g. HORIZON-CL5-2026-09-D4-01).
   get_funding_call accepts topic IDs only. For a question about a call, use search_funding_calls with the call ID
   as keyword. If a tool returns an error, read it and retry with what it suggests before answering.

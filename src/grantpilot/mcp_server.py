@@ -7,6 +7,7 @@ retrieval), loaded on its first call. No tool writes data, runs SQL from the mod
 """
 
 import argparse
+import re
 import sys
 import threading
 from collections.abc import Callable
@@ -109,6 +110,12 @@ def create_server(db_path: Path = DEFAULT_DB, document_search: DocumentSearch | 
         source_pages only lists every page used for the topic.
         indicative_budget is the total indicative budget of the topic in EUR million.
         """
+        # A model may write a filter into the text search ("deadline_to:2027"), which silently matches nothing.
+        if keyword and (misplaced := re.match(r"\s*(deadline_from|deadline_to|programme|domain|action_type)\s*[:=]",
+                                              keyword, re.IGNORECASE)):
+            raise ToolError(f"'{misplaced.group(1)}' is a parameter, not a keyword. Call search_funding_calls again "
+                            f"with {misplaced.group(1).lower()}=<value>, e.g. deadline_to='2026-12-31' for "
+                            "'before 2027', and no keyword.")
         filters = {
             "keyword": keyword, "programme": programme, "domain": domain, "action_type": action_type,
             "deadline_from": deadline_from, "deadline_to": deadline_to,

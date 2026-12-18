@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 
-import { modeOf } from './AssistantPage'
+import { modeOf } from '../utils/mode'
 
 it('labels each generation mode and never treats replay or a missing provider as live', () => {
   expect(modeOf({ status: 'ok', catalog: true, generation: 'offline' })).toMatchObject({ live: false, label: 'Replay' })

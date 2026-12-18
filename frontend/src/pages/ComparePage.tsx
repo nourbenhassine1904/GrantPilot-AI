@@ -65,7 +65,7 @@ export function ComparePage() {
             <table className="w-full min-w-[44rem] text-left text-sm">
               <thead className="sticky top-0 bg-slate-50 text-xs text-slate-600">
                 <tr>
-                  <th className="w-48 px-4 py-3 font-medium">Field</th>
+                  <th className="sticky left-0 w-48 bg-slate-50 px-4 py-3 font-medium">Field</th>
                   {topics.map((id) => (
                     <th key={id} className="px-4 py-3 font-mono font-medium">{id}</th>
                   ))}
@@ -73,7 +73,7 @@ export function ComparePage() {
               </thead>
               <tbody className="divide-y divide-slate-100">
                 <tr className="align-top">
-                  <th scope="row" className="px-4 py-3 font-medium text-slate-700">Status</th>
+                  <th scope="row" className="sticky left-0 bg-white px-4 py-3 font-medium text-slate-700">Status</th>
                   {topics.map((id) => (
                     <td key={id} className="px-4 py-3">
                       <TopicStatus opening={data.opening_date?.[id] as string | null} deadline={data.deadline?.[id] as string | null} />
@@ -85,7 +85,7 @@ export function ComparePage() {
                   const differs = new Set(values.map((v) => JSON.stringify(v))).size > 1
                   return (
                     <tr key={field} className={`align-top ${differs ? 'bg-amber-50/60' : ''}`}>
-                      <th scope="row" className="px-4 py-3 font-medium text-slate-700">
+                      <th scope="row" className={`sticky left-0 px-4 py-3 font-medium text-slate-700 ${differs ? 'bg-amber-50' : 'bg-white'}`}>
                         {FIELD_LABELS[field]}
                         <span className={`mt-1 block text-[11px] font-normal ${differs ? 'text-amber-700' : 'text-slate-400'}`}>
                           {differs ? 'Differs' : 'Same for all'}
@@ -99,9 +99,12 @@ export function ComparePage() {
                             {value == null ? (
                               <span className="italic text-slate-400">Not found</span>
                             ) : field === 'requirements' && Array.isArray(value) ? (
-                              <ul className="list-disc space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700">
-                                {value.map((item) => <li key={String(item)}>{String(item)}</li>)}
-                              </ul>
+                              <details className="text-xs text-slate-700">
+                                <summary className="cursor-pointer font-medium text-brand-700">{value.length} condition{value.length === 1 ? '' : 's'} · show verbatim text</summary>
+                                <ul className="mt-2 list-disc space-y-1.5 pl-4 leading-relaxed">
+                                  {value.map((item) => <li key={String(item)}>{String(item)}</li>)}
+                                </ul>
+                              </details>
                             ) : (
                               <span className="flex flex-wrap items-center gap-2">
                                 {formatField(field, value)}
